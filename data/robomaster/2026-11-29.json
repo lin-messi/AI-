@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "generatedAt": "2026-11-29T03:24:37.318Z",
+  "generatedAt": "2026-11-29T13:55:12.416Z",
   "categories": [
     {
       "key": "optical",
@@ -71,7 +71,7 @@
   "rules_fingerprint": "55e6de20428765d5",
   "rules_season": "2027",
   "papers": {
-    "count": 70,
+    "count": 71,
     "items": [
       {
         "id": "arxiv:2609.22925",
@@ -4045,6 +4045,71 @@
         }
       },
       {
+        "id": "arxiv:2611.13769",
+        "arxiv_id": "2611.13769",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "title_en": "From Depth to Safe Depth: Uncertainty-Aware Monocular Perception for Mobile Robot Navigation",
+        "title_zh": "从深度到安全深度：面向移动机器人导航的不确定性感知单目感知",
+        "abstract_en": "Monocular depth foundation models make it tempting to replace depth sensors on mobile robots with a single RGB camera. We show that, used off the shelf, this is unsafe: in a simulated indoor navigation benchmark, a standard Nav2 stack driven by Depth Anything V2 (metric) collides in 63\\% of 120 episodes, because the model systematically over-estimates the distance to nearby obstacles. We propose a lightweight plug-in module that turns predicted depth into \\emph{safe depth}. A 0.58\\,M-parameter head on top of the \\emph{frozen} depth model predicts, per pixel, a log-depth correction $μ$ and an uncertainty $σ$, trained with a $β$-weighted Gaussian negative log-likelihood. The navigation stack consumes the one-sided bound $\\hat d_{\\text{safe}}=d\\,e^{μ-kσ}$, where $k$ is set by conformal calibration on a held-out world, and uncertainty also decides which pixels may be treated as floor. The correction halves the depth error (AbsRel $0.262\\rightarrow0.134$) and reduces near-range over-estimation from 59.8\\% to 12.0\\%. In navigation, safe depth raises the success rate from 37\\% to 70\\% and lowers collisions from 63\\% to 3\\%, close to the 2\\% of ground-truth depth. A constant safety margin calibrated to the same pixel coverage reaches only 30\\% success because it freezes the robot; uncertainty-aware safety wins 52 of 56 discordant paired episodes against it. Gains hold on glass, texture-less walls and dark regions.",
+        "abstract_zh": "单目深度基础模型使人们倾向于用单个 RGB 相机替代移动机器人上的深度传感器。我们表明，直接开箱使用这种做法是不安全的：在模拟室内导航基准中，由 Depth Anything V2（metric）驱动的标准 Nav2 栈在 120 个回合中有 63% 发生碰撞，因为该模型会系统性地高估到附近障碍物的距离。我们提出一个轻量级即插即用模块，将预测深度转换为安全深度。在冻结的深度模型之上，一个 0.58\\,M 参数的头部对每个像素预测对数深度校正 $μ$ 和不确定性 $σ$，并使用 $β$ 加权的高斯负对数似然进行训练。导航栈使用单侧边界 $\\hat d_{\\text{safe}}=d\\,e^{μ-kσ}$，其中 $k$ 通过在留出世界上进行保形校准来设定，不确定性还决定哪些像素可被视为地面。该校正将深度误差减半（AbsRel $0.262\\rightarrow0.134$），并将近距高估从 59.8% 降至 12.0%。在导航中，安全深度将成功率从 37% 提高到 70%，并将碰撞率从 63% 降低到 3%，接近真值深度的 2%。校准到相同像素覆盖率的恒定安全裕度仅达到 30% 的成功率，因为它会使机器人冻结；不确定性感知的安全方法在 56 个不一致的配对回合中对其赢下 52 个。增益在玻璃、无纹理墙壁和暗区域上仍然保持。",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Saeid Firouzi Daghigh",
+          "Saeed Ayat"
+        ],
+        "url": "https://arxiv.org/abs/2611.13769v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.13769",
+        "html_url": "https://arxiv.org/abs/2611.13769",
+        "published_at": "2026-11-10T09:07:44.000Z",
+        "upvotes": 0,
+        "heat": 1699.226266111111,
+        "featured": false,
+        "categories": [
+          "nav"
+        ],
+        "image": "",
+        "comment": "",
+        "relevance": 38,
+        "rule_matches": [
+          {
+            "task_id": "sentry",
+            "task": "哨兵机器人自主导航与决策",
+            "keywords": []
+          }
+        ],
+        "rules_fingerprint": "55e6de20428765d5",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "nav",
+              "label_zh": "地面自主导航",
+              "label_en": "Ground Navigation"
+            }
+          ],
+          "lane": "recent",
+          "score": 32,
+          "quality": "method",
+          "reason_zh": "地面自主导航的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2611.13769v1"
+        },
+        "first_seen": "2026-11-29T13:55:10.412Z",
+        "rm": {
+          "usage": "可用于哨兵/地面自主导航的轻量单目深度避障思路：将深度基础模型的预测加上不确定性校正得到保守安全距离，再送入局部避障或路径规划，以降低近距障碍漏检和碰撞风险。但论文仅在仿真室内基准与Nav2栈上验证，需在RM场地光照、纹理、玻璃/暗区及机载算力条件下实测，不能直接视为可部署的完整导航系统。",
+          "task_id": "sentry",
+          "task": "哨兵机器人自主导航与决策",
+          "value": "mid",
+          "rules_fingerprint": "55e6de20428765d5",
+          "season": "2027"
+        }
+      },
+      {
         "id": "cvf:CVPR2026:DROID-SLAM in the Wild",
         "arxiv_id": "",
         "source": "CVPR",
@@ -5002,7 +5067,7 @@
         "pushed_at": "2026-11-27T08:24:34.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "control",
           "sim"
@@ -5041,7 +5106,7 @@
             "value": 270,
             "source": "GitHub",
             "source_url": "https://github.com/xrobot-org/XRobot",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5071,7 +5136,7 @@
         "pushed_at": "2022-04-07T15:12:20.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "nav",
           "planning"
@@ -5110,7 +5175,7 @@
             "value": 901,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/RoboRTS",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5125,7 +5190,7 @@
         "description_zh": "深圳北理莫斯科大学 PolarBear 战队的 RoboMaster2025 哨兵导航 Sim2Real 软件包。QQ 群：932119307",
         "highlight_zh": "",
         "stars": 473,
-        "forks": 74,
+        "forks": 75,
         "language": "C++",
         "topics": [
           "livox-lidar",
@@ -5141,7 +5206,7 @@
         "pushed_at": "2026-11-23T23:23:39.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "nav"
         ],
@@ -5174,7 +5239,7 @@
             "value": 473,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5188,7 +5253,7 @@
         "description_en": "RoboMaster 视觉 ROS2 框架",
         "description_zh": "RoboMaster 视觉 ROS2 框架",
         "highlight_zh": "",
-        "stars": 251,
+        "stars": 250,
         "forks": 23,
         "language": "Python",
         "topics": [
@@ -5205,7 +5270,7 @@
         "pushed_at": "2024-11-08T07:08:13.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aim"
         ],
@@ -5235,10 +5300,10 @@
           "evidence_url": "https://github.com/chenjunnn/rm_vision",
           "metric": {
             "label": "GitHub Stars",
-            "value": 251,
+            "value": 250,
             "source": "GitHub",
             "source_url": "https://github.com/chenjunnn/rm_vision",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5267,7 +5332,7 @@
         "pushed_at": "2024-06-08T04:57:53.000Z",
         "license": "MIT",
         "archived": true,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "sim"
         ],
@@ -5302,7 +5367,7 @@
             "value": 349,
             "source": "GitHub",
             "source_url": "https://github.com/LihanChen2004/pb_rm_simulation",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5335,7 +5400,7 @@
         "pushed_at": "2023-04-19T10:41:35.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:00.215Z",
+        "metadata_fetched_at": "2026-11-29T13:54:26.985Z",
         "categories": [
           "aim",
           "control"
@@ -5374,7 +5439,7 @@
             "value": 45,
             "source": "GitHub",
             "source_url": "https://github.com/ittuann/RoboMaster-NEFU-Ares-UAVGimbal",
-            "checked_at": "2026-11-29T03:24:00.215Z"
+            "checked_at": "2026-11-29T13:54:26.985Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5388,7 +5453,7 @@
         "description_en": "同济大学SuperPower战队25赛季视觉框架",
         "description_zh": "同济大学SuperPower战队25赛季视觉框架",
         "highlight_zh": "",
-        "stars": 753,
+        "stars": 755,
         "forks": 189,
         "language": "C",
         "topics": [
@@ -5400,7 +5465,7 @@
         "pushed_at": "2026-08-13T04:54:40.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aim"
         ],
@@ -5424,10 +5489,10 @@
           "evidence_url": "https://github.com/TongjiSuperPower/sp_vision_25",
           "metric": {
             "label": "GitHub Stars",
-            "value": 753,
+            "value": 755,
             "source": "GitHub",
             "source_url": "https://github.com/TongjiSuperPower/sp_vision_25",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5451,7 +5516,7 @@
         "pushed_at": "2024-09-20T17:06:01.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:16.575Z",
+        "metadata_fetched_at": "2026-11-29T13:54:43.486Z",
         "categories": [
           "aim"
         ],
@@ -5486,7 +5551,7 @@
             "value": 210,
             "source": "GitHub",
             "source_url": "https://github.com/HHgzs/TJURM-2024",
-            "checked_at": "2026-11-29T03:24:16.575Z"
+            "checked_at": "2026-11-29T13:54:43.486Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5515,7 +5580,7 @@
         "pushed_at": "2023-05-27T01:24:43.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim"
         ],
@@ -5548,7 +5613,7 @@
             "value": 87,
             "source": "GitHub",
             "source_url": "https://github.com/chenjunnn/rm_auto_aim",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5572,7 +5637,7 @@
         "pushed_at": "2021-03-29T06:45:54.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "control"
         ],
@@ -5599,7 +5664,7 @@
             "value": 411,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/RoboRTS-Firmware",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5627,7 +5692,7 @@
         "pushed_at": "2026-08-15T10:43:21.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:31.170Z",
+        "metadata_fetched_at": "2026-11-29T13:54:58.403Z",
         "categories": [
           "aim",
           "rune"
@@ -5668,7 +5733,7 @@
             "value": 26,
             "source": "GitHub",
             "source_url": "https://github.com/SZURPVision/RuneDetectionModel",
-            "checked_at": "2026-11-29T03:24:31.170Z"
+            "checked_at": "2026-11-29T13:54:58.403Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5699,7 +5764,7 @@
         "pushed_at": "2026-10-23T13:58:09.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:22.642Z",
+        "metadata_fetched_at": "2026-11-29T13:54:49.623Z",
         "categories": [
           "radar",
           "sim"
@@ -5747,7 +5812,7 @@
             "value": 15,
             "source": "GitHub",
             "source_url": "https://github.com/diaofenyuan/RMUC_2027map_unity",
-            "checked_at": "2026-11-29T03:24:22.642Z"
+            "checked_at": "2026-11-29T13:54:49.623Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5781,7 +5846,7 @@
         "pushed_at": "2025-05-19T10:06:49.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim"
         ],
@@ -5808,7 +5873,7 @@
             "value": 110,
             "source": "GitHub",
             "source_url": "https://github.com/WayneMao/RoboMatrix",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5836,7 +5901,7 @@
         "pushed_at": "2026-07-21T09:26:22.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim"
         ],
@@ -5869,7 +5934,7 @@
             "value": 117,
             "source": "GitHub",
             "source_url": "https://github.com/WUST-RM/awakening",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5902,7 +5967,7 @@
         "pushed_at": "2023-08-08T17:08:01.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "control"
         ],
@@ -5929,7 +5994,7 @@
             "value": 77,
             "source": "GitHub",
             "source_url": "https://github.com/rm-controls/rm_usb2can",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -5957,7 +6022,7 @@
         "pushed_at": "2026-11-23T23:20:40.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "nav"
         ],
@@ -5993,7 +6058,7 @@
             "value": 47,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_behavior",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6021,7 +6086,7 @@
         "pushed_at": "2021-12-04T08:48:47.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim"
         ],
@@ -6048,7 +6113,7 @@
             "value": 40,
             "source": "GitHub",
             "source_url": "https://github.com/wildwolf-team/WolfVision",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6079,7 +6144,7 @@
         "pushed_at": "2026-03-11T10:18:41.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "radar"
         ],
@@ -6114,7 +6179,7 @@
             "value": 29,
             "source": "GitHub",
             "source_url": "https://github.com/BreCaspian/LiDAR-Camera_Calibration_Validator",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6145,7 +6210,7 @@
         "pushed_at": "2026-08-11T09:52:37.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:22.642Z",
+        "metadata_fetched_at": "2026-11-29T13:54:49.623Z",
         "categories": [
           "aim",
           "radar"
@@ -6186,7 +6251,7 @@
             "value": 22,
             "source": "GitHub",
             "source_url": "https://github.com/coach114514/TCR-RM2026-Radar-OpenSource",
-            "checked_at": "2026-11-29T03:24:22.642Z"
+            "checked_at": "2026-11-29T13:54:49.623Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6213,7 +6278,7 @@
         "pushed_at": "2026-08-14T08:15:40.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "nav"
         ],
@@ -6246,7 +6311,7 @@
             "value": 154,
             "source": "GitHub",
             "source_url": "https://github.com/Polyacetone/HWSentryNav26",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6277,7 +6342,7 @@
         "pushed_at": "2021-11-13T13:13:17.000Z",
         "license": "LGPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "rl",
           "sim"
@@ -6325,7 +6390,7 @@
             "value": 148,
             "source": "GitHub",
             "source_url": "https://github.com/yizhengzhang1/RoboMaster-Simulator",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6354,7 +6419,7 @@
         "pushed_at": "2023-08-30T08:46:21.000Z",
         "license": "Apache-2.0",
         "archived": true,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim",
           "rune"
@@ -6400,7 +6465,7 @@
             "value": 133,
             "source": "GitHub",
             "source_url": "https://github.com/zRzRzRzRzRzRzR/YOLO-of-RoboMaster-Keypoints-Detection-2023",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6430,7 +6495,7 @@
         "pushed_at": "2026-08-18T04:51:00.000Z",
         "license": "AGPL-3.0",
         "archived": true,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim",
           "sim"
@@ -6472,7 +6537,7 @@
             "value": 81,
             "source": "GitHub",
             "source_url": "https://github.com/Blackjack200/at_vision_simulator",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6503,7 +6568,7 @@
         "pushed_at": "2026-06-03T02:56:54.000Z",
         "license": "AGPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aerial",
           "aim"
@@ -6539,7 +6604,7 @@
             "value": 30,
             "source": "GitHub",
             "source_url": "https://github.com/BreCaspian/LaserTracking-2026",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6563,7 +6628,7 @@
         "pushed_at": "2026-04-21T07:34:25.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aerial",
           "sim"
@@ -6604,7 +6669,7 @@
             "value": 237,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/IntelligentUAVChampionshipSimulator",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6619,7 +6684,7 @@
         "description_zh": "面向RoboMaster高校赛的Gazebo仿真器。",
         "highlight_zh": "",
         "stars": 113,
-        "forks": 25,
+        "forks": 26,
         "language": "JavaScript",
         "topics": [
           "gazebo",
@@ -6634,7 +6699,7 @@
         "pushed_at": "2026-11-23T23:25:25.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "sim"
         ],
@@ -6669,7 +6734,7 @@
             "value": 113,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/rmu_gazebo_simulator",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6683,7 +6748,7 @@
         "description_en": "RoboMaster vision framework",
         "description_zh": "RoboMaster视觉框架。",
         "highlight_zh": "",
-        "stars": 185,
+        "stars": 184,
         "forks": 19,
         "language": "Python",
         "topics": [],
@@ -6693,7 +6758,7 @@
         "pushed_at": "2024-06-19T15:40:33.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aim"
         ],
@@ -6717,10 +6782,10 @@
           "evidence_url": "https://github.com/FaterYU/rm_vision",
           "metric": {
             "label": "GitHub Stars",
-            "value": 185,
+            "value": 184,
             "source": "GitHub",
             "source_url": "https://github.com/FaterYU/rm_vision",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6744,7 +6809,7 @@
         "pushed_at": "2026-11-17T04:12:13.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:13.247Z",
+        "metadata_fetched_at": "2026-11-29T13:54:40.201Z",
         "categories": [
           "aim"
         ],
@@ -6777,7 +6842,7 @@
             "value": 57,
             "source": "GitHub",
             "source_url": "https://github.com/Alliance-Algorithm/rmcs_auto_aim_v2",
-            "checked_at": "2026-11-29T03:24:13.247Z"
+            "checked_at": "2026-11-29T13:54:40.201Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6808,7 +6873,7 @@
         "pushed_at": "2026-08-26T04:46:24.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "sim"
         ],
@@ -6841,7 +6906,7 @@
             "value": 40,
             "source": "GitHub",
             "source_url": "https://github.com/ClearWei/RM26_Client",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6856,7 +6921,7 @@
         "description_zh": "RoboMaster OSS中的基础项目，为RoboMaster提供Gazebo仿真支持，主要提供Gazebo插件，相关机器人模型资源等。",
         "highlight_zh": "",
         "stars": 33,
-        "forks": 5,
+        "forks": 6,
         "language": "C++",
         "topics": [
           "gazebo",
@@ -6869,7 +6934,7 @@
         "pushed_at": "2026-01-25T11:51:13.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "sim"
         ],
@@ -6904,7 +6969,7 @@
             "value": 33,
             "source": "GitHub",
             "source_url": "https://github.com/robomaster-oss/rmoss_gazebo",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6936,7 +7001,7 @@
         "pushed_at": "2026-06-17T02:17:30.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "control"
         ],
@@ -6963,7 +7028,7 @@
             "value": 32,
             "source": "GitHub",
             "source_url": "https://github.com/buke18/robomaster-soldier-robot",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -6991,7 +7056,7 @@
         "pushed_at": "2025-05-29T04:05:50.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim",
           "rune"
@@ -7033,7 +7098,7 @@
             "value": 53,
             "source": "GitHub",
             "source_url": "https://github.com/zmsbruce/rm_power_rune",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7057,7 +7122,7 @@
         "pushed_at": "2026-11-22T04:10:21.000Z",
         "license": "BSD-3-Clause",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "sim"
         ],
@@ -7092,7 +7157,7 @@
             "value": 312,
             "source": "GitHub",
             "source_url": "https://github.com/rm-controls/rm_control",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7122,7 +7187,7 @@
         "pushed_at": "2026-08-23T17:34:55.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aim"
         ],
@@ -7149,7 +7214,7 @@
             "value": 395,
             "source": "GitHub",
             "source_url": "https://github.com/NeoZng/vision_tutorial",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7183,7 +7248,7 @@
         "pushed_at": "2025-07-19T17:11:48.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:06.018Z",
+        "metadata_fetched_at": "2026-11-29T13:54:32.832Z",
         "categories": [
           "aim"
         ],
@@ -7218,7 +7283,7 @@
             "value": 301,
             "source": "GitHub",
             "source_url": "https://github.com/julyfun/rm.cv.fans",
-            "checked_at": "2026-11-29T03:24:06.018Z"
+            "checked_at": "2026-11-29T13:54:32.832Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7233,7 +7298,7 @@
         "description_zh": "RoboMaster OSS中的基础项目，为RoboMaster提供通用基础功能模块包，如相机模块，弹道运动模块等。",
         "highlight_zh": "",
         "stars": 144,
-        "forks": 24,
+        "forks": 25,
         "language": "C++",
         "topics": [
           "robomaster",
@@ -7245,7 +7310,7 @@
         "pushed_at": "2024-07-23T01:41:01.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim"
         ],
@@ -7278,7 +7343,7 @@
             "value": 144,
             "source": "GitHub",
             "source_url": "https://github.com/robomaster-oss/rmoss_core",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7302,7 +7367,7 @@
         "pushed_at": "2026-05-20T11:55:55.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:16.575Z",
+        "metadata_fetched_at": "2026-11-29T13:54:43.486Z",
         "categories": [
           "aim"
         ],
@@ -7337,7 +7402,7 @@
             "value": 115,
             "source": "GitHub",
             "source_url": "https://github.com/chiguayeshao/obs-snap-detector",
-            "checked_at": "2026-11-29T03:24:16.575Z"
+            "checked_at": "2026-11-29T13:54:43.486Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7351,7 +7416,7 @@
         "description_en": "该仓库为RM2023雷达站所用到的yolo神经网络训练数据集，包含车和装甲板（上交格式）。同时有yolov5 6.0的训练环境，可以在本地进行训练和测试",
         "description_zh": "该仓库为RM2023雷达站所用到的yolo神经网络训练数据集，包含车和装甲板（上交格式）。同时有yolov5 6.0的训练环境，可以在本地进行训练和测试",
         "highlight_zh": "",
-        "stars": 92,
+        "stars": 91,
         "forks": 3,
         "language": "Python",
         "topics": [],
@@ -7361,7 +7426,7 @@
         "pushed_at": "2024-06-16T01:48:03.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:16.575Z",
+        "metadata_fetched_at": "2026-11-29T13:54:43.486Z",
         "categories": [
           "aim",
           "radar"
@@ -7404,10 +7469,10 @@
           "evidence_url": "https://github.com/SCAU-RM-NAV/RM2023_Radar_Dataset",
           "metric": {
             "label": "GitHub Stars",
-            "value": 92,
+            "value": 91,
             "source": "GitHub",
             "source_url": "https://github.com/SCAU-RM-NAV/RM2023_Radar_Dataset",
-            "checked_at": "2026-11-29T03:24:16.575Z"
+            "checked_at": "2026-11-29T13:54:43.486Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7436,7 +7501,7 @@
         "pushed_at": "2026-03-20T17:31:42.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "control"
         ],
@@ -7463,7 +7528,7 @@
             "value": 52,
             "source": "GitHub",
             "source_url": "https://github.com/ZhuaX0/RoboMasterSuperCapCtrller_Adernal",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7487,7 +7552,7 @@
         "pushed_at": "2026-11-27T09:11:52.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:22.642Z",
+        "metadata_fetched_at": "2026-11-29T13:54:49.623Z",
         "categories": [
           "radar"
         ],
@@ -7522,7 +7587,7 @@
             "value": 40,
             "source": "GitHub",
             "source_url": "https://github.com/HUSTLYRM/Hust-Radar-2024",
-            "checked_at": "2026-11-29T03:24:22.642Z"
+            "checked_at": "2026-11-29T13:54:49.623Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7551,7 +7616,7 @@
         "pushed_at": "2023-08-30T08:19:48.000Z",
         "license": "Apache-2.0",
         "archived": true,
-        "metadata_fetched_at": "2026-11-29T03:24:22.642Z",
+        "metadata_fetched_at": "2026-11-29T13:54:49.623Z",
         "categories": [
           "radar"
         ],
@@ -7587,7 +7652,7 @@
             "value": 18,
             "source": "GitHub",
             "source_url": "https://github.com/zRzRzRzRzRzRzR/Mult-YOLO-alogorithm-of-RoboMaster-Radar-Detection-2023",
-            "checked_at": "2026-11-29T03:24:22.642Z"
+            "checked_at": "2026-11-29T13:54:49.623Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7611,7 +7676,7 @@
         "pushed_at": "2026-08-13T09:08:29.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:22.642Z",
+        "metadata_fetched_at": "2026-11-29T13:54:49.623Z",
         "categories": [
           "radar"
         ],
@@ -7647,7 +7712,7 @@
             "value": 11,
             "source": "GitHub",
             "source_url": "https://github.com/JNU-SHARK/shark-radar-system",
-            "checked_at": "2026-11-29T03:24:22.642Z"
+            "checked_at": "2026-11-29T13:54:49.623Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7671,7 +7736,7 @@
         "pushed_at": "2026-11-04T09:04:29.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:34.325Z",
+        "metadata_fetched_at": "2026-11-29T13:55:01.501Z",
         "categories": [
           "aim"
         ],
@@ -7704,7 +7769,7 @@
             "value": 11,
             "source": "GitHub",
             "source_url": "https://github.com/Ruakker/dart_vision_26",
-            "checked_at": "2026-11-29T03:24:34.325Z"
+            "checked_at": "2026-11-29T13:55:01.501Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7735,7 +7800,7 @@
         "pushed_at": "2025-05-29T04:08:31.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "aim",
           "radar"
@@ -7777,7 +7842,7 @@
             "value": 52,
             "source": "GitHub",
             "source_url": "https://github.com/zmsbruce/rm_radar",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7801,7 +7866,7 @@
         "pushed_at": "2022-09-23T09:09:07.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:00.215Z",
+        "metadata_fetched_at": "2026-11-29T13:54:26.985Z",
         "categories": [
           "aerial",
           "planning",
@@ -7848,7 +7913,7 @@
             "value": 14,
             "source": "GitHub",
             "source_url": "https://github.com/BSSNBSSN/Ego-plannerforIntelligentUAVChampionshipSimulator",
-            "checked_at": "2026-11-29T03:24:00.215Z"
+            "checked_at": "2026-11-29T13:54:26.985Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7880,7 +7945,7 @@
         "pushed_at": "2023-06-09T17:04:49.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "sim"
         ],
@@ -7913,7 +7978,7 @@
             "value": 93,
             "source": "GitHub",
             "source_url": "https://github.com/Spphire/RM-labeling-tool",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7937,7 +8002,7 @@
         "pushed_at": "2019-10-09T09:14:22.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:13.247Z",
+        "metadata_fetched_at": "2026-11-29T13:54:40.201Z",
         "categories": [
           "aim"
         ],
@@ -7972,7 +8037,7 @@
             "value": 79,
             "source": "GitHub",
             "source_url": "https://github.com/EinstainBohr/RM-computer-vision",
-            "checked_at": "2026-11-29T03:24:13.247Z"
+            "checked_at": "2026-11-29T13:54:40.201Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -7996,7 +8061,7 @@
         "pushed_at": "2024-06-16T19:50:16.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:13.247Z",
+        "metadata_fetched_at": "2026-11-29T13:54:40.201Z",
         "categories": [
           "aim"
         ],
@@ -8029,7 +8094,7 @@
             "value": 77,
             "source": "GitHub",
             "source_url": "https://github.com/FaterYU/rm_auto_aim",
-            "checked_at": "2026-11-29T03:24:13.247Z"
+            "checked_at": "2026-11-29T13:54:40.201Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -8061,7 +8126,7 @@
         "pushed_at": "2024-08-12T03:53:11.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:09.549Z",
+        "metadata_fetched_at": "2026-11-29T13:54:36.408Z",
         "categories": [
           "sim"
         ],
@@ -8094,7 +8159,7 @@
             "value": 72,
             "source": "GitHub",
             "source_url": "https://github.com/scutrobotlab/SimulatorX",
-            "checked_at": "2026-11-29T03:24:09.549Z"
+            "checked_at": "2026-11-29T13:54:36.408Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
@@ -8121,7 +8186,7 @@
         "pushed_at": "2025-03-19T12:59:10.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-11-29T03:24:19.182Z",
+        "metadata_fetched_at": "2026-11-29T13:54:46.073Z",
         "categories": [
           "nav"
         ],
@@ -8154,7 +8219,7 @@
             "value": 66,
             "source": "GitHub",
             "source_url": "https://github.com/IRobot-Algorithm/sentry_navigation",
-            "checked_at": "2026-11-29T03:24:19.182Z"
+            "checked_at": "2026-11-29T13:54:46.073Z"
           }
         },
         "first_seen": "2026-11-28T22:01:12.388Z"
