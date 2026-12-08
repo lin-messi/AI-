@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T02:34:17.302Z",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-08T23:51:15.442Z",
   "topics": [
     {
       "key": "learning",
@@ -61,7 +61,7 @@
         {
           "kind": "code",
           "url": "https://github.com/Mirix-AI/MIRIX",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -73,7 +73,7 @@
           {
             "kind": "code",
             "url": "https://github.com/Mirix-AI/MIRIX",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -81,7 +81,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 61.34,
+        "score": 61.1,
         "reason_zh": "比较智能体如何存储与检索长期记忆，并在记忆中记录信息来源。作者提供框架实现。",
         "limitations_zh": "端到端效果依赖数据库、检索配置与被测智能体，仓库本身不能证明可达到论文的评测成绩。",
         "evidence_url": "https://arxiv.org/abs/2611.12068"
@@ -132,7 +132,7 @@
         {
           "kind": "code",
           "url": "https://github.com/inclusionAI/ZoomGain",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -144,7 +144,7 @@
           {
             "kind": "code",
             "url": "https://github.com/inclusionAI/ZoomGain",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -152,7 +152,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 63.66,
+        "score": 63.42,
         "reason_zh": "从全图和放大区域的识别差异中构造细粒度监督，覆盖计数、文字识别等任务，并提供训练和评测代码。",
         "limitations_zh": "本论文的任务与图像分辨率有明确范围，读小字或细节的结果不能直接外推到开放场景。",
         "evidence_url": "https://arxiv.org/abs/2611.14076"
@@ -174,37 +174,38 @@
       }
     },
     {
-      "id": "arxiv:2611.13004",
-      "arxiv_id": "2611.13004",
+      "id": "arxiv:2612.10820",
+      "arxiv_id": "2612.10820",
       "source": "arXiv",
-      "title_en": "G-STAR: Group-Scaled Token Capacity for Deeply Compressed Autoregressive Generation",
-      "abstract_en": "Discrete autoregressive models offer a scalable framework for image generation. However, they face a fundamental trade-off: long token sequences preserve representation quality but slow generation, while aggressive spatial compression reduces representation capacity. Based on product quantization, we show that, under a fixed nominal information budget, group size should scale quadratically with the per-axis spatial compression factor. Building on this principle, we propose GSTAR, a spatial--group co-scaling framework that enables \\(32\\times\\) and even effective \\(64\\times\\) compression while preserving strong reconstruction, understanding, and generation performance. Since larger groups introduce intra-group dependencies that must be modeled efficiently, we analyze their impact on inference latency and generation quality and introduce a semi-autoregressive decoder that combines parallel feature computation with lightweight causal modeling. With these designs, our highly compressed models perform competitively with leading models across five representative text-to-image benchmarks (GenEval, DPG-Bench, PRISM, LongText-Bench, and Qwen-Image-Bench). At \\(1024\\times1024\\) resolution, our model delivers a \\(20\\times\\) speedup over prior discrete autoregressive models, generating each image in 2.5 seconds on a single NVIDIA H200. Together, these results show that highly compressed discrete representations can enable high-quality autoregressive generation at low latency.",
-      "published_at": "2026-11-08T16:59:18.000Z",
+      "title_en": "SafeSG: Detect Late, Repair Early with Scene Graphs for Safer Next-Scale Autoregressive Image Generation",
+      "abstract_en": "Open-weight text-to-image models can be prompted to produce harmful images, such as graphic violence or nudity, and making them safer without degrading what they draw remains hard. Existing defenses erase unsafe concepts, steer sampling or fine-tune on safety data, but they often remove only part of the harm or alter the scene well beyond it. Even methods that localize their edits do not say which objects made an image harmful, so their repairs cannot be checked and training cannot focus on the content that caused the harm. We propose SafeSG, a two-part method for next-scale autoregressive models. Both parts use a scene graph read from the model's own intermediate previews, with each object scored for harm. Scene-Rewind repairs a generation while it runs. We find that in these models harm is decided early but revealed late: a vision-language judge detects it reliably only midway through generation, when rewinding a little no longer removes it. Scene-Rewind therefore checks for harm at that midway point, rewrites the scene description from the graph and regenerates from an early scale. Scene-Graph Repair Tuning (SGRT) then fine-tunes the model on these repairs inside the graph-flagged regions, so that it draws less harm and repairs succeed sooner. On held-out violent prompts, SafeSG cuts the harmful outputs of Infinity-8B from 98% to 8-14%, well below the best published methods, without harming benign prompts or image quality; on adult art-study prompts, it reduces detected nudity from 62% to 1%. Scene graphs thus make it possible to detect, repair and train against harm at the level of the objects that cause it, with every change open to inspection. Code and resources: https://samarthraina.github.io/SafeSG/",
+      "source_comment": "34 pages. Content warning: contains depictions of violence (mostly blurred) and censored nudity. Project page: https://samarthraina.github.io/SafeSG/ Code: https://github.com/samarthraina/SafeSG",
+      "published_at": "2026-12-07T10:50:51.000Z",
       "published_precision": "day",
       "authors": [
-        "Xu Huang",
-        "Ye Huang",
-        "Xiaotong Li",
-        "Zhengrong Yue",
-        "Jialv Zou",
-        "Minhao Jing",
-        "Haodong Li",
-        "Wenhao Yan",
-        "Yaxin Luo",
-        "Duomin Wang"
+        "Samarth Raina",
+        "Renjith Prasad Kaippilly Mana",
+        "Aayush Ranjan",
+        "Nasrin Imanpour",
+        "Jayin Khanna",
+        "Suranjana Trivedy",
+        "Amitava Das",
+        "Amit Sheth"
       ],
       "cats": [
-        "cs.CV"
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
       ],
-      "url": "https://arxiv.org/abs/2611.13004",
-      "html_url": "https://arxiv.org/abs/2611.13004",
-      "pdf_url": "https://arxiv.org/pdf/2611.13004",
+      "url": "https://arxiv.org/abs/2612.10820",
+      "html_url": "https://arxiv.org/abs/2612.10820",
+      "pdf_url": "https://arxiv.org/pdf/2612.10820",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/DAGroup-PKU/G-STAR",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "url": "https://github.com/samarthraina/SafeSG",
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -215,8 +216,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/DAGroup-PKU/G-STAR",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "url": "https://github.com/samarthraina/SafeSG",
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -224,26 +225,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 61.16,
-        "reason_zh": "提高深度压缩视觉词元的表示容量，用于自回归生成。作者实现包含训练与推理，可对照压缩率和生成质量。",
-        "limitations_zh": "对照作者使用的模型、分辨率和 GPU 配置评估速度，同时核对权重与训练数据条款。",
-        "evidence_url": "https://arxiv.org/abs/2611.13004"
+        "score": 52.59,
+        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
+        "evidence_url": "https://arxiv.org/abs/2612.10820"
       },
-      "title_zh": "G-STAR：面向深度压缩自回归生成的组缩放 token 容量",
-      "abstract_zh": "离散自回归模型为图像生成提供了可扩展框架。然而，它们面临一个基本权衡：长 token 序列能保持表示质量但会拖慢生成，而激进的空间压缩会降低表示容量。基于乘积量化，我们表明，在固定的名义信息预算下，组大小应随每轴空间压缩因子呈二次方缩放。基于这一原则，我们提出 GSTAR，一个空间—组协同缩放框架，可在保持较强重建、理解和生成性能的同时实现 32× 乃至有效的 64× 压缩。由于更大的组会引入必须在效率上建模的组内依赖，我们分析其对推理延迟和生成质量的影响，并引入一个半自回归解码器，将并行特征计算与轻量因果建模相结合。借助这些设计，我们的高度压缩模型在五个代表性文本到图像基准（GenEval、DPG-Bench、PRISM、LongText-Bench 和 Qwen-Image-Bench）上与领先模型竞争。在 1024×1024 分辨率下，我们的模型相较先前的离散自回归模型实现 20× 加速，在单块 NVIDIA H200 上每 2.5 秒生成一张图像。这些结果共同表明，高度压缩的离散表示能够在低延迟下实现高质量自回归生成。",
-      "frontier_review": {
-        "id": "2611.13004",
-        "topic": "generation",
-        "reason_zh": "提高深度压缩视觉词元的表示容量，用于自回归生成。作者实现包含训练与推理，可对照压缩率和生成质量。",
-        "limitations_zh": "对照作者使用的模型、分辨率和 GPU 配置评估速度，同时核对权重与训练数据条款。",
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/DAGroup-PKU/G-STAR",
-            "checked_at": "2026-11-17"
-          }
-        ]
-      }
+      "title_zh": "SafeSG：利用场景图进行晚检测与早修复，以实现更安全的下一尺度自回归图像生成",
+      "abstract_zh": "开放权重的文本到图像模型可被提示生成有害图像，例如露骨的暴力或裸体，而在不降低其绘制内容的前提下使其更安全仍然困难。现有防御会擦除不安全概念、引导采样或在安全数据上微调，但它们通常只去除部分危害，或对场景的改动远远超出危害本身。即使是将编辑局部化的方法，也没有说明哪些对象使图像有害，因此其修复无法被检查，训练也无法聚焦于造成危害的内容。我们提出 SafeSG，一种用于下一尺度自回归模型的两部分方法。两部分都使用从模型自身中间预览读取的场景图，并为每个对象的有害性评分。Scene-Rewind 在生成运行过程中进行修复。我们发现，在这些模型中，危害很早就被决定，但很晚才显现：视觉语言评判器只有在生成中途才能可靠检测到它，而此时稍微回退已无法将其去除。因此，Scene-Rewind 在该中途点检查危害，根据场景图重写场景描述，并从较早的尺度重新生成。Scene-Graph Repair Tuning（SGRT）随后在场景图标记的区域内对这些修复进行模型微调，使其绘制更少危害，并使修复更早成功。在留出的暴力提示上，SafeSG 将 Infinity-8B 的有害输出从 98% 降至 8–14%，远低于已发表的最佳方法，同时不损害良性提示或图像质量；在成人艺术研究提示上，它将检测到的裸体从 62% 降至 1%。因此，场景图使得在造成危害的对象层面进行检测、修复和训练成为可能，且每项更改都可被检查。代码与资源：https://samarthraina.github.io/SafeSG/"
     },
     {
       "id": "arxiv:2611.15844",
@@ -285,7 +273,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 63.98,
+        "score": 63.75,
         "reason_zh": "把预训练图像生成器改造成分割、深度等任务共用的视觉感知模型，可用作者流程比较统一模型和专用模型。",
         "limitations_zh": "各视觉任务使用不同的数据与指标，部署时还需要核对算力、模型权重和基础模型许可。",
         "evidence_url": "https://arxiv.org/abs/2611.15844"
@@ -295,12 +283,12 @@
         {
           "kind": "code",
           "url": "https://github.com/OpenVisionBanana/OpenVisionBanana",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         },
         {
           "kind": "weights",
           "url": "https://huggingface.co/FunAILab/Open-Vision-Banana",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -312,12 +300,12 @@
           {
             "kind": "code",
             "url": "https://github.com/OpenVisionBanana/OpenVisionBanana",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           },
           {
             "kind": "weights",
             "url": "https://huggingface.co/FunAILab/Open-Vision-Banana",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -368,7 +356,7 @@
         {
           "kind": "code",
           "url": "https://github.com/fscdc/MMFlash",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -381,7 +369,7 @@
           {
             "kind": "code",
             "url": "https://github.com/fscdc/MMFlash",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -389,7 +377,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 62.5,
+        "score": 62.27,
         "reason_zh": "为视觉语言模型改进推测解码，作者仓库提供实现和基准脚本，可对照生成吞吐量。",
         "limitations_zh": "加速幅度取决于主模型、草稿模型、硬件与解码配置。比较时应使用同样的负载。",
         "evidence_url": "https://arxiv.org/abs/2611.18482"
@@ -412,38 +400,32 @@
       }
     },
     {
-      "id": "arxiv:2611.11123",
-      "arxiv_id": "2611.11123",
+      "id": "arxiv:2612.04330",
+      "arxiv_id": "2612.04330",
       "source": "arXiv",
-      "title_en": "HARP-Bench: Benchmarking Robot Manipulation Around Active Humans",
-      "abstract_en": "Recent robot manipulation benchmarks have enabled systematic evaluation of general-purpose robot policies across diverse objects, scenes, instructions, and embodiments. However, most existing benchmarks still assume that the robot is the only active agent and that task semantics are determined primarily by the instruction and object state. This assumption overlooks a common source of real-world variation: humans actively sharing the workspace. In such settings, humans may reveal an implicit goal, complete part of the task, temporarily change object availability, or constrain safe robot motion while working nearby. We introduce HARP-Bench, a benchmark for evaluating robot manipulation policies in workspaces shared with active humans. HARP-Bench treats human activity as part of the manipulation problem, rather than as background scene variation. It organizes human-present manipulation into four conditions: Cueing, Contribution, Interruption, and Co-presence. These conditions are instantiated through everyday manipulation tasks, including paired human-present variants for controlled comparison with standard manipulation. HARP-Bench also provides a demonstration-generation pipeline for dynamic human-present settings. We evaluate VLA models, imitation-learning methods, and heuristic policies on HARP-Bench. Human-present variations challenge current policies, and higher task success does not consistently improve safety. Quantitative failure analysis identifies manipulation and recovery as the dominant remaining challenges. Training with HARP-Bench demonstrations improves human-present performance in simulation. A real-world study on one task family shows improved performance under human contribution, but not interruption, providing initial evidence of the data's utility and identifying limits of transfer. Code is available at https://github.com/UMass-Embodied-AGI/harp.",
-      "source_comment": "Accepted at CoRL 2026",
-      "published_at": "2026-11-08T04:16:15.000Z",
+      "title_en": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "abstract_en": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
+      "published_at": "2026-12-02T18:52:12.000Z",
       "published_precision": "day",
       "authors": [
-        "Qinhong Zhou",
-        "Riley Zong",
-        "Chunru Lin",
-        "Diyi Hu",
-        "Shivraj Singh Bhatti",
-        "Hongxin Zhang",
-        "Lin Qiu",
-        "Hanqing Zeng",
-        "Chuang Gan"
+        "Yang Yi",
+        "Heqing Yang",
+        "Haojun Xu",
+        "Linjiang Huang",
+        "Si Liu"
       ],
       "cats": [
-        "cs.RO",
-        "cs.CV"
+        "cs.RO"
       ],
-      "url": "https://arxiv.org/abs/2611.11123",
-      "html_url": "https://arxiv.org/abs/2611.11123",
-      "pdf_url": "https://arxiv.org/pdf/2611.11123",
+      "url": "https://arxiv.org/abs/2612.04330",
+      "html_url": "https://arxiv.org/abs/2612.04330",
+      "pdf_url": "https://arxiv.org/pdf/2612.04330",
       "field": "robotics",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/UMass-Embodied-AGI/harp",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "url": "https://github.com/yy-yi/StageCraft",
+          "checked_at": "2026-12-03T15:21:24.913Z"
         }
       ],
       "ai_frontier": {
@@ -454,8 +436,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/UMass-Embodied-AGI/harp",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "url": "https://github.com/yy-yi/StageCraft",
+            "checked_at": "2026-12-03T15:21:24.913Z"
           }
         ],
         "stage": "preprint"
@@ -463,26 +445,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 63.02,
-        "reason_zh": "基准考虑人类与机械臂共享工作空间的情况，作者提供 Genesis 仿真环境、评测及示范生成脚本。",
-        "limitations_zh": "实机实验只覆盖一类任务，训练数据需要按作者提供的流程生成。",
-        "evidence_url": "https://arxiv.org/abs/2611.11123"
+        "score": 51.34,
+        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
+        "evidence_url": "https://arxiv.org/abs/2612.04330"
       },
-      "title_zh": "HARP-Bench：评测活跃人类周围机器人操作的基准",
-      "abstract_zh": "近期的机器人操作基准使得能够在多样物体、场景、指令和具身形态上系统评估通用机器人策略。然而，大多数现有基准仍假设机器人是唯一活跃智能体，且任务语义主要由指令和物体状态决定。这一假设忽略了现实世界变化的一个常见来源：人类主动共享工作空间。在此类设定中，人类可能揭示隐含目标、完成部分任务、临时改变物体可用性，或在附近工作时约束机器人的安全运动。我们提出 HARP-Bench，一个用于评估与活跃人类共享工作空间中机器人操作策略的基准。HARP-Bench 将人类活动视为操作问题的一部分，而不是背景场景变化。它将有人类在场的操作组织为四种条件：提示（Cueing）、贡献（Contribution）、中断（Interruption）和共在（Co-presence）。这些条件通过日常操作任务实例化，包括与标准操作进行受控比较的成对人类在场变体。HARP-Bench 还为动态人类在场设定提供演示生成流程。我们在 HARP-Bench 上评估 VLA 模型、模仿学习方法和启发式策略。人类在场变体对当前策略构成挑战，更高的任务成功率并不一定持续提升安全性。定量失败分析指出，操作和恢复是剩余的主要挑战。使用 HARP-Bench 演示进行训练可提升模拟中的人类在场性能。针对一个任务家族的真实世界研究表明，在人类贡献下性能提升，但在中断下没有提升，这提供了该数据有用性的初步证据，并识别了迁移的局限。代码见 https://github.com/UMass-Embodied-AGI/harp。",
-      "frontier_review": {
-        "id": "2611.11123",
-        "topic": "embodied",
-        "reason_zh": "基准考虑人类与机械臂共享工作空间的情况，作者提供 Genesis 仿真环境、评测及示范生成脚本。",
-        "limitations_zh": "实机实验只覆盖一类任务，训练数据需要按作者提供的流程生成。",
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/UMass-Embodied-AGI/harp",
-            "checked_at": "2026-11-17"
-          }
-        ]
-      }
+      "title_zh": "行动前预演：面向机器人操作的闭环场景重建",
+      "abstract_zh": "机器人操作需要对场景的几何结构与关节运动进行推理，但候选运动背后的空间假设往往是隐式的。我们提出 StageCraft，一个无需训练的智能体框架，通过在机器人执行前预演运动，使这些假设可被检查。StageCraft 从 RGB 视图、估计深度、物体掩码、相机标定和机器人状态中迭代重建与任务相关的铰接式三维场景，并将其用作可重置沙盒。预演失败后，智能体检查失败原因，并在重新规划前修正动作或场景。在将轨迹发送给机器人之前，StageCraft 依据任务特定标准审查该轨迹，验证源观测是最新的，并检查速度限制。受保护执行中的观测会为下一次场景更新提供信息。预演与执行证据用于指导可复用场景资产、铰接模型和技能的保留与细化，以服务重复出现的任务。使用 Depth Anything 3 从 RGB 估计的深度，StageCraft 在 34 个任务族中的 46 个基准实例上成功 21 个（45.65%），并取得 54.02/100 的实例平均原生终端得分。预演占所有记录控制步骤的 61.6%。在共同成功的实例上，与 Agent-as-Policy 相比，StageCraft 在记忆任务上使用的机械臂移动命令少 55.7%，原生步骤少 12.0%。代码见 https://github.com/yy-yi/StageCraft"
     },
     {
       "id": "arxiv:2611.34068",
@@ -536,7 +505,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 49.61,
+        "score": 49.38,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2611.34068"
@@ -587,7 +556,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 55.25,
+        "score": 55.01,
         "reason_zh": "分开分析多模态模型的视觉编码与后续处理，适合判断视觉表示本身与训练设计分别贡献了什么。",
         "limitations_zh": "先看论文和项目页的对照实验。本站未核验到作者公开的实现。",
         "evidence_url": "https://arxiv.org/abs/2611.17334"
@@ -654,7 +623,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.79,
+        "score": 47.56,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2611.24433"
@@ -700,7 +669,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.94,
+        "score": 51.71,
         "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
         "evidence_url": "https://arxiv.org/abs/2612.06784"
@@ -730,52 +699,49 @@
       }
     },
     {
-      "id": "arxiv:2611.23807",
-      "arxiv_id": "2611.23807",
+      "id": "arxiv:2612.10406",
+      "arxiv_id": "2612.10406",
       "source": "arXiv",
-      "title_en": "Sightline: Long-Window Speculative Decoding for Fast SVG Generation",
-      "abstract_en": "Scalable Vector Graphics (SVG) generation models write a graphic as code with one forward pass per token, so drawing is slow. Speculative decoding speeds them up losslessly, and block drafters guess many tokens per pass. On SVG, many of their rounds accept the whole draft and end only at the verification window. We find that their misses are rare and clumped, and that they stay accurate far deeper into a block than on natural language. A run-length identity and three propositions show that a longer window pays once the candidates are wide, up to the drafter's horizon. We propose Sightline, which pairs a window as long as the drafter's horizon with a draft tree wide enough to fill it. Experiments cover text-to-SVG and image-to-SVG with three models on six benchmarks from MMSVG, MMSVG-2M and SArena. In every setting, Sightline is the fastest of the compared lossless decoders. On SArena, it stays the fastest when every decoder shares one loop control. It also leads in almost every setting of six models from four other families, which write SVG code, compressed SVG tokens or Lottie JSON. Analyses trace the lead to rounds that shorter windows cut off, both in loop-free content and in loops. Speculative decoding also saves time for choosing samples by rendering, which beats choosing by likelihood. These results suggest that speculative decoding on vector graphics should verify as far as the drafter sees. Code and data are available at https://github.com/LiZaiyuan0619/Sightline.",
-      "source_comment": "45 pages, 23 figures, 34 tables. Code: https://github.com/LiZaiyuan0619/Sightline",
-      "published_at": "2026-11-18T04:12:31.000Z",
+      "title_en": "Text-Residual Visual Token Pruning for Efficient Vision-Language Models via Reinforcement Learning",
+      "abstract_en": "Visual token pruning is an important approach to accelerating vision--language models (VLMs). Most existing training-free methods use fixed heuristics to estimate token importance, but their effectiveness varies substantially across architectures and compression budgets. To address these limitations, we propose \\textbf{R}einforcement \\textbf{L}earning for \\textbf{T}oken \\textbf{R}eduction (\\textbf{RLTR}), which learns token selection directly from feedback provided by the frozen target VLM. This direct feedback allows the pruning policy to account for the characteristics of each VLM architecture. RLTR employs a text-residual pruner that models instruction-conditioned importance as a residual correction to a visual-only estimate, providing a stable optimization path and reducing the learning burden to capturing instruction-dependent importance shifts. To reduce sensitivity to compression budgets, RLTR samples token rankings from a Plackett--Luce policy via Gumbel perturbations and uses their prefixes to construct progressive trajectories from mild to aggressive pruning. The target VLM evaluates the intermediate selections, and rewards collected across stages jointly optimize the entire pruning trajectory. Extensive experiments demonstrate that RLTR advances the empirical Pareto frontier on Qwen3-VL and achieves the most consistent performance--efficiency trade-off across compression budgets on LLaVA-1.5. Our code is available at https://github.com/JHW5981/RLTR",
+      "published_at": "2026-12-07T06:07:39.000Z",
       "published_precision": "day",
       "authors": [
-        "Yanchao Li",
-        "Ben Gao",
-        "Jiaqing Xie",
-        "Yusu Zhang",
-        "Beilun Wang",
-        "Yanbo Wang",
-        "Xiaohua Xu",
-        "Nanqing Dong",
-        "Tianfan Fu",
-        "Zhongyu Huang"
+        "Huawei Ji",
+        "Junran Zhang",
+        "Baixi Chen",
+        "Yuanhao Sun",
+        "Cheng Deng",
+        "Jiaxin Ding",
+        "Luoyi Fu",
+        "Xinbing Wang"
       ],
       "cats": [
         "cs.CV",
-        "cs.CL",
-        "cs.LG"
+        "cs.AI"
       ],
-      "url": "https://arxiv.org/abs/2611.23807",
-      "html_url": "https://arxiv.org/abs/2611.23807",
-      "pdf_url": "https://arxiv.org/pdf/2611.23807",
+      "url": "https://arxiv.org/abs/2612.10406",
+      "html_url": "https://arxiv.org/abs/2612.10406",
+      "pdf_url": "https://arxiv.org/pdf/2612.10406",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/LiZaiyuan0619/Sightline",
-          "checked_at": "2026-12-03T15:21:24.913Z"
+          "url": "https://github.com/JHW5981/RLTR",
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
         "primary_topic": "efficiency",
         "topics": [
-          "efficiency"
+          "efficiency",
+          "multimodal"
         ],
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/LiZaiyuan0619/Sightline",
-            "checked_at": "2026-12-03T15:21:24.913Z"
+            "url": "https://github.com/JHW5981/RLTR",
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -783,13 +749,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.68,
+        "score": 52.54,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
-        "evidence_url": "https://arxiv.org/abs/2611.23807"
+        "evidence_url": "https://arxiv.org/abs/2612.10406"
       },
-      "title_zh": "Sightline：用于快速SVG生成的长窗口投机解码",
-      "abstract_zh": "可缩放矢量图形（SVG）生成模型将图形写为代码，每个token需要一次前向传播，因此绘制速度较慢。投机解码可以在无损情况下加速它们，而块式草稿器每次可猜测多个token。在SVG上，它们的许多轮次会接受整个草稿，并只在验证窗口处结束。我们发现其未命中很少且成簇出现，并且它们在块内比在自然语言中深入得多仍能保持准确。一个游程恒等式和三个命题表明，一旦候选足够宽，更长的窗口是有益的，直至草稿器的视野上限。我们提出Sightline，将窗口长度设为与草稿器视野一样长，并配以足够宽以填满该窗口的草稿树。实验涵盖文本到SVG和图像到SVG，使用三个模型，在来自MMSVG、MMSVG-2M和SArena的六个基准上进行。在每种设置下，Sightline都是所比较的无损解码器中最快的。在SArena上，当所有解码器共享同一循环控制时，它仍然最快。在来自另外四个模型家族的六个模型（其输出SVG代码、压缩SVG token或Lottie JSON）的几乎所有设置中，它也领先。分析将这一领先追溯到较短窗口会截断的轮次，无论是在无循环内容还是在循环中。投机解码也为通过渲染选择样本节省时间，这优于按似然选择。这些结果表明，在矢量图形上的投机解码应验证到草稿器所能看到的程度。代码和数据见 https://github.com/LiZaiyuan0619/Sightline。"
+      "title_zh": "通过强化学习实现文本残差视觉 token 剪枝，以提升视觉语言模型效率",
+      "abstract_zh": "视觉 token 剪枝是加速视觉语言模型（VLM）的重要方法。大多数现有免训练方法使用固定启发式来估计 token 重要性，但其有效性在不同架构和压缩预算下差异很大。为解决这些局限，我们提出用于 token 缩减的强化学习（RLTR），它直接从冻结目标 VLM 提供的反馈中学习 token 选择。这种直接反馈使剪枝策略能够考虑每个 VLM 架构的特性。RLTR 采用文本残差剪枝器，将指令条件的重要性建模为对纯视觉估计的残差校正，从而提供稳定的优化路径，并减轻学习负担，只需捕捉依赖指令的重要性变化。为降低对压缩预算的敏感性，RLTR 通过 Gumbel 扰动从 Plackett–Luce 策略中采样 token 排序，并使用其前缀构建从温和到激进剪枝的渐进轨迹。目标 VLM 评估中间选择，跨阶段收集的奖励共同优化整个剪枝轨迹。大量实验表明，RLTR 在 Qwen3-VL 上推进了经验帕累托前沿，并在 LLaVA-1.5 上跨压缩预算实现了最一致的性能-效率权衡。我们的代码见 https://github.com/JHW5981/RLTR"
     },
     {
       "id": "arxiv:2611.14834",
@@ -826,7 +792,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 54.77,
+        "score": 54.53,
         "reason_zh": "为冻结的视觉语言动作模型增加低时延动作验证，适合了解如何比较动作质量和控制开销。",
         "limitations_zh": "论文使用 LIBERO-10 和作者台架机械臂进行实验，迁移到不同机械臂和控制频率要另行评估。",
         "evidence_url": "https://arxiv.org/abs/2611.14834"
@@ -883,7 +849,7 @@
         {
           "kind": "code",
           "url": "https://github.com/dmlc/xgboost",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -895,7 +861,7 @@
           {
             "kind": "code",
             "url": "https://github.com/dmlc/xgboost",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "published"
@@ -929,31 +895,36 @@
       }
     },
     {
-      "id": "arxiv:2612.08358",
-      "arxiv_id": "2612.08358",
+      "id": "arxiv:2612.10137",
+      "arxiv_id": "2612.10137",
       "source": "arXiv",
-      "title_en": "Sufficient Before Necessary: Redundant Visual Pathways in Vision-Language Models",
-      "abstract_en": "How do vision-language models (VLMs) use information from images? In this paper, we run a suite of interpretability experiments on three VLMs (Emu3-Chat, Janus-Pro, and Qwen2.5-VL) doing an object recognition task to investigate how information from images becomes verbalizable in models. Our primary empirical approach is patching activations between model runs with real images and model runs with a blank image. We show that earlier layer activations have sufficient visual evidence for object recognition when patched into a model with a blank image, and later layer activations have necessary visual information, where patching in blank image activations degrades the text output. We also show that this sufficiency-necessity difference arises from redundant visual evidence streams: in a real-image run, patching either the residual stream activations of the last token, or the contribution from image tokens causes little damage, while replacing both causes large degradation. Low-rank patching shows that the information that recovers the target label becomes compact in later (but not the last) layers; removing the label-readout directions sharply reduces this recovery in Janus-Pro, but not in Qwen2.5-VL or Emu3. Together, these results explain why patching and lesioning disagree in object recognition: visual evidence can be available and recoverable before the model locally depends on it, which may contribute to apparent visual underuse.",
-      "source_comment": "Accepted to Findings of EACL 2027. Code: https://github.com/MaaadSpike/sufficient-before-necessary",
-      "published_at": "2026-12-04T22:03:17.000Z",
+      "title_en": "The Object Is the State: A Configuration World Model for Procedural Video Understanding",
+      "abstract_en": "A central question in procedural video understanding, for tasks such as assembling a machine or cooking a dish, is where the procedure stands: which steps are complete, what state the object is in, and whether a mistake has occurred. We argue that progress in such procedures is better represented by the state of the manipulated object than by frame-wise action or step labels. The procedure advances when the object changes, whereas many actions leave it unchanged. Recognizing this state well does not mean timing its changes well. On the standard split of the IMPACT assembly benchmark, the strongest temporal action segmentation model on the same frozen video and image features recognizes the component states almost as well as our model. Yet its transition-F1, which scores changes within one second of their annotation, is 8 points lower. We introduce the Object-Configuration World Model (OCWM), a world model whose state is the configuration of the object, with each component absent, in progress, or in place. OCWM separates visual evidence for the current configuration from evidence for its changes and combines both with admissible dynamics induced from the training recordings. Exact inference yields one posterior for component states and completed steps. OCWM improves the best transition-F1 from 50 to 58 on this split and from 13 to 29 on the IndustReal assembly benchmark. On the CaptainCook4D cooking benchmark, it improves step segmentation by 6.6 F1@50 points over the strongest segmentation model. Applied to two other segmentation models, it raises their transition-F1 on IMPACT by 12 and 13 points. These results support persistent object state and explicit change modeling as a foundation for procedural video understanding. The source code is publicly available at https://github.com/Kratos-Wen/OCWM.",
+      "source_comment": "15 pages, 3 figures, 6 tables. Code: https://github.com/Kratos-Wen/OCWM",
+      "published_at": "2026-12-07T00:17:45.000Z",
       "published_precision": "day",
       "authors": [
-        "Yuanao Wang",
-        "Isabel Papadimitriou"
+        "Di Wen",
+        "Wenhao Guo",
+        "Kailun Yang",
+        "Yufan Chen",
+        "Junwei Zheng",
+        "Ruiping Liu",
+        "Rainer Stiefelhagen",
+        "Kunyu Peng"
       ],
       "cats": [
-        "cs.CL",
         "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2612.08358",
-      "html_url": "https://arxiv.org/abs/2612.08358",
-      "pdf_url": "https://arxiv.org/pdf/2612.08358",
-      "field": "nlp",
+      "url": "https://arxiv.org/abs/2612.10137",
+      "html_url": "https://arxiv.org/abs/2612.10137",
+      "pdf_url": "https://arxiv.org/pdf/2612.10137",
+      "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/MaaadSpike/sufficient-before-necessary",
-          "checked_at": "2026-12-08T02:34:17.302Z"
+          "url": "https://github.com/Kratos-Wen/OCWM",
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -964,8 +935,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/MaaadSpike/sufficient-before-necessary",
-            "checked_at": "2026-12-08T02:34:17.302Z"
+            "url": "https://github.com/Kratos-Wen/OCWM",
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -973,13 +944,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.15,
+        "score": 52.47,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
-        "evidence_url": "https://arxiv.org/abs/2612.08358"
+        "evidence_url": "https://arxiv.org/abs/2612.10137"
       },
-      "title_zh": "充分先于必要：视觉语言模型中的冗余视觉通路",
-      "abstract_zh": "视觉语言模型（VLM）如何利用图像信息？本文在三个 VLM（Emu3-Chat、Janus-Pro 和 Qwen2.5-VL）上执行物体识别任务，开展一系列可解释性实验，以研究图像信息如何在模型中变得可言语化。我们的主要实证方法是在使用真实图像的模型运行与使用空白图像的模型运行之间进行激活补丁。我们表明，当把较早层的激活补丁到使用空白图像的模型中时，这些激活具有足以进行物体识别的视觉证据；而较后层的激活具有必要的视觉信息，将空白图像的激活补丁进去会降低文本输出。我们还表明，这种充分性-必要性差异源于冗余的视觉证据流：在真实图像运行中，补丁最后一个 token 的残差流激活，或补丁来自图像 token 的贡献，造成的损害都很小，而同时替换两者会导致大幅退化。低秩补丁显示，恢复目标标签的信息在较后层（但不是最后一层）变得紧凑；移除标签读出方向会大幅降低 Janus-Pro 中的这种恢复，但在 Qwen2.5-VL 或 Emu3 中不会。总之，这些结果解释了为什么在物体识别中补丁与损伤会不一致：视觉证据可以在模型局部依赖它之前就已可用且可恢复，这可能促成了表面上的视觉利用不足。"
+      "title_zh": "对象即状态：一种用于过程视频理解的配置世界模型",
+      "abstract_zh": "在过程视频理解中，对于组装机器或烹饪菜肴等任务，一个核心问题是过程进行到何处：哪些步骤已完成、对象处于何种状态，以及是否发生了错误。我们认为，此类过程的进展更适合由被操作对象的状态来表示，而不是由逐帧动作或步骤标签表示。当对象发生变化时，过程才推进，而许多动作并不会改变对象。很好地识别这种状态并不意味着能很好地把握其变化时机。在 IMPACT 组装基准的标准划分上，使用相同冻结视频和图像特征的最强时序动作分割模型识别组件状态的能力几乎与我们的模型相当。然而，其 transition-F1（在标注时间一秒内对变化进行评分）低了 8 个百分点。我们引入对象配置世界模型（OCWM），其状态是对象的配置，每个组件处于缺失、进行中或就位状态。OCWM 将对当前配置的视觉证据与对其变化的证据分开，并结合从训练记录中归纳出的可允许动态。精确推断产生一个关于组件状态和已完成步骤的后验。OCWM 在该划分上将最佳 transition-F1 从 50 提高到 58，在 IndustReal 组装基准上从 13 提高到 29。在 CaptainCook4D 烹饪基准上，它比最强的分割模型将步骤分割提高了 6.6 个 F1@50 点。应用于另外两个分割模型时，它将其在 IMPACT 上的 transition-F1 分别提高 12 和 13 个百分点。这些结果支持将持久对象状态和显式变化建模作为过程视频理解的基础。源代码公开于 https://github.com/Kratos-Wen/OCWM。"
     },
     {
       "id": "arxiv:2611.25457",
@@ -1026,7 +997,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.95,
+        "score": 45.71,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。可查阅原文的方法描述。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2611.25457"
@@ -1082,7 +1053,7 @@
         {
           "kind": "code",
           "url": "https://github.com/bmild/nerf",
-          "checked_at": "2026-12-01T03:03:12.681Z"
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -1094,7 +1065,7 @@
           {
             "kind": "code",
             "url": "https://github.com/bmild/nerf",
-            "checked_at": "2026-12-01T03:03:12.681Z"
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "published"
@@ -1128,31 +1099,40 @@
       }
     },
     {
-      "id": "arxiv:2611.33625",
-      "arxiv_id": "2611.33625",
+      "id": "arxiv:2611.23807",
+      "arxiv_id": "2611.23807",
       "source": "arXiv",
-      "title_en": "State Space Attention: Learning Context-Dependent Memory Retention",
-      "abstract_en": "Standard attention's key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard attention. A learned scorer rescores every chunk against newly arriving context and the rest of memory. A fixed-context Transformer is then the special case that always keeps the most recent tokens. We train the scorer and reader jointly, either moving gradually from a differentiable soft weighting of memories to hard retention, or with hard retention from the start. To produce signal for the scorer, we generate supervised samples during training, a technique we call recovery. We compare SSA with recurrent models, bounded-memory attention methods, and full-attention Transformers across retrieval, variable tracking, multi-hop reasoning, and language modeling. On our retrieval and reasoning benchmarks, SSA matches or comes within a few points of full attention on most tasks, far outperforms a Transformer with the same readable budget on every long-context retrieval task we evaluate, and matches or outperforms one with about 4 times that budget, while using constant inference memory. The largest remaining gap to full attention at small language model scale is on RULER. SSA makes a fixed number of tokens useful over a longer context, and since it reads memory with standard attention, we propose that it can be stacked with KV cache eviction methods. We also pretrain and post-train 400M-parameter models and measure how SSA's training and inference costs scale with context length and model size. Together, these experiments examine the capabilities and limitations of learned memory retention for long-context sequence modeling.",
-      "source_comment": "36 pages, 3 figures, 37 tables. Code: https://github.com/Ege-Cakar/State-Space-Attention",
-      "published_at": "2026-11-25T01:56:07.000Z",
+      "title_en": "Sightline: Long-Window Speculative Decoding for Fast SVG Generation",
+      "abstract_en": "Scalable Vector Graphics (SVG) generation models write a graphic as code with one forward pass per token, so drawing is slow. Speculative decoding speeds them up losslessly, and block drafters guess many tokens per pass. On SVG, many of their rounds accept the whole draft and end only at the verification window. We find that their misses are rare and clumped, and that they stay accurate far deeper into a block than on natural language. A run-length identity and three propositions show that a longer window pays once the candidates are wide, up to the drafter's horizon. We propose Sightline, which pairs a window as long as the drafter's horizon with a draft tree wide enough to fill it. Experiments cover text-to-SVG and image-to-SVG with three models on six benchmarks from MMSVG, MMSVG-2M and SArena. In every setting, Sightline is the fastest of the compared lossless decoders. On SArena, it stays the fastest when every decoder shares one loop control. It also leads in almost every setting of six models from four other families, which write SVG code, compressed SVG tokens or Lottie JSON. Analyses trace the lead to rounds that shorter windows cut off, both in loop-free content and in loops. Speculative decoding also saves time for choosing samples by rendering, which beats choosing by likelihood. These results suggest that speculative decoding on vector graphics should verify as far as the drafter sees. Code and data are available at https://github.com/LiZaiyuan0619/Sightline.",
+      "source_comment": "45 pages, 23 figures, 34 tables. Code: https://github.com/LiZaiyuan0619/Sightline",
+      "published_at": "2026-11-18T04:12:31.000Z",
       "published_precision": "day",
       "authors": [
-        "Ege Çakar",
-        "Cengiz Pehlevan"
+        "Yanchao Li",
+        "Ben Gao",
+        "Jiaqing Xie",
+        "Yusu Zhang",
+        "Beilun Wang",
+        "Yanbo Wang",
+        "Xiaohua Xu",
+        "Nanqing Dong",
+        "Tianfan Fu",
+        "Zhongyu Huang"
       ],
       "cats": [
-        "cs.LG",
-        "cs.CL"
+        "cs.CV",
+        "cs.CL",
+        "cs.LG"
       ],
-      "url": "https://arxiv.org/abs/2611.33625",
-      "html_url": "https://arxiv.org/abs/2611.33625",
-      "pdf_url": "https://arxiv.org/pdf/2611.33625",
-      "field": "ml",
+      "url": "https://arxiv.org/abs/2611.23807",
+      "html_url": "https://arxiv.org/abs/2611.23807",
+      "pdf_url": "https://arxiv.org/pdf/2611.23807",
+      "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-          "checked_at": "2026-12-04T13:55:06.883Z"
+          "url": "https://github.com/LiZaiyuan0619/Sightline",
+          "checked_at": "2026-12-03T15:21:24.913Z"
         }
       ],
       "ai_frontier": {
@@ -1163,8 +1143,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-            "checked_at": "2026-12-04T13:55:06.883Z"
+            "url": "https://github.com/LiZaiyuan0619/Sightline",
+            "checked_at": "2026-12-03T15:21:24.913Z"
           }
         ],
         "stage": "preprint"
@@ -1172,41 +1152,47 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.53,
+        "score": 47.45,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
-        "evidence_url": "https://arxiv.org/abs/2611.33625"
+        "evidence_url": "https://arxiv.org/abs/2611.23807"
       },
-      "title_zh": "状态空间注意力（State Space Attention）：学习上下文相关的记忆保留",
-      "abstract_zh": "标准注意力的键值缓存随上下文长度线性增长。对其加以限制就引出了一个问题：序列模型应为长上下文推理保留什么。我们认为这一选择应当被学习，并提出状态空间注意力（State Space Attention, SSA），它学习保留一组有界的过去表示，并用标准注意力读取这些表示。一个学习得到的评分器会根据新到达的上下文和记忆的其余部分对每个块重新评分。于是，固定上下文 Transformer 是始终保留最近 token 的特例。我们联合训练评分器和读取器，要么从对记忆的可微软加权逐步过渡到硬保留，要么从一开始就采用硬保留。为了给评分器产生信号，我们在训练期间生成监督样本，这一技术我们称为 recovery。我们在检索、变量跟踪、多跳推理和语言建模任务上，将 SSA 与循环模型、有界记忆注意力方法和全注意力 Transformer 进行比较。在我们的检索和推理基准上，SSA 在大多数任务上与全注意力相当或差距在几个百分点以内，在我们评估的每个长上下文检索任务上，都远远优于具有相同可读预算的 Transformer，并且与具有约 4 倍该预算的 Transformer 相当或更优，同时使用恒定的推理内存。在小语言模型规模下，与全注意力相比剩余的最大差距在 RULER 上。SSA 使固定数量的 token 在更长的上下文中发挥作用，并且由于它用标准注意力读取记忆，我们提出它可以与 KV 缓存驱逐方法叠加。我们还预训练和后训练了 400M 参数模型，并测量 SSA 的训练和推理成本如何随上下文长度和模型大小扩展。这些实验共同考察了用于长上下文序列建模的学习式记忆保留的能力和局限性。"
+      "title_zh": "Sightline：用于快速SVG生成的长窗口投机解码",
+      "abstract_zh": "可缩放矢量图形（SVG）生成模型将图形写为代码，每个token需要一次前向传播，因此绘制速度较慢。投机解码可以在无损情况下加速它们，而块式草稿器每次可猜测多个token。在SVG上，它们的许多轮次会接受整个草稿，并只在验证窗口处结束。我们发现其未命中很少且成簇出现，并且它们在块内比在自然语言中深入得多仍能保持准确。一个游程恒等式和三个命题表明，一旦候选足够宽，更长的窗口是有益的，直至草稿器的视野上限。我们提出Sightline，将窗口长度设为与草稿器视野一样长，并配以足够宽以填满该窗口的草稿树。实验涵盖文本到SVG和图像到SVG，使用三个模型，在来自MMSVG、MMSVG-2M和SArena的六个基准上进行。在每种设置下，Sightline都是所比较的无损解码器中最快的。在SArena上，当所有解码器共享同一循环控制时，它仍然最快。在来自另外四个模型家族的六个模型（其输出SVG代码、压缩SVG token或Lottie JSON）的几乎所有设置中，它也领先。分析将这一领先追溯到较短窗口会截断的轮次，无论是在无循环内容还是在循环中。投机解码也为通过渲染选择样本节省时间，这优于按似然选择。这些结果表明，在矢量图形上的投机解码应验证到草稿器所能看到的程度。代码和数据见 https://github.com/LiZaiyuan0619/Sightline。"
     },
     {
-      "id": "arxiv:2612.04330",
-      "arxiv_id": "2612.04330",
+      "id": "arxiv:2612.06147",
+      "arxiv_id": "2612.06147",
       "source": "arXiv",
-      "title_en": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
-      "abstract_en": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
-      "published_at": "2026-12-02T18:52:12.000Z",
+      "title_en": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+      "abstract_en": "A deployed generalist robot policy continually produces rollouts that can be used to improve its performance. The key question is how to train on these rollouts when they mix successes and failures. Imitating only the successful rollouts gives limited gain because they reflect behavior the policy already performs, whereas failed rollouts reveal where the policy still needs to improve. Existing post-training methods typically use the failures through learned value models or quality scores, yet these estimates are noisy and judge each rollout in isolation. We introduce LoopEngine, a recursive post-training framework that efficiently improves a generalist policy from both its successful and failed rollouts using only binary task results. LoopEngine first imitates successful rollouts and then learns from failed rollouts by comparing each task result with those of the other rollouts in its group. This comparison also includes the previous round, so it can still give feedback when all current results are identical. The updated policy is redeployed to collect the next round. We evaluate LoopEngine across simulation benchmarks and real-world settings, where it consistently improves policy performance and enables effective post-training across both single-task and multitask manipulation settings.",
+      "source_comment": "25 pages, 11 figures, 14 tables. Project page: https://bofangjia.github.io/LoopEngine/ Code: https://github.com/BofangJia/LoopEngine",
+      "published_at": "2026-12-03T17:41:07.000Z",
       "published_precision": "day",
       "authors": [
-        "Yang Yi",
-        "Heqing Yang",
-        "Haojun Xu",
-        "Linjiang Huang",
-        "Si Liu"
+        "Bofang Jia",
+        "Runxu He",
+        "Xinyang Song",
+        "Fengyin Ke",
+        "Jingbo Gao",
+        "Qi Zhang",
+        "Wei Xiao",
+        "Zhenyu Wu",
+        "Haichao Liu",
+        "Haoqian Wang"
       ],
       "cats": [
         "cs.RO"
       ],
-      "url": "https://arxiv.org/abs/2612.04330",
-      "html_url": "https://arxiv.org/abs/2612.04330",
-      "pdf_url": "https://arxiv.org/pdf/2612.04330",
+      "url": "https://arxiv.org/abs/2612.06147",
+      "html_url": "https://arxiv.org/abs/2612.06147",
+      "pdf_url": "https://arxiv.org/pdf/2612.06147",
       "field": "robotics",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/yy-yi/StageCraft",
-          "checked_at": "2026-12-03T15:21:24.913Z"
+          "url": "https://github.com/BofangJia/LoopEngine",
+          "checked_at": "2026-12-08T02:34:17.302Z"
         }
       ],
       "ai_frontier": {
@@ -1217,8 +1203,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/yy-yi/StageCraft",
-            "checked_at": "2026-12-03T15:21:24.913Z"
+            "url": "https://github.com/BofangJia/LoopEngine",
+            "checked_at": "2026-12-08T02:34:17.302Z"
           }
         ],
         "stage": "preprint"
@@ -1226,13 +1212,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.58,
-        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
+        "score": 49.6,
+        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。可查阅原文的方法描述。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
-        "evidence_url": "https://arxiv.org/abs/2612.04330"
+        "evidence_url": "https://arxiv.org/abs/2612.06147"
       },
-      "title_zh": "行动前预演：面向机器人操作的闭环场景重建",
-      "abstract_zh": "机器人操作需要对场景的几何结构与关节运动进行推理，但候选运动背后的空间假设往往是隐式的。我们提出 StageCraft，一个无需训练的智能体框架，通过在机器人执行前预演运动，使这些假设可被检查。StageCraft 从 RGB 视图、估计深度、物体掩码、相机标定和机器人状态中迭代重建与任务相关的铰接式三维场景，并将其用作可重置沙盒。预演失败后，智能体检查失败原因，并在重新规划前修正动作或场景。在将轨迹发送给机器人之前，StageCraft 依据任务特定标准审查该轨迹，验证源观测是最新的，并检查速度限制。受保护执行中的观测会为下一次场景更新提供信息。预演与执行证据用于指导可复用场景资产、铰接模型和技能的保留与细化，以服务重复出现的任务。使用 Depth Anything 3 从 RGB 估计的深度，StageCraft 在 34 个任务族中的 46 个基准实例上成功 21 个（45.65%），并取得 54.02/100 的实例平均原生终端得分。预演占所有记录控制步骤的 61.6%。在共同成功的实例上，与 Agent-as-Policy 相比，StageCraft 在记忆任务上使用的机械臂移动命令少 55.7%，原生步骤少 12.0%。代码见 https://github.com/yy-yi/StageCraft"
+      "title_zh": "LoopEngine：基于部署 rollout 的通用机器人策略递归自我改进",
+      "abstract_zh": "已部署的通用机器人策略会持续产生 rollout，这些 rollout 可用于提升其性能。关键问题在于，当这些 rollout 混合成功与失败时，如何在其上训练。仅模仿成功的 rollout 带来的收益有限，因为它们反映的是策略已经执行的行为；而失败的 rollout 则揭示了策略仍需改进之处。现有后训练方法通常通过学习到的价值模型或质量分数来利用失败样本，但这些估计存在噪声，并且孤立地评判每个 rollout。我们提出 LoopEngine，一种递归后训练框架，仅使用二值任务结果，从成功和失败的 rollout 中高效改进通用策略。LoopEngine 首先模仿成功的 rollout，然后通过将每个任务结果与其组内其他 rollout 的结果进行比较，从失败的 rollout 中学习。该比较还包含上一轮，因此即使当前所有结果相同，它仍能给出反馈。更新后的策略会重新部署以收集下一轮数据。我们在仿真基准和真实环境中评估 LoopEngine，它持续提升策略性能，并在单任务和多任务操作设置中实现有效的后训练。"
     },
     {
       "id": "arxiv:2611.37497",
@@ -1279,7 +1265,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 48.2,
+        "score": 47.96,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。可查阅原文的方法描述。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2611.37497"
@@ -1288,54 +1274,31 @@
       "abstract_zh": "PDE基础模型（PDE-FMs）有望实现通用代理仿真，但将预训练模型部署到新的物理工况时不可避免地会引入分布不匹配，因而需要任务特定的后训练。主流方法监督微调（SFT）本质上是离策略的：模型在预生成状态上训练，却在评估时以自回归方式基于自身预测进行。在混沌工况中，这种不匹配是灾难性的，因为每一步误差会沿Lyapunov谱呈指数累积，而在可预测视界之外进行逐点精确轨迹匹配会成为不适定的训练信号。为解决这一问题，我们提出Solver-as-Teacher（SaT），一种面向PDE-FMs的同策略后训练框架。训练期间，学生模型自回归展开；数值求解器从每个学生模型访问过的状态分支生成多步校正目标；学生模型根据这些求解器校正进行更新，学习校正自身的展开动力学。我们在一个统一的后训练套件中实例化SaT，该套件包含SFT、物理知情的时间对齐以及学习型教师同策略蒸馏。在七个二维/三维PDE基准和六个预训练PDE-FMs上，SaT变体在24个分布内模型-任务对中的23个取得了最低的50步展开RMSE。最佳SaT变体相比SFT将RMSE最多降低90.0%，并且SaT在所有七个OOD参数偏移基准上取得最低RMSE。代码可在https://github.com/tum-pbs/Solver-as-Teacher获取。"
     },
     {
-      "id": "arxiv:2612.05443",
-      "arxiv_id": "2612.05443",
+      "id": "arxiv:2612.08358",
+      "arxiv_id": "2612.08358",
       "source": "arXiv",
-      "cats": [
-        "cs.LG"
-      ],
-      "title_en": "Source-Free Cross-Domain Continual Learning via Orthogonal Sharpness-Aware Vision Language Models",
-      "title_zh": "基于正交锐度感知视觉语言模型的无源跨域持续学习",
-      "abstract_en": "The goal of source-free cross-domain continual learning is to transfer knowledge of a source continual learner across to a target continual learner without any labels while protecting the privacy and integrity of the source continual learner and its corresponding data. A recent work in this domain suffers from poor plasticity where both models are fixed and rely only on prototypes and covariance matrices using random Fourier features. Another gap lies in the rigid structure where the classification decision is drawn from two decoupled branches. This paper proposes orthogonal sharpness-aware vision-language model (OSA-VLM) which learns a task-specific differential LoRA expert per task on top of a frozen CLIP backbone, such that the update of a new task is fully isolated from previous tasks using the sharpness-aware optimization strategy toward flat minima, thus avoiding the catastrophic interference problem. To remedy the domain shift, OSA-VLM applies the dataset distillation technique where source knowledge is transformed into a compact set of synthetic anchors. Since no task identifier is available at test time, a non-parametric router selects an expert of every test sample through the Mahalanobis distance with a shared covariance matrix. Our rigorous experiments confirms the advantage of OSA-VLM where it outperforms prior arts with up to 20% margins. The code of our algorithm is open-sourced in https://github.com/amri-muhaimin-au/osa-vlm.",
-      "abstract_zh": "无源跨域持续学习的目标是在不使用任何标签的情况下，把源持续学习器的知识迁移到目标持续学习器，同时保护源模型及其数据的隐私与完整性。该方向近期工作可塑性较差：两个模型均被冻结，仅依赖随机傅里叶特征下的原型与协方差矩阵；另一个缺陷是分类决策取自两个解耦分支的刚性结构。本文提出正交锐度感知视觉语言模型（OSA-VLM）：在冻结的 CLIP 主干上为每个任务学习一个任务特定的差分 LoRA 专家，并通过面向平坦极小值的锐度感知优化策略，使新任务的更新与旧任务完全隔离，从而避免灾难性干扰。为缓解域偏移，OSA-VLM 采用数据集蒸馏，把源知识转化为一组紧凑的合成锚点。由于测试时没有任务标识，采用非参数路由器，以共享协方差矩阵下的马氏距离为每个测试样本选择专家。严格实验证实了 OSA-VLM 的优势，其超越先前方法最高达 20% 的幅度。算法代码已开源于 https://github.com/amri-muhaimin-au/osa-vlm。",
-      "highlight_zh": "冻结 CLIP 加任务级 LoRA 专家与锐度感知，无源持续学习领先 20%",
-      "digest_zh": "【研究什么】现实中的模型常要在新领域里不断学新任务，但源领域的模型和数据因隐私不能共享，也不能回头访问，这被称为“无源跨域持续学习”。难点有两处：一是不能遗忘旧任务（灾难性遗忘），二是新领域的分布和源领域不同（域偏移）。已有做法把两个模型都冻住，只靠随机傅里叶特征算出的原型和协方差来对齐，可塑性差、学不动；分类还走两条互不耦合的分支，结构僵硬。【方法】作者提出 OSA-VLM：以冻结的 CLIP 视觉语言模型为主干，为每个任务单独训练一个差分 LoRA 专家，相当于给每个任务配一块可插拔的小插件，新任务的更新不会改动旧插件；训练时用锐度感知优化（SAM）把解推向平坦极小值，进一步提升隔离效果。为补上域偏移，用数据集蒸馏把源知识压成少量合成锚点参与训练。测试时并不知道样本属于哪个任务，于是用基于共享协方差矩阵的马氏距离做非参数路由，为每个样本挑选最合适的专家。【结果】实验显示 OSA-VLM 稳定优于此前方法，最高领先幅度约 20%，代码已开源。【为何重要】它把参数高效微调（LoRA）、锐度感知优化与视觉语言模型结合起来，给出了在不共享数据、不访问源模型的前提下持续适应新领域的可行方案，而且推理时不需要任务编号，更贴近真实部署场景。",
-      "authors": [
-        "Amri Muhaimin",
-        "Mahardhika Pratama",
-        "Rizal Hamdan Arigusti",
-        "Sunu Wibirama"
-      ],
-      "url": "https://arxiv.org/abs/2612.05443",
-      "pdf_url": "https://arxiv.org/pdf/2612.05443",
-      "html_url": "https://arxiv.org/abs/2612.05443",
-      "published_at": "2026-12-03T10:38:42.000Z",
-      "upvotes": 0,
-      "heat": 0,
-      "featured": false,
-      "subtags": [
-        "医学影像",
-        "多模态"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "ml",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 51.76,
-        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
-        "evidence_url": "https://arxiv.org/abs/2612.05443"
-      },
-      "source_comment": "Code: https://github.com/amri-muhaimin-au/osa-vlm",
+      "title_en": "Sufficient Before Necessary: Redundant Visual Pathways in Vision-Language Models",
+      "abstract_en": "How do vision-language models (VLMs) use information from images? In this paper, we run a suite of interpretability experiments on three VLMs (Emu3-Chat, Janus-Pro, and Qwen2.5-VL) doing an object recognition task to investigate how information from images becomes verbalizable in models. Our primary empirical approach is patching activations between model runs with real images and model runs with a blank image. We show that earlier layer activations have sufficient visual evidence for object recognition when patched into a model with a blank image, and later layer activations have necessary visual information, where patching in blank image activations degrades the text output. We also show that this sufficiency-necessity difference arises from redundant visual evidence streams: in a real-image run, patching either the residual stream activations of the last token, or the contribution from image tokens causes little damage, while replacing both causes large degradation. Low-rank patching shows that the information that recovers the target label becomes compact in later (but not the last) layers; removing the label-readout directions sharply reduces this recovery in Janus-Pro, but not in Qwen2.5-VL or Emu3. Together, these results explain why patching and lesioning disagree in object recognition: visual evidence can be available and recoverable before the model locally depends on it, which may contribute to apparent visual underuse.",
+      "source_comment": "Accepted to Findings of EACL 2027. Code: https://github.com/MaaadSpike/sufficient-before-necessary",
+      "published_at": "2026-12-04T22:03:17.000Z",
       "published_precision": "day",
+      "authors": [
+        "Yuanao Wang",
+        "Isabel Papadimitriou"
+      ],
+      "cats": [
+        "cs.CL",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.08358",
+      "html_url": "https://arxiv.org/abs/2612.08358",
+      "pdf_url": "https://arxiv.org/pdf/2612.08358",
+      "field": "nlp",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/amri-muhaimin-au/osa-vlm",
-          "checked_at": "2026-12-04T13:55:06.883Z"
+          "url": "https://github.com/MaaadSpike/sufficient-before-necessary",
+          "checked_at": "2026-12-08T02:34:17.302Z"
         }
       ],
       "ai_frontier": {
@@ -1346,12 +1309,22 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/amri-muhaimin-au/osa-vlm",
-            "checked_at": "2026-12-04T13:55:06.883Z"
+            "url": "https://github.com/MaaadSpike/sufficient-before-necessary",
+            "checked_at": "2026-12-08T02:34:17.302Z"
           }
         ],
         "stage": "preprint"
-      }
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 51.91,
+        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
+        "evidence_url": "https://arxiv.org/abs/2612.08358"
+      },
+      "title_zh": "充分先于必要：视觉语言模型中的冗余视觉通路",
+      "abstract_zh": "视觉语言模型（VLM）如何利用图像信息？本文在三个 VLM（Emu3-Chat、Janus-Pro 和 Qwen2.5-VL）上执行物体识别任务，开展一系列可解释性实验，以研究图像信息如何在模型中变得可言语化。我们的主要实证方法是在使用真实图像的模型运行与使用空白图像的模型运行之间进行激活补丁。我们表明，当把较早层的激活补丁到使用空白图像的模型中时，这些激活具有足以进行物体识别的视觉证据；而较后层的激活具有必要的视觉信息，将空白图像的激活补丁进去会降低文本输出。我们还表明，这种充分性-必要性差异源于冗余的视觉证据流：在真实图像运行中，补丁最后一个 token 的残差流激活，或补丁来自图像 token 的贡献，造成的损害都很小，而同时替换两者会导致大幅退化。低秩补丁显示，恢复目标标签的信息在较后层（但不是最后一层）变得紧凑；移除标签读出方向会大幅降低 Janus-Pro 中的这种恢复，但在 Qwen2.5-VL 或 Emu3 中不会。总之，这些结果解释了为什么在物体识别中补丁与损伤会不一致：视觉证据可以在模型局部依赖它之前就已可用且可恢复，这可能促成了表面上的视觉利用不足。"
     },
     {
       "id": "arxiv:2611.15433",
@@ -1410,7 +1383,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.92,
+        "score": 45.68,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2611.15433"
@@ -1466,13 +1439,370 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.88,
+        "score": 46.65,
         "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
         "evidence_url": "https://arxiv.org/abs/2611.19773"
       },
       "title_zh": "SemLite-GS：面向无人机倾斜影像轻量级建筑重建的语义选择性并行高斯泼溅",
       "abstract_zh": "轻量级三维建筑模型可支持城市空间分析，但其生产通常需要稠密场景重建、建筑提取和网格简化。尽管三维高斯泼溅（3DGS）比传统多视图立体更高效，但现有大规模方法缺乏语义选择与并行实例级训练。我们提出 SemLite-GS，一个以建筑为中心的框架，可从大规模无人机倾斜影像重建轻量级建筑网格。首先，正交参考图建立全局一致的建筑身份，并将其传播到倾斜视图，以形成相机-实例对和感兴趣区域。其次，语义选择性并行 PGSR 训练在相关图像区域内联合处理多个对，同时仅更新目标高斯；上下文高斯保持固定以保持可见性。第三，从渲染深度图、不透明度图和法线图中提取的建筑平面引导有符号距离场优化，生成具有自适应多边形分配和明确定义结构边界的网格。在多个大规模无人机数据集上的实验表明，与代表性的全场景 3DGS 方法相比，我们的 SemLite-GS 显著减少了建筑重建时间。在相当的多边形预算下，与传统的稠密重建后接网格简化相比，SemLite-GS 在保留主要平面结构和锐利建筑过渡方面表现更优。源代码见 https://github.com/IRIS-LAB-whu/SemLite-GS。"
+    },
+    {
+      "id": "arxiv:2611.33625",
+      "arxiv_id": "2611.33625",
+      "source": "arXiv",
+      "title_en": "State Space Attention: Learning Context-Dependent Memory Retention",
+      "abstract_en": "Standard attention's key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard attention. A learned scorer rescores every chunk against newly arriving context and the rest of memory. A fixed-context Transformer is then the special case that always keeps the most recent tokens. We train the scorer and reader jointly, either moving gradually from a differentiable soft weighting of memories to hard retention, or with hard retention from the start. To produce signal for the scorer, we generate supervised samples during training, a technique we call recovery. We compare SSA with recurrent models, bounded-memory attention methods, and full-attention Transformers across retrieval, variable tracking, multi-hop reasoning, and language modeling. On our retrieval and reasoning benchmarks, SSA matches or comes within a few points of full attention on most tasks, far outperforms a Transformer with the same readable budget on every long-context retrieval task we evaluate, and matches or outperforms one with about 4 times that budget, while using constant inference memory. The largest remaining gap to full attention at small language model scale is on RULER. SSA makes a fixed number of tokens useful over a longer context, and since it reads memory with standard attention, we propose that it can be stacked with KV cache eviction methods. We also pretrain and post-train 400M-parameter models and measure how SSA's training and inference costs scale with context length and model size. Together, these experiments examine the capabilities and limitations of learned memory retention for long-context sequence modeling.",
+      "source_comment": "36 pages, 3 figures, 37 tables. Code: https://github.com/Ege-Cakar/State-Space-Attention",
+      "published_at": "2026-11-25T01:56:07.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Ege Çakar",
+        "Cengiz Pehlevan"
+      ],
+      "cats": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2611.33625",
+      "html_url": "https://arxiv.org/abs/2611.33625",
+      "pdf_url": "https://arxiv.org/pdf/2611.33625",
+      "field": "ml",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/Ege-Cakar/State-Space-Attention",
+          "checked_at": "2026-12-04T13:55:06.883Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "efficiency",
+        "topics": [
+          "efficiency"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/Ege-Cakar/State-Space-Attention",
+            "checked_at": "2026-12-04T13:55:06.883Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 47.29,
+        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
+        "evidence_url": "https://arxiv.org/abs/2611.33625"
+      },
+      "title_zh": "状态空间注意力（State Space Attention）：学习上下文相关的记忆保留",
+      "abstract_zh": "标准注意力的键值缓存随上下文长度线性增长。对其加以限制就引出了一个问题：序列模型应为长上下文推理保留什么。我们认为这一选择应当被学习，并提出状态空间注意力（State Space Attention, SSA），它学习保留一组有界的过去表示，并用标准注意力读取这些表示。一个学习得到的评分器会根据新到达的上下文和记忆的其余部分对每个块重新评分。于是，固定上下文 Transformer 是始终保留最近 token 的特例。我们联合训练评分器和读取器，要么从对记忆的可微软加权逐步过渡到硬保留，要么从一开始就采用硬保留。为了给评分器产生信号，我们在训练期间生成监督样本，这一技术我们称为 recovery。我们在检索、变量跟踪、多跳推理和语言建模任务上，将 SSA 与循环模型、有界记忆注意力方法和全注意力 Transformer 进行比较。在我们的检索和推理基准上，SSA 在大多数任务上与全注意力相当或差距在几个百分点以内，在我们评估的每个长上下文检索任务上，都远远优于具有相同可读预算的 Transformer，并且与具有约 4 倍该预算的 Transformer 相当或更优，同时使用恒定的推理内存。在小语言模型规模下，与全注意力相比剩余的最大差距在 RULER 上。SSA 使固定数量的 token 在更长的上下文中发挥作用，并且由于它用标准注意力读取记忆，我们提出它可以与 KV 缓存驱逐方法叠加。我们还预训练和后训练了 400M 参数模型，并测量 SSA 的训练和推理成本如何随上下文长度和模型大小扩展。这些实验共同考察了用于长上下文序列建模的学习式记忆保留的能力和局限性。"
+    },
+    {
+      "id": "arxiv:2611.33010",
+      "arxiv_id": "2611.33010",
+      "source": "arXiv",
+      "cats": [
+        "cs.CV",
+        "cs.AI",
+        "cs.RO"
+      ],
+      "title_en": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
+      "title_zh": "具身智能未通过镜像测试：一面简单的镜子即可击溃机器人策略",
+      "abstract_en": "Can a simple mirror expose the limitations of today's robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions. Across five policies spanning Vision-Language-Action models, World Action Models, and agentic policies, every mirror condition reduces aggregate success rates: averaged over the three conditions, the drop ranges from 10.8 to 56.7 percentage points across policies, and it reaches 62.5 points on the mirrored tabletop. Because a mirror is also a physical obstacle, we compare it against geometrically matched non-reflective panels; 50--88\\% of mirror-specific failures occur without recorded robot--panel contact, so direct collisions alone do not explain the degradation. Trajectory and contact analyses instead reveal recurring behaviors consistent with phantom targeting of reflected objects and spatial mislocalization of real ones. Targeted diagnostics further characterize grasping near reflections, policy-dependent pushing progress, and physical-target interaction under main-camera occlusion. Real-robot experiments with $π_{0.5}$ and FastWAM also show lower overall success rates under the upright-mirror and mirrored-tabletop conditions. These findings reveal a shared vulnerability to reflective environments across diverse robot policies and motivate reflection-aware evaluation of embodied intelligence. Code is available at https://github.com/iPPLab/robodojo-mirror.",
+      "abstract_zh": "一面简单的镜子能否暴露当今机器人操作策略的局限？受动物认知中镜像自我识别测试启发，我们考察机器人策略能否在含自身倒影的场景中可靠地操作物体。我们构建 RoboDojo-Mirror 基准，保持任务目标、成功判据与策略检查点不变，对比无镜基线、单镜、双镜与镜面桌面四种条件。在涵盖视觉-语言-动作模型、世界动作模型与智能体策略的五个策略上，各镜像条件均降低总体成功率：三种条件平均下降 10.8 至 56.7 个百分点，镜面桌面条件下降达 62.5 个百分点。由于镜子也是物理障碍，我们与几何匹配的非反射面板对照；50–88% 的镜像特异性失败没有机器人与面板接触的记录，说明单纯碰撞不足以解释性能退化。轨迹与接触分析揭示出与“瞄准倒影中的幻影物体”和真实物体空间定位错误相一致的行为。π0.5 与 FastWAM 的真机实验同样显示竖直镜面与镜面桌面下成功率下降。这些发现表明多种机器人策略对反射环境存在共同脆弱性，并推动反射感知的具身智能评测。",
+      "highlight_zh": "镜像场景令机器人策略成功率最多下降 62.5 个百分点",
+      "digest_zh": "- 研究问题：如今的机器人操作策略（包括视觉-语言-动作模型）在干净、无干扰的场景里表现不错，但真实环境常有镜子、玻璃等反射面。作者借用动物认知里的“镜像自我识别测试”发问：机器人会不会被自己的倒影骗到？\n- 方法：构建基准 RoboDojo-Mirror，在保持任务目标、成功判据与模型权重不变的前提下，把同一批任务分别放到无镜、单镜、双镜和镜面桌面上测试；另设几何形状相同但不可反射的面板作对照，并用轨迹与接触记录分析失败原因；再在真实机器人上用 π0.5 与 FastWAM 验证。\n- 结果：五个策略在所有镜像条件下成功率都下降，平均降低 10.8–56.7 个百分点，镜面桌面最多降 62.5 个百分点。对照实验显示 50–88% 的镜像相关失败并未发生机器人与面板的接触，说明不是单纯碰撞所致；行为分析指向“把倒影当真物体去抓”和“真实物体定位偏移”。\n- 为何重要：它揭示不同架构的具身智能共享同一类脆弱性，提示评测必须纳入反射等光学干扰，而不能只在理想场景中比较成功率。",
+      "authors": [
+        "Xuanchen Liu",
+        "Hejun Zhang",
+        "Boxuan Dong",
+        "Ying Wu",
+        "Heshuai Li",
+        "Wen Gao",
+        "Yonghong Tian",
+        "Weihao Yu"
+      ],
+      "url": "https://arxiv.org/abs/2611.33010",
+      "pdf_url": "https://arxiv.org/pdf/2611.33010",
+      "html_url": "https://arxiv.org/abs/2611.33010",
+      "published_at": "2026-11-24T17:32:00.000Z",
+      "upvotes": 24,
+      "heat": 9.29,
+      "featured": true,
+      "subtags": [
+        "多模态",
+        "智能体"
+      ],
+      "image": "",
+      "frontier": false,
+      "crossTag": "",
+      "field": "vision",
+      "interest_checked_at": "2026-11-25T09:02:16.472Z",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 49.2,
+        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
+        "evidence_url": "https://arxiv.org/abs/2611.33010"
+      },
+      "source_comment": "Code: https://github.com/iPPLab/robodojo-mirror",
+      "published_precision": "day",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/iPPLab/robodojo-mirror",
+          "checked_at": "2026-12-02T11:21:54.484Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "embodied",
+        "topics": [
+          "embodied"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/iPPLab/robodojo-mirror",
+            "checked_at": "2026-12-02T11:21:54.484Z"
+          }
+        ],
+        "stage": "preprint"
+      }
+    },
+    {
+      "id": "arxiv:2611.26510",
+      "arxiv_id": "2611.26510",
+      "source": "arXiv",
+      "cats": [
+        "cs.CL"
+      ],
+      "title_en": "AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher",
+      "title_zh": "AutoMaster：通过使同一模型成为更好的教师实现自主后训练",
+      "abstract_en": "Task success alone does not specify which behaviors post-training should reinforce. Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirable habits and elicit underrepresented effective behaviors during teacher rollouts, then fine-tunes a student model on the resulting trajectories. We introduce AutoMaster, an autonomous post-training system in which an LLM agent develops these interventions through trajectory analysis, skill design, data selection, and feedback from rollouts and evaluation. Across Terminal, Search, and software engineering tasks with 4B and 9B student models, AutoMaster improves mean performance over Vanilla SFT on successful unguided teacher trajectories by 1.42-8.99 percentage points, with the teacher, task pool, training set size, and SFT recipe held fixed. Together with the ablations and trajectory analyses, these results suggest that behavioral shaping can make a fixed model a more effective teacher. We further find that retaining skill instructions during SFT yields higher mean performance than removing them across all six settings, despite their absence at evaluation and identical supervised outputs. These findings suggest that preserving skill context as part of a training demonstration can support better behavioral internalization.",
+      "abstract_zh": "仅凭任务成功并不能确定后训练应强化哪些行为。即使是成功的教师轨迹也可能包含无依据的假设、无效重复或表面化验证。我们提出 Skill-FT（Skill-Guided Fine-Tuning），它使用自然语言技能在教师 rollout 期间抑制不良习惯并引出代表性不足的有效行为，然后在所得轨迹上微调目标模型。我们提出 AutoMaster，一种自主后训练系统，其中 LLM 智能体通过轨迹分析、技能设计、数据选择以及来自 rollout 和目标模型评估的反馈来开发这些干预。在使用 4B 和 9B 目标模型的 Terminal、Search 和软件工程任务中，在教师、任务池、训练集规模和 SFT 配方保持固定的情况下，AutoMaster 相较于在成功的无引导教师轨迹上进行 Vanilla SFT，将平均性能提高 1.42–8.99 个百分点。结合消融和轨迹分析，这些结果表明行为塑造可以使固定模型成为更有效的教师。我们进一步发现，在所有六种设置中，SFT 期间保留技能指令比移除它们获得更高的平均性能，尽管评估时这些指令不存在且监督输出相同。这些发现表明，将技能上下文保留为训练示范的一部分可以支持更好的行为内化。",
+      "highlight_zh": "",
+      "digest_zh": "",
+      "authors": [
+        "Guoxin Chen",
+        "Shuang Sun",
+        "Fanzhe Meng",
+        "Xinyu Tang",
+        "Ruihua Song",
+        "Wayne Xin Zhao"
+      ],
+      "url": "https://arxiv.org/abs/2611.26510",
+      "pdf_url": "https://arxiv.org/pdf/2611.26510",
+      "html_url": "https://arxiv.org/abs/2611.26510",
+      "published_at": "2026-11-19T17:57:59.000Z",
+      "upvotes": 15,
+      "heat": 8,
+      "featured": false,
+      "subtags": [
+        "基因组",
+        "大模型",
+        "智能体"
+      ],
+      "image": "",
+      "frontier": false,
+      "crossTag": "",
+      "field": "nlp",
+      "interest_checked_at": "2026-11-23T08:04:51.878Z",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 47.87,
+        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
+        "evidence_url": "https://arxiv.org/abs/2611.26510"
+      },
+      "source_comment": "Website: https://aweai-team.github.io/AutoMaster/ Code: https://github.com/RUCAIBox/AutoMaster Models: https://huggingface.co/collections/RUC-AIBOX/automaster",
+      "published_precision": "day",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/RUCAIBox/AutoMaster",
+          "checked_at": "2026-12-04T13:55:06.883Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "learning",
+        "topics": [
+          "learning"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/RUCAIBox/AutoMaster",
+            "checked_at": "2026-12-04T13:55:06.883Z"
+          }
+        ],
+        "stage": "preprint"
+      }
+    },
+    {
+      "id": "arxiv:2612.05443",
+      "arxiv_id": "2612.05443",
+      "source": "arXiv",
+      "cats": [
+        "cs.LG"
+      ],
+      "title_en": "Source-Free Cross-Domain Continual Learning via Orthogonal Sharpness-Aware Vision Language Models",
+      "title_zh": "基于正交锐度感知视觉语言模型的无源跨域持续学习",
+      "abstract_en": "The goal of source-free cross-domain continual learning is to transfer knowledge of a source continual learner across to a target continual learner without any labels while protecting the privacy and integrity of the source continual learner and its corresponding data. A recent work in this domain suffers from poor plasticity where both models are fixed and rely only on prototypes and covariance matrices using random Fourier features. Another gap lies in the rigid structure where the classification decision is drawn from two decoupled branches. This paper proposes orthogonal sharpness-aware vision-language model (OSA-VLM) which learns a task-specific differential LoRA expert per task on top of a frozen CLIP backbone, such that the update of a new task is fully isolated from previous tasks using the sharpness-aware optimization strategy toward flat minima, thus avoiding the catastrophic interference problem. To remedy the domain shift, OSA-VLM applies the dataset distillation technique where source knowledge is transformed into a compact set of synthetic anchors. Since no task identifier is available at test time, a non-parametric router selects an expert of every test sample through the Mahalanobis distance with a shared covariance matrix. Our rigorous experiments confirms the advantage of OSA-VLM where it outperforms prior arts with up to 20% margins. The code of our algorithm is open-sourced in https://github.com/amri-muhaimin-au/osa-vlm.",
+      "abstract_zh": "无源跨域持续学习的目标是在不使用任何标签的情况下，把源持续学习器的知识迁移到目标持续学习器，同时保护源模型及其数据的隐私与完整性。该方向近期工作可塑性较差：两个模型均被冻结，仅依赖随机傅里叶特征下的原型与协方差矩阵；另一个缺陷是分类决策取自两个解耦分支的刚性结构。本文提出正交锐度感知视觉语言模型（OSA-VLM）：在冻结的 CLIP 主干上为每个任务学习一个任务特定的差分 LoRA 专家，并通过面向平坦极小值的锐度感知优化策略，使新任务的更新与旧任务完全隔离，从而避免灾难性干扰。为缓解域偏移，OSA-VLM 采用数据集蒸馏，把源知识转化为一组紧凑的合成锚点。由于测试时没有任务标识，采用非参数路由器，以共享协方差矩阵下的马氏距离为每个测试样本选择专家。严格实验证实了 OSA-VLM 的优势，其超越先前方法最高达 20% 的幅度。算法代码已开源于 https://github.com/amri-muhaimin-au/osa-vlm。",
+      "highlight_zh": "冻结 CLIP 加任务级 LoRA 专家与锐度感知，无源持续学习领先 20%",
+      "digest_zh": "【研究什么】现实中的模型常要在新领域里不断学新任务，但源领域的模型和数据因隐私不能共享，也不能回头访问，这被称为“无源跨域持续学习”。难点有两处：一是不能遗忘旧任务（灾难性遗忘），二是新领域的分布和源领域不同（域偏移）。已有做法把两个模型都冻住，只靠随机傅里叶特征算出的原型和协方差来对齐，可塑性差、学不动；分类还走两条互不耦合的分支，结构僵硬。【方法】作者提出 OSA-VLM：以冻结的 CLIP 视觉语言模型为主干，为每个任务单独训练一个差分 LoRA 专家，相当于给每个任务配一块可插拔的小插件，新任务的更新不会改动旧插件；训练时用锐度感知优化（SAM）把解推向平坦极小值，进一步提升隔离效果。为补上域偏移，用数据集蒸馏把源知识压成少量合成锚点参与训练。测试时并不知道样本属于哪个任务，于是用基于共享协方差矩阵的马氏距离做非参数路由，为每个样本挑选最合适的专家。【结果】实验显示 OSA-VLM 稳定优于此前方法，最高领先幅度约 20%，代码已开源。【为何重要】它把参数高效微调（LoRA）、锐度感知优化与视觉语言模型结合起来，给出了在不共享数据、不访问源模型的前提下持续适应新领域的可行方案，而且推理时不需要任务编号，更贴近真实部署场景。",
+      "authors": [
+        "Amri Muhaimin",
+        "Mahardhika Pratama",
+        "Rizal Hamdan Arigusti",
+        "Sunu Wibirama"
+      ],
+      "url": "https://arxiv.org/abs/2612.05443",
+      "pdf_url": "https://arxiv.org/pdf/2612.05443",
+      "html_url": "https://arxiv.org/abs/2612.05443",
+      "published_at": "2026-12-03T10:38:42.000Z",
+      "upvotes": 0,
+      "heat": 0,
+      "featured": false,
+      "subtags": [
+        "医学影像",
+        "多模态"
+      ],
+      "image": "",
+      "frontier": false,
+      "crossTag": "",
+      "field": "ml",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 51.52,
+        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
+        "evidence_url": "https://arxiv.org/abs/2612.05443"
+      },
+      "source_comment": "Code: https://github.com/amri-muhaimin-au/osa-vlm",
+      "published_precision": "day",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/amri-muhaimin-au/osa-vlm",
+          "checked_at": "2026-12-04T13:55:06.883Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "multimodal",
+        "topics": [
+          "multimodal"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/amri-muhaimin-au/osa-vlm",
+            "checked_at": "2026-12-04T13:55:06.883Z"
+          }
+        ],
+        "stage": "preprint"
+      }
+    },
+    {
+      "id": "arxiv:2612.11383",
+      "arxiv_id": "2612.11383",
+      "source": "arXiv",
+      "title_en": "AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation",
+      "abstract_en": "Audio-video diffusion transformers (AV-DiTs) generate video with synchronized audio, but sampling takes dozens of costly dual-stream passes. Training-free caching assumes a single modality, whereas an AV-DiT's streams interact at every block: caching one feeds stale features into the other. We present AVCache, exploiting the streams' compute asymmetry: audio, with negligible step latency, is computed every step, while caching targets the video stream. On skip steps, cached per-layer video-to-audio (V2A) attention residuals keep audio visually conditioned. Skips are gated by combining an online Kalman-filter estimate of video drift with Cross-Modal Coupling Invariance, our finding that cross-modal influence, relative to a modality's own change, depends only on the timestep and is calibrated once. At compute steps, AVCache periodically recomputes only AV-critical tokens, located via V2A attention, and fast-changing tokens. Experiments on LTX-2 and Ovi show substantial acceleration with negligible degradation in video quality, audio quality, and audio-visual alignment.",
+      "source_comment": "Accepted to AAAI 2027",
+      "published_at": "2026-12-07T16:13:36.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Jiahao Tian",
+        "Qingsong Xie",
+        "Zhifeng Li",
+        "Chi Zhang"
+      ],
+      "cats": [
+        "cs.SD",
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.11383",
+      "html_url": "https://arxiv.org/abs/2612.11383",
+      "pdf_url": "https://arxiv.org/pdf/2612.11383",
+      "field": "vision",
+      "ai_frontier": {
+        "primary_topic": "generation",
+        "topics": [
+          "generation"
+        ],
+        "resources": [],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 45.65,
+        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
+        "evidence_url": "https://arxiv.org/abs/2612.11383"
+      },
+      "title_zh": "AVCache：面向快速音视频生成的跨模态感知扩散缓存",
+      "abstract_zh": "音视频扩散 Transformer（AV-DiT）生成带同步音频的视频，但采样需要数十次昂贵的双流传递。免训练缓存假设只有单一模态，而 AV-DiT 的各流在每个模块处都会交互：缓存其中一个流会将过时特征输入另一个流。我们提出 AVCache，利用两流的计算不对称性：音频的步骤延迟可忽略，因此每一步都计算音频，而缓存则针对视频流。在跳过步骤中，缓存的逐层视频到音频（V2A）注意力残差使音频持续获得视觉条件。跳过由以下方式门控：将视频漂移的在线卡尔曼滤波估计与跨模态耦合不变性相结合；我们的发现是，跨模态影响相对于某个模态自身的变化仅取决于时间步，并且只需校准一次。在计算步骤中，AVCache 定期仅重新计算 AV 关键 token（通过 V2A 注意力定位）以及快速变化的 token。在 LTX-2 和 Ovi 上的实验表明，其实现了显著加速，同时在视频质量、音频质量和音视频对齐方面的退化可忽略不计。"
+    },
+    {
+      "id": "arxiv:2611.18519",
+      "arxiv_id": "2611.18519",
+      "source": "arXiv",
+      "title_en": "Box-conditional Hypothesis Testing for Out-of-Distribution Object Detection",
+      "abstract_en": "Detecting out-of-distribution (OOD) objects is essential for ensuring the reliability and safety of object detectors in real-world deployment. We treat the decision on a detected box as a hypothesis test with the null hypothesis that the box covers an object of an in-distribution (ID) class. The null distribution changes with the size of the box and its contact with the image border, and the detector observes both. The test can therefore rank a box only against ID boxes of the same size and border contact, which gives a distribution-free bound on the false-alarm rate for each of them and uncovers the separation that one null distribution hides. The power of the test also rests on the layer it reads. Layers built only for the ID classes have no reason to keep what sets an unknown object apart, so the test reads the features before them. We propose \\textbf{PLUM}, a training-free score that pools the last backbone stage inside the box and ranks its distance to the ID classes among ID boxes of the same size and border contact. On the standard benchmark, PLUM reaches the highest AUROC among the compared methods without external models, with 91.5 and 94.5 on PASCAL-VOC and 95.1 and 97.5 on BDD100K. Code: https://github.com/DDOZMI/PLUM",
+      "source_comment": "18 pages, 7 figures, 13 tables",
+      "published_at": "2026-11-13T18:36:23.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Donghoon Lee",
+        "Jusung Park",
+        "Shinjin Kang"
+      ],
+      "cats": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2611.18519",
+      "html_url": "https://arxiv.org/abs/2611.18519",
+      "pdf_url": "https://arxiv.org/pdf/2611.18519",
+      "field": "vision",
+      "ai_frontier": {
+        "primary_topic": "vision",
+        "topics": [
+          "vision"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/DDOZMI/PLUM",
+            "checked_at": "2026-12-02T11:21:54.484Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 46.28,
+        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
+        "evidence_url": "https://arxiv.org/abs/2611.18519"
+      },
+      "title_zh": "用于分布外目标检测的框条件假设检验",
+      "abstract_zh": "检测分布外（OOD）目标对于确保目标检测器在现实部署中的可靠性和安全性至关重要。我们将对检测框的决策视为假设检验，零假设是该框覆盖一个分布内（ID）类别的目标。零分布随框的大小及其与图像边界的接触而变化，而检测器观察到这两者。因此，该检验只能将框与具有相同大小和边界接触的 ID 框进行排序比较，这为每个框给出了无分布假设的误报率界，并揭示了单一零分布所掩盖的分离。检验的功效还取决于它所读取的层。仅为 ID 类别构建的层没有理由保留使未知目标与众不同的内容，因此该检验读取它们之前的特征。我们提出 PLUM，一种无需训练的分数，它池化框内最后一个骨干阶段，并在具有相同大小和边界接触的 ID 框中对某框到 ID 类别的距离进行排序。在标准基准上，PLUM 在无外部模型的比较方法中达到最高 AUROC，在 PASCAL-VOC 上为 91.5 和 94.5，在 BDD100K 上为 95.1 和 97.5。代码：https://github.com/DDOZMI/PLUM",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/DDOZMI/PLUM",
+          "checked_at": "2026-12-02T11:21:54.484Z"
+        }
+      ]
     },
     {
       "id": "arxiv:2611.30027",
@@ -1519,7 +1849,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.02,
+        "score": 46.78,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。可查阅原文的方法描述。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2611.30027"
@@ -1528,38 +1858,29 @@
       "abstract_zh": "4比特KV缓存读取的字节数约为FP8的一半，但Hopper GPU没有FP4硬件，且每字节内存带宽对应的指令发射能力很小，因此4比特值必须在软件中解码。在H200上，vLLM的NVFP4 KV路径（FlashInfer的解码）仅达到内存带宽的10-20%，且比FP8最多慢1.7倍。NVBit指令计数显示两个原因：vLLM的4比特路径（FlashInfer NVFP4、Triton UltraQuant）背后的内核每字节执行的指令量是Hopper发射预算的2-6倍，并且将加载、解码和矩阵乘法串行化。我们的Hopper原生解码内核将一个TMA生产者warp与两个计算warpgroup重叠，在写入时对缓存进行布局，使解码后的值从寄存器送入张量核心，并交换矩阵操作数，使小查询组无需填充。在H200上，它在批次32-128时达到峰值带宽的67-75%，并且在所有11种形状上比XQA和FlashAttention-4所提出的原生FP8中较快者快1.12-1.49倍。在vLLM内部，配合一套精度方案（K均值移除与旋转、4个BF16 sink token、BF16第0层），在Llama-3.1-8B上批次8及以上时每步解码比vLLM的FlashInfer FP8路径快1.12-1.64倍（相较FlashAttention-4的FP8为1.04-1.24倍），批次1时持平，并可容纳1.63倍的token数。在单块H200上，在类推理请求流下，99%请求满足延迟目标的最高速率为：Llama-3.1-8B上为FP8的1.23-1.32倍，Qwen2.5-72B上为1.67-2.20倍（此时缓存成为瓶颈）；prefill密集的流表现更差（prefill慢7%）。在五个7B-32B模型上，重复运行显示与BF16 KV相比无显著精度差异。在Qwen2系列模型中，其推理变体在FP8 KV下会崩溃，第0层的键均值几乎完全是先前工作所识别的键投影偏置，经过RoPE作用后可见，且仅由权重即可计算；将该层保持为BF16可恢复FP8 KV，若再结合K均值移除，则可恢复4比特KV。"
     },
     {
-      "id": "arxiv:2612.06147",
-      "arxiv_id": "2612.06147",
+      "id": "arxiv:2612.08663",
+      "arxiv_id": "2612.08663",
       "source": "arXiv",
-      "title_en": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
-      "abstract_en": "A deployed generalist robot policy continually produces rollouts that can be used to improve its performance. The key question is how to train on these rollouts when they mix successes and failures. Imitating only the successful rollouts gives limited gain because they reflect behavior the policy already performs, whereas failed rollouts reveal where the policy still needs to improve. Existing post-training methods typically use the failures through learned value models or quality scores, yet these estimates are noisy and judge each rollout in isolation. We introduce LoopEngine, a recursive post-training framework that efficiently improves a generalist policy from both its successful and failed rollouts using only binary task results. LoopEngine first imitates successful rollouts and then learns from failed rollouts by comparing each task result with those of the other rollouts in its group. This comparison also includes the previous round, so it can still give feedback when all current results are identical. The updated policy is redeployed to collect the next round. We evaluate LoopEngine across simulation benchmarks and real-world settings, where it consistently improves policy performance and enables effective post-training across both single-task and multitask manipulation settings.",
-      "source_comment": "25 pages, 11 figures, 14 tables. Project page: https://bofangjia.github.io/LoopEngine/ Code: https://github.com/BofangJia/LoopEngine",
-      "published_at": "2026-12-03T17:41:07.000Z",
+      "title_en": "One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO",
+      "abstract_en": "The dominant robot manipulation policies are vision-language-action (VLA) models that map camera images and an instruction directly to motor commands, after training on large sets of robot demonstrations. On LIBERO-PRO, which perturbs the objects, their positions, the instruction, the task and the environment of the LIBERO benchmark, these models fall to between 40% and 73% overall, and most of them reach almost zero when the objects are simply moved. We propose K9D-v2, a simple architecture based solely on grounding, dispensing with learned motor policies entirely. A language model reads each task once, from its first camera frame, and names the objects and the steps. In every episode the named objects are found again in 3D from the robot's own cameras, and general skills act on them and check each result. K9D-v2 uses no robot demonstrations, no training on LIBERO data, and no model calls during an episode. On the full official LIBERO-PRO protocol (200 tasks, 50 official initial states each, 10,000 episodes, frozen code, plans sealed before the run) it achieves 93.80%, improving over the best published VLA result (73%) by more than 20 points, and it holds between 90.4% and 97.1% on every perturbation type, where the best model on the official leaderboard drops to 11% under position and task changes. Planning all 203 tasks cost 69 language-model calls ($0.61) in total.",
+      "source_comment": "13 pages, 2 figures, 3 tables. Every log, the video of every episode, the sealed plans and the code: https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2 . Data: https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
+      "published_at": "2026-12-05T07:52:02.000Z",
       "published_precision": "day",
       "authors": [
-        "Bofang Jia",
-        "Runxu He",
-        "Xinyang Song",
-        "Fengyin Ke",
-        "Jingbo Gao",
-        "Qi Zhang",
-        "Wei Xiao",
-        "Zhenyu Wu",
-        "Haichao Liu",
-        "Haoqian Wang"
+        "Aarav Jaisingh"
       ],
       "cats": [
         "cs.RO"
       ],
-      "url": "https://arxiv.org/abs/2612.06147",
-      "html_url": "https://arxiv.org/abs/2612.06147",
-      "pdf_url": "https://arxiv.org/pdf/2612.06147",
+      "url": "https://arxiv.org/abs/2612.08663",
+      "html_url": "https://arxiv.org/abs/2612.08663",
+      "pdf_url": "https://arxiv.org/pdf/2612.08663",
       "field": "robotics",
       "frontier_resources": [
         {
-          "kind": "code",
-          "url": "https://github.com/BofangJia/LoopEngine",
-          "checked_at": "2026-12-08T02:34:17.302Z"
+          "kind": "data",
+          "url": "https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -1569,9 +1890,9 @@
         ],
         "resources": [
           {
-            "kind": "code",
-            "url": "https://github.com/BofangJia/LoopEngine",
-            "checked_at": "2026-12-08T02:34:17.302Z"
+            "kind": "data",
+            "url": "https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -1579,369 +1900,22 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 49.83,
-        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。可查阅原文的方法描述。",
-        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
-        "evidence_url": "https://arxiv.org/abs/2612.06147"
-      },
-      "title_zh": "LoopEngine：基于部署 rollout 的通用机器人策略递归自我改进",
-      "abstract_zh": "已部署的通用机器人策略会持续产生 rollout，这些 rollout 可用于提升其性能。关键问题在于，当这些 rollout 混合成功与失败时，如何在其上训练。仅模仿成功的 rollout 带来的收益有限，因为它们反映的是策略已经执行的行为；而失败的 rollout 则揭示了策略仍需改进之处。现有后训练方法通常通过学习到的价值模型或质量分数来利用失败样本，但这些估计存在噪声，并且孤立地评判每个 rollout。我们提出 LoopEngine，一种递归后训练框架，仅使用二值任务结果，从成功和失败的 rollout 中高效改进通用策略。LoopEngine 首先模仿成功的 rollout，然后通过将每个任务结果与其组内其他 rollout 的结果进行比较，从失败的 rollout 中学习。该比较还包含上一轮，因此即使当前所有结果相同，它仍能给出反馈。更新后的策略会重新部署以收集下一轮数据。我们在仿真基准和真实环境中评估 LoopEngine，它持续提升策略性能，并在单任务和多任务操作设置中实现有效的后训练。"
-    },
-    {
-      "id": "arxiv:2611.26510",
-      "arxiv_id": "2611.26510",
-      "source": "arXiv",
-      "cats": [
-        "cs.CL"
-      ],
-      "title_en": "AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher",
-      "title_zh": "AutoMaster：通过使同一模型成为更好的教师实现自主后训练",
-      "abstract_en": "Task success alone does not specify which behaviors post-training should reinforce. Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirable habits and elicit underrepresented effective behaviors during teacher rollouts, then fine-tunes a student model on the resulting trajectories. We introduce AutoMaster, an autonomous post-training system in which an LLM agent develops these interventions through trajectory analysis, skill design, data selection, and feedback from rollouts and evaluation. Across Terminal, Search, and software engineering tasks with 4B and 9B student models, AutoMaster improves mean performance over Vanilla SFT on successful unguided teacher trajectories by 1.42-8.99 percentage points, with the teacher, task pool, training set size, and SFT recipe held fixed. Together with the ablations and trajectory analyses, these results suggest that behavioral shaping can make a fixed model a more effective teacher. We further find that retaining skill instructions during SFT yields higher mean performance than removing them across all six settings, despite their absence at evaluation and identical supervised outputs. These findings suggest that preserving skill context as part of a training demonstration can support better behavioral internalization.",
-      "abstract_zh": "仅凭任务成功并不能确定后训练应强化哪些行为。即使是成功的教师轨迹也可能包含无依据的假设、无效重复或表面化验证。我们提出 Skill-FT（Skill-Guided Fine-Tuning），它使用自然语言技能在教师 rollout 期间抑制不良习惯并引出代表性不足的有效行为，然后在所得轨迹上微调目标模型。我们提出 AutoMaster，一种自主后训练系统，其中 LLM 智能体通过轨迹分析、技能设计、数据选择以及来自 rollout 和目标模型评估的反馈来开发这些干预。在使用 4B 和 9B 目标模型的 Terminal、Search 和软件工程任务中，在教师、任务池、训练集规模和 SFT 配方保持固定的情况下，AutoMaster 相较于在成功的无引导教师轨迹上进行 Vanilla SFT，将平均性能提高 1.42–8.99 个百分点。结合消融和轨迹分析，这些结果表明行为塑造可以使固定模型成为更有效的教师。我们进一步发现，在所有六种设置中，SFT 期间保留技能指令比移除它们获得更高的平均性能，尽管评估时这些指令不存在且监督输出相同。这些发现表明，将技能上下文保留为训练示范的一部分可以支持更好的行为内化。",
-      "highlight_zh": "",
-      "digest_zh": "",
-      "authors": [
-        "Guoxin Chen",
-        "Shuang Sun",
-        "Fanzhe Meng",
-        "Xinyu Tang",
-        "Ruihua Song",
-        "Wayne Xin Zhao"
-      ],
-      "url": "https://arxiv.org/abs/2611.26510",
-      "pdf_url": "https://arxiv.org/pdf/2611.26510",
-      "html_url": "https://arxiv.org/abs/2611.26510",
-      "published_at": "2026-11-19T17:57:59.000Z",
-      "upvotes": 15,
-      "heat": 8,
-      "featured": false,
-      "subtags": [
-        "基因组",
-        "大模型",
-        "智能体"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "nlp",
-      "interest_checked_at": "2026-11-23T08:04:51.878Z",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 48.1,
-        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
-        "evidence_url": "https://arxiv.org/abs/2611.26510"
-      },
-      "source_comment": "Website: https://aweai-team.github.io/AutoMaster/ Code: https://github.com/RUCAIBox/AutoMaster Models: https://huggingface.co/collections/RUC-AIBOX/automaster",
-      "published_precision": "day",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/RUCAIBox/AutoMaster",
-          "checked_at": "2026-12-04T13:55:06.883Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "learning",
-        "topics": [
-          "learning"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/RUCAIBox/AutoMaster",
-            "checked_at": "2026-12-04T13:55:06.883Z"
-          }
-        ],
-        "stage": "preprint"
-      }
-    },
-    {
-      "id": "arxiv:2612.03484",
-      "arxiv_id": "2612.03484",
-      "source": "arXiv",
-      "title_en": "Nuqta OCR: Open Vision-Language Models for Arabic Document OCR with Faithful Diacritics (Tashkeel)",
-      "abstract_en": "We present Nuqta OCR, two open-weights vision-language models for Arabic document OCR, at 0.89B and 4.75B parameters. Both read books, scans, photos, tables, IDs and passports into plain text or Markdown with HTML tables, and both copy the diacritics (tashkeel) printed on the page and rarely add any: 0.08 and 0.16 invented marks per 100 letters on held-out pages. On KITAB-Bench the 4.75B model reaches a macro character error rate of 0.111, against 0.13 for the best published system, and the 0.89B model is level with that system at 0.132. On Misraj-DocOCR the 4.75B model reaches MARS 81.0 against 77.8 for the best published system; the 0.89B model scores 76.3 and runs fully offline on a phone. Five steps have a measured effect: label audits with annealing on clean data, counterfactual twins (the same text rendered with different or no marks), loop-targeted reinforcement learning that branches rollouts where a greedy reading starts to repeat, a page rule that enlarges small pages to the training resolution, and two inserted full-attention layers. A mark survival ledger and a dot-survival check showed no measurable effect in short controlled runs. Against public references that keep the printed marks, on Misraj-DocOCR and KITAB-Bench's SynthesizeAR lines, diacritic F1 is 0.88 to 0.93, against 0.72 to 0.78 for two other open systems. Weights, library, scorer and predictions are public.",
-      "source_comment": "18 pages, 9 figures, 12 tables. Models and code: https://github.com/SalahAlHaismawi/nuqta-ocr",
-      "published_at": "2026-12-02T09:32:49.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Salah AlHaismawi",
-        "Mohamed Saleh Tulib",
-        "Ahmed ElSayed Mohamed Ibrahim"
-      ],
-      "cats": [
-        "cs.CV",
-        "cs.CL"
-      ],
-      "url": "https://arxiv.org/abs/2612.03484",
-      "html_url": "https://arxiv.org/abs/2612.03484",
-      "pdf_url": "https://arxiv.org/pdf/2612.03484",
-      "field": "vision",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/SalahAlHaismawi/nuqta-ocr",
-          "checked_at": "2026-12-03T15:21:24.913Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "multimodal",
-        "topics": [
-          "multimodal"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/SalahAlHaismawi/nuqta-ocr",
-            "checked_at": "2026-12-03T15:21:24.913Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 51.48,
-        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
-        "evidence_url": "https://arxiv.org/abs/2612.03484"
-      },
-      "title_zh": "Nuqta OCR：面向阿拉伯语文档 OCR 的开放视觉语言模型，忠实保留变音符号（Tashkeel）",
-      "abstract_zh": "我们提出 Nuqta OCR，这是两个用于阿拉伯语文档 OCR 的开放权重视觉语言模型，参数量分别为 0.89B 和 4.75B。两者都能将书籍、扫描件、照片、表格、身份证件和护照读取为纯文本或带 HTML 表格的 Markdown，并且都能复制页面上印刷的变音符号（tashkeel），且极少添加：在留出页面上，每 100 个字母分别有 0.08 和 0.16 个臆造符号。在 KITAB-Bench 上，4.75B 模型达到 0.111 的宏平均字符错误率，而已发表的最佳系统为 0.13；0.89B 模型以 0.132 与该系统持平。在 Misraj-DocOCR 上，4.75B 模型达到 MARS 81.0，而已发表的最佳系统为 77.8；0.89B 模型得分为 76.3，并可在手机上完全离线运行。有五个步骤产生了可测量的效果：在干净数据上进行带退火的标签审计、反事实孪生（同一文本以不同符号或不带符号渲染）、面向循环的强化学习（在贪婪读取开始重复的位置分支 rollout）、将小页面放大到训练分辨率的页面规则，以及插入的两个全注意力层。符号存活台账和点存活检查在短期受控运行中未显示出可测量的效果。在与保留印刷符号的公开参考对比中，在 Misraj-DocOCR 和 KITAB-Bench 的 SynthesizeAR 行上，变音符号 F1 为 0.88 至 0.93，而另外两个开放系统为 0.72 至 0.78。权重、库、评分器和预测结果均已公开。"
-    },
-    {
-      "id": "arxiv:2612.08504",
-      "arxiv_id": "2612.08504",
-      "source": "arXiv",
-      "title_en": "CODaC: Controlling Objects, Dynamics and Cameras in Video Generation",
-      "abstract_en": "We present CODaC, a framework for video generation and editing with explicit 3D control over camera motion and the motion trajectories of objects. From a single image, a camera trajectory, and sparse 3D strokes for multiple objects, our method generates videos following the specified camera and object motion. Beyond controlling existing objects, we extend 3D stroke-based control to reference-guided video object insertion, where an object specified by a single reference image is synthesized into a given video along a specified 3D trajectory while preserving the surrounding scene. We also introduce CODaC-Video, a dataset of 100K videos with dense annotations of camera poses and 3D object trajectories. Experiments demonstrate that CODaC accurately follows user-specified camera and object trajectories, reducing 3D object trajectory error by 37% compared to prior methods. In a user study of reference-guided insertion, 94% of ratings confirm trajectory adherence and reference fidelity, and participants prefer CODaC over baselines in 99% of decisive comparisons.",
-      "source_comment": "Project Page: https://mukundvarmat.github.io/CODaC/",
-      "published_at": "2026-12-05T02:50:24.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Mukund Varma T",
-        "Alex Trevithick",
-        "Liyuan Zhu",
-        "Shalini De Mello",
-        "Ravi Ramamoorthi"
-      ],
-      "cats": [
-        "cs.CV",
-        "cs.AI"
-      ],
-      "url": "https://arxiv.org/abs/2612.08504",
-      "html_url": "https://arxiv.org/abs/2612.08504",
-      "pdf_url": "https://arxiv.org/pdf/2612.08504",
-      "field": "vision",
-      "ai_frontier": {
-        "primary_topic": "generation",
-        "topics": [
-          "generation"
-        ],
-        "resources": [],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 45.2,
-        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2612.08504"
-      },
-      "title_zh": "CODaC：在视频生成中控制物体、动力学与相机",
-      "abstract_zh": "我们提出 CODaC，一个用于视频生成和编辑的框架，可对相机运动和物体运动轨迹进行显式 3D 控制。给定单张图像、一条相机轨迹以及多个物体的稀疏 3D 笔画，我们的方法可生成遵循指定相机和物体运动的视频。除了控制已有物体，我们还将基于 3D 笔画的控制扩展到参考引导的视频物体插入：将由单张参考图像指定的物体，沿指定 3D 轨迹合成到给定视频中，同时保留周围场景。我们还提出 CODaC-Video，一个包含 10 万条视频的数据集，并密集标注相机位姿和 3D 物体轨迹。实验表明，CODaC 能准确遵循用户指定的相机和物体轨迹，与先前方法相比将 3D 物体轨迹误差降低 37%。在一项关于参考引导插入的用户研究中，94% 的评分确认了轨迹遵循性和参考保真度，并且在 99% 的可决比较中参与者更偏好 CODaC 而非基线。"
-    },
-    {
-      "id": "arxiv:2611.18519",
-      "arxiv_id": "2611.18519",
-      "source": "arXiv",
-      "title_en": "Box-conditional Hypothesis Testing for Out-of-Distribution Object Detection",
-      "abstract_en": "Detecting out-of-distribution (OOD) objects is essential for ensuring the reliability and safety of object detectors in real-world deployment. We treat the decision on a detected box as a hypothesis test with the null hypothesis that the box covers an object of an in-distribution (ID) class. The null distribution changes with the size of the box and its contact with the image border, and the detector observes both. The test can therefore rank a box only against ID boxes of the same size and border contact, which gives a distribution-free bound on the false-alarm rate for each of them and uncovers the separation that one null distribution hides. The power of the test also rests on the layer it reads. Layers built only for the ID classes have no reason to keep what sets an unknown object apart, so the test reads the features before them. We propose \\textbf{PLUM}, a training-free score that pools the last backbone stage inside the box and ranks its distance to the ID classes among ID boxes of the same size and border contact. On the standard benchmark, PLUM reaches the highest AUROC among the compared methods without external models, with 91.5 and 94.5 on PASCAL-VOC and 95.1 and 97.5 on BDD100K. Code: https://github.com/DDOZMI/PLUM",
-      "source_comment": "18 pages, 7 figures, 13 tables",
-      "published_at": "2026-11-13T18:36:23.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Donghoon Lee",
-        "Jusung Park",
-        "Shinjin Kang"
-      ],
-      "cats": [
-        "cs.CV"
-      ],
-      "url": "https://arxiv.org/abs/2611.18519",
-      "html_url": "https://arxiv.org/abs/2611.18519",
-      "pdf_url": "https://arxiv.org/pdf/2611.18519",
-      "field": "vision",
-      "ai_frontier": {
-        "primary_topic": "vision",
-        "topics": [
-          "vision"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/DDOZMI/PLUM",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 46.51,
-        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2611.18519"
-      },
-      "title_zh": "用于分布外目标检测的框条件假设检验",
-      "abstract_zh": "检测分布外（OOD）目标对于确保目标检测器在现实部署中的可靠性和安全性至关重要。我们将对检测框的决策视为假设检验，零假设是该框覆盖一个分布内（ID）类别的目标。零分布随框的大小及其与图像边界的接触而变化，而检测器观察到这两者。因此，该检验只能将框与具有相同大小和边界接触的 ID 框进行排序比较，这为每个框给出了无分布假设的误报率界，并揭示了单一零分布所掩盖的分离。检验的功效还取决于它所读取的层。仅为 ID 类别构建的层没有理由保留使未知目标与众不同的内容，因此该检验读取它们之前的特征。我们提出 PLUM，一种无需训练的分数，它池化框内最后一个骨干阶段，并在具有相同大小和边界接触的 ID 框中对某框到 ID 类别的距离进行排序。在标准基准上，PLUM 在无外部模型的比较方法中达到最高 AUROC，在 PASCAL-VOC 上为 91.5 和 94.5，在 BDD100K 上为 95.1 和 97.5。代码：https://github.com/DDOZMI/PLUM",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/DDOZMI/PLUM",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:2611.23463",
-      "arxiv_id": "2611.23463",
-      "source": "arXiv",
-      "title_en": "FACT: Fixed-Budget Allocation and Cross-Step Training for Speculative Decoding",
-      "abstract_en": "Speculative decoding accelerates language-model generation by verifying multiple draft tokens in a single target-model pass. However, better draft predictions and longer accepted continuations do not necessarily produce faster generation. To examine this gap, we present FACT (Fixed-Budget Allocation and Cross-Step Training), an experimental framework for studying how drafter training, candidate allocation, and execution conditions jointly affect acceptance and latency. Using a lightweight feature-prediction drafter with a frozen Llama-3-8B-Instruct target under greedy decoding, we first examine how training translates into accepted tokens. Backpropagating through predicted-feature rollouts with greater weight on early steps improves acceptance by 15-24% over uniformly weighted detached training, yet average rollout proxy cross-entropy does not reliably rank drafters by acceptance. Beyond prediction quality, the placement of draft candidates also matters: with a fixed 256-node budget and matched per-depth widths, replacing static allocation with confidence-guided allocation increases speedup over autoregressive decoding from $1.46\\times$ to $2.02\\times$ on HumanEval and from $1.31\\times$ to $1.75\\times$ on MT-Bench. This allocation benefit extends to an independently trained drafter, but stronger training does not consistently amplify it, showing that the two improvements do not necessarily reinforce each other. Even these speed gains depend on execution conditions: changing only host-thread settings can nearly eliminate speedup without changing acceptance. Together, these findings show why training and allocation must be evaluated jointly using both acceptance and end-to-end latency under controlled execution conditions.",
-      "source_comment": "17 pages, 11 figures, 5 tables. Code: https://github.com/mrfares11/specdec",
-      "published_at": "2026-11-17T20:10:23.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Hadi Fares",
-        "Mayssa Hajj Hassan",
-        "Ali Salman",
-        "Ammar Mohanna"
-      ],
-      "cats": [
-        "cs.LG"
-      ],
-      "url": "https://arxiv.org/abs/2611.23463",
-      "html_url": "https://arxiv.org/abs/2611.23463",
-      "pdf_url": "https://arxiv.org/pdf/2611.23463",
-      "field": "ml",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/mrfares11/specdec",
-          "checked_at": "2026-12-04T13:55:06.883Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "efficiency",
-        "topics": [
-          "efficiency"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/mrfares11/specdec",
-            "checked_at": "2026-12-04T13:55:06.883Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 45.6,
-        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。可查阅原文的方法描述。",
-        "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
-        "evidence_url": "https://arxiv.org/abs/2611.23463"
-      },
-      "title_zh": "FACT：面向推测解码的固定预算分配与跨步训练",
-      "abstract_zh": "推测解码通过在单次目标模型前向传递中验证多个草稿token来加速语言模型生成。然而，更好的草稿预测和更长的被接受连续片段并不必然带来更快的生成。为考察这一差距，我们提出FACT（固定预算分配与跨步训练），一个用于研究草稿模型训练、候选分配与执行条件如何共同影响接受率和延迟的实验框架。在贪心解码下，使用轻量级特征预测草稿模型和冻结的Llama-3-8B-Instruct目标模型，我们首先考察训练如何转化为被接受的token。通过对预测特征展开进行反向传播，并对早期步骤赋予更大权重，相比均匀加权且分离梯度的训练，接受率提升15–24%；但平均展开代理交叉熵并不能可靠地按接受率对草稿模型排序。除预测质量外，草稿候选的放置也很重要：在固定256节点预算且各深度宽度匹配的情况下，用置信度引导分配替代静态分配，可将相对自回归解码的加速比在HumanEval上从$1.46\\times$提高到$2.02\\times$，在MT-Bench上从$1.31\\times$提高到$1.75\\times$。这种分配收益可扩展到独立训练的草稿模型，但更强的训练并不总能放大该收益，表明这两种改进未必相互增强。即使这些速度收益也依赖于执行条件：仅改变主机线程设置就可能在不改变接受率的情况下几乎消除加速。综合来看，这些发现表明为何必须在受控执行条件下，同时使用接受率和端到端延迟来联合评估训练与分配。"
-    },
-    {
-      "id": "arxiv:2611.33010",
-      "arxiv_id": "2611.33010",
-      "source": "arXiv",
-      "cats": [
-        "cs.CV",
-        "cs.AI",
-        "cs.RO"
-      ],
-      "title_en": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
-      "title_zh": "具身智能未通过镜像测试：一面简单的镜子即可击溃机器人策略",
-      "abstract_en": "Can a simple mirror expose the limitations of today's robotic manipulation policies? Inspired by the mirror self-recognition test in animal cognition, we investigate whether robot policies can reliably manipulate physical objects in scenes containing their reflections. We introduce RoboDojo-Mirror, a benchmark built on RoboDojo that preserves task objectives, success criteria, and policy checkpoints while comparing a mirror-free baseline with single-mirror, dual-mirror, and mirrored-tabletop conditions. Across five policies spanning Vision-Language-Action models, World Action Models, and agentic policies, every mirror condition reduces aggregate success rates: averaged over the three conditions, the drop ranges from 10.8 to 56.7 percentage points across policies, and it reaches 62.5 points on the mirrored tabletop. Because a mirror is also a physical obstacle, we compare it against geometrically matched non-reflective panels; 50--88\\% of mirror-specific failures occur without recorded robot--panel contact, so direct collisions alone do not explain the degradation. Trajectory and contact analyses instead reveal recurring behaviors consistent with phantom targeting of reflected objects and spatial mislocalization of real ones. Targeted diagnostics further characterize grasping near reflections, policy-dependent pushing progress, and physical-target interaction under main-camera occlusion. Real-robot experiments with $π_{0.5}$ and FastWAM also show lower overall success rates under the upright-mirror and mirrored-tabletop conditions. These findings reveal a shared vulnerability to reflective environments across diverse robot policies and motivate reflection-aware evaluation of embodied intelligence. Code is available at https://github.com/iPPLab/robodojo-mirror.",
-      "abstract_zh": "一面简单的镜子能否暴露当今机器人操作策略的局限？受动物认知中镜像自我识别测试启发，我们考察机器人策略能否在含自身倒影的场景中可靠地操作物体。我们构建 RoboDojo-Mirror 基准，保持任务目标、成功判据与策略检查点不变，对比无镜基线、单镜、双镜与镜面桌面四种条件。在涵盖视觉-语言-动作模型、世界动作模型与智能体策略的五个策略上，各镜像条件均降低总体成功率：三种条件平均下降 10.8 至 56.7 个百分点，镜面桌面条件下降达 62.5 个百分点。由于镜子也是物理障碍，我们与几何匹配的非反射面板对照；50–88% 的镜像特异性失败没有机器人与面板接触的记录，说明单纯碰撞不足以解释性能退化。轨迹与接触分析揭示出与“瞄准倒影中的幻影物体”和真实物体空间定位错误相一致的行为。π0.5 与 FastWAM 的真机实验同样显示竖直镜面与镜面桌面下成功率下降。这些发现表明多种机器人策略对反射环境存在共同脆弱性，并推动反射感知的具身智能评测。",
-      "highlight_zh": "镜像场景令机器人策略成功率最多下降 62.5 个百分点",
-      "digest_zh": "- 研究问题：如今的机器人操作策略（包括视觉-语言-动作模型）在干净、无干扰的场景里表现不错，但真实环境常有镜子、玻璃等反射面。作者借用动物认知里的“镜像自我识别测试”发问：机器人会不会被自己的倒影骗到？\n- 方法：构建基准 RoboDojo-Mirror，在保持任务目标、成功判据与模型权重不变的前提下，把同一批任务分别放到无镜、单镜、双镜和镜面桌面上测试；另设几何形状相同但不可反射的面板作对照，并用轨迹与接触记录分析失败原因；再在真实机器人上用 π0.5 与 FastWAM 验证。\n- 结果：五个策略在所有镜像条件下成功率都下降，平均降低 10.8–56.7 个百分点，镜面桌面最多降 62.5 个百分点。对照实验显示 50–88% 的镜像相关失败并未发生机器人与面板的接触，说明不是单纯碰撞所致；行为分析指向“把倒影当真物体去抓”和“真实物体定位偏移”。\n- 为何重要：它揭示不同架构的具身智能共享同一类脆弱性，提示评测必须纳入反射等光学干扰，而不能只在理想场景中比较成功率。",
-      "authors": [
-        "Xuanchen Liu",
-        "Hejun Zhang",
-        "Boxuan Dong",
-        "Ying Wu",
-        "Heshuai Li",
-        "Wen Gao",
-        "Yonghong Tian",
-        "Weihao Yu"
-      ],
-      "url": "https://arxiv.org/abs/2611.33010",
-      "pdf_url": "https://arxiv.org/pdf/2611.33010",
-      "html_url": "https://arxiv.org/abs/2611.33010",
-      "published_at": "2026-11-24T17:32:00.000Z",
-      "upvotes": 24,
-      "heat": 9.29,
-      "featured": true,
-      "subtags": [
-        "多模态",
-        "智能体"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "vision",
-      "interest_checked_at": "2026-11-25T09:02:16.472Z",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 49.43,
+        "score": 49.02,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
-        "evidence_url": "https://arxiv.org/abs/2611.33010"
+        "evidence_url": "https://arxiv.org/abs/2612.08663"
       },
-      "source_comment": "Code: https://github.com/iPPLab/robodojo-mirror",
-      "published_precision": "day",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/iPPLab/robodojo-mirror",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "embodied",
-        "topics": [
-          "embodied"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/iPPLab/robodojo-mirror",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          }
-        ],
-        "stage": "preprint"
-      }
+      "title_zh": "一眼足矣：无需记忆的机器人操作，在 LIBERO-PRO 上达到 93.8%",
+      "abstract_zh": "主流的机器人操作策略是视觉-语言-动作（VLA）模型，它们在大规模机器人演示数据上训练后，将相机图像和指令直接映射为电机命令。在 LIBERO-PRO 上（该基准扰动 LIBERO 基准的对象、其位置、指令、任务和环境），这些模型的总体表现降至 40% 至 73% 之间，并且其中大多数在对象被简单移动时几乎降至零。我们提出 K9D-v2，一种仅基于 grounding 的简单架构，完全摒弃学习到的电机策略。语言模型从第一帧相机图像读取每个任务一次，并命名对象和步骤。在每个回合中，被命名的对象会从机器人自身相机中以 3D 重新找到，通用技能对其执行动作并检查每个结果。K9D-v2 不使用机器人演示、不在 LIBERO 数据上训练，且在一个回合中不进行模型调用。在完整的官方 LIBERO-PRO 协议上（200 个任务，每个 50 个官方初始状态，10,000 个回合，冻结代码，运行前封存计划），它达到 93.80%，比已发表的最佳 VLA 结果（73%）提高超过 20 个百分点，并且在每种扰动类型上都保持在 90.4% 至 97.1% 之间；而官方排行榜上的最佳模型在位置和任务变化下降至 11%。规划全部 203 个任务总共花费 69 次语言模型调用（0.61 美元）。"
     }
   ],
   "sources": {
     "archive": {
-      "date": "2026-12-08",
-      "generatedAt": "2026-12-08T02:27:17.490Z"
+      "date": "2026-12-09",
+      "generatedAt": "2026-12-08T23:44:58.443Z"
     },
     "arxiv": {
-      "checkedAt": "2026-12-08T02:34:17.302Z",
+      "checkedAt": "2026-12-08T23:51:15.442Z",
       "queriesSucceeded": 7,
       "queriesAttempted": 7
     }
