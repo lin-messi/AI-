@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-08T23:51:15.442Z",
+  "generatedAt": "2026-12-09T11:54:02.592Z",
   "topics": [
     {
       "key": "learning",
@@ -35,33 +35,38 @@
   ],
   "items": [
     {
-      "id": "arxiv:2611.12068",
-      "arxiv_id": "2611.12068",
+      "id": "arxiv:2611.34068",
+      "arxiv_id": "2611.34068",
       "source": "arXiv",
-      "title_en": "MIRIX-2.0: Multi-Agent Memory System",
-      "abstract_en": "Long-term memory lets LLM agents personalize, stay consistent, and reuse what worked before. Parametric memories need training, consolidation can lose details for good, and keeping every record leaves a growing store to search. We present MIRIX-2.0, a multi-agent memory system designed to be practical, accurate, and efficient at once. It is the most accurate of the compared systems on four of five QA benchmarks. It reaches 91.4% on LoCoMo and 72.6% on LongMemEval-S, where it leads the strongest baseline by 14.3 points, and with AutoDream disabled it gains 31.0 and 22.0 points over HyperMem on single-hop and multi-hop document QA. As procedural memory, it yields the highest mean success among the compared memory methods on ALFWorld and WebShop and reaches 49.2% on MetaClaw-Bench, against 44.0% for MetaClaw's skill library. Six typed memory agents keep complete records as the system of record, and a provenance hypergraph indexes episodic and semantic records with n-ary frames that cite their rows. Retrieval runs under explicit budgets, so the evidence a question inspects does not grow with the history. AutoDream merges duplicate anchors outside the write path without rewriting any record, and it distills task sessions into skills. With AutoDream disabled, MIRIX-2.0 answers faster than HyperMem on all five timed benchmarks. It needs no fine-tuning, runs with closed and open models, and its code is public.",
-      "source_comment": "Code available at https://github.com/Mirix-AI/MIRIX",
-      "published_at": "2026-11-09T08:43:21.000Z",
+      "title_en": "Budget, Readout or Reasoning? Where Small Reasoning Models Lose Value in Auction Bidding",
+      "abstract_en": "Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid. We give six open reasoning models of 4B to 14B parameters such landscapes, with win curves from eBay closing prices and from a simulated advertising market (AuctionNet), and score their bids on held-out auctions against an exact calculator. Because the agent is handed the estimates, the lost value can be split by cause. Two failures belong to the models. They pass over the best option even when the values written in their own trace already rank it first, and their wrong answers lean toward the highest bid on the menu. The lean is about the bid's size, not its place in the list, and it survives sampling. At 768 forced tokens on eBay, under pay-your-bid pricing, the wrong answers cost bidders 7-17% of the surplus the calculator's bids earn. Arithmetic errors are rare. Two further losses come from operator choices. A token cap cuts traces short: allowed to stop on their own within 4,096 tokens, five models recover 91-100% of the calculator's lead over a model that does no reasoning. Asking for the answer while the reasoning block is still open misreads it: closing the block first lifts the weakest model from 42% to 84% on eBay and from 24% to 81% on AuctionNet. Finally, an audit that flags bids disagreeing with the trace's own numbers, and overrides them with the calculator's bid, raises the share of the calculator's lead recovered at 768 forced tokens from 42-85% to 84-100% on eBay under nested cross-validation, and the same reader settings transfer from eBay to AuctionNet.",
+      "source_comment": "19 pages, 2 figures, 23 tables. Code and data: https://github.com/DataismLab/bid-reasoning",
+      "published_at": "2026-11-25T09:40:08.000Z",
       "published_precision": "day",
       "authors": [
-        "Wei-Chieh Huang",
-        "Weizhi Zhang",
-        "Jiayan Nan",
-        "Peng Xia",
-        "Yu Wang"
+        "Mahbod Khaleti",
+        "Seyed Reza Tavakoli",
+        "Baran Hoseini",
+        "Alireza Noori",
+        "Amir Amini",
+        "Koorosh Aslansefat",
+        "Marjan Alirezaie",
+        "Ali Habibnia"
       ],
       "cats": [
-        "cs.CL"
+        "cs.AI",
+        "cs.CL",
+        "econ.GN"
       ],
-      "url": "https://arxiv.org/abs/2611.12068",
-      "html_url": "https://arxiv.org/abs/2611.12068",
-      "pdf_url": "https://arxiv.org/pdf/2611.12068",
+      "url": "https://arxiv.org/abs/2611.34068",
+      "html_url": "https://arxiv.org/abs/2611.34068",
+      "pdf_url": "https://arxiv.org/pdf/2611.34068",
       "field": "nlp",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/Mirix-AI/MIRIX",
-          "checked_at": "2026-12-08T23:51:15.442Z"
+          "url": "https://github.com/DataismLab/bid-reasoning",
+          "checked_at": "2026-12-03T15:21:24.913Z"
         }
       ],
       "ai_frontier": {
@@ -72,8 +77,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/Mirix-AI/MIRIX",
-            "checked_at": "2026-12-08T23:51:15.442Z"
+            "url": "https://github.com/DataismLab/bid-reasoning",
+            "checked_at": "2026-12-03T15:21:24.913Z"
           }
         ],
         "stage": "preprint"
@@ -81,26 +86,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 61.1,
-        "reason_zh": "比较智能体如何存储与检索长期记忆，并在记忆中记录信息来源。作者提供框架实现。",
-        "limitations_zh": "端到端效果依赖数据库、检索配置与被测智能体，仓库本身不能证明可达到论文的评测成绩。",
-        "evidence_url": "https://arxiv.org/abs/2611.12068"
+        "score": 49.24,
+        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
+        "evidence_url": "https://arxiv.org/abs/2611.34068"
       },
-      "title_zh": "MIRIX-2.0：多智能体记忆系统",
-      "abstract_zh": "长期记忆使 LLM 智能体能够个性化、保持一致并复用此前有效的做法。参数化记忆需要训练，整合可能永久丢失细节，而保留每条记录会留下一个不断增长、需要搜索的存储。我们提出 MIRIX-2.0，一个多智能体记忆系统，设计目标是同时做到实用、准确和高效。在五个 QA 基准中的四个上，它是所比较系统中最准确的。它在 LoCoMo 上达到 91.4%，在 LongMemEval-S 上达到 72.6%，在该基准上以 14.3 分领先最强基线；在禁用 AutoDream 时，它在单跳和多跳文档 QA 上分别比 HyperMem 提升 31.0 分和 22.0 分。作为程序性记忆，它在 ALFWorld 和 WebShop 上在所比较的记忆方法中取得最高平均成功率，并在 MetaClaw-Bench 上达到 49.2%，而 MetaClaw 的技能库为 44.0%。六个类型化记忆智能体作为记录系统保存完整记录，一个溯源超图用 n 元帧索引情景记录和语义记录，这些帧引用其所在行。检索在显式预算下运行，因此问题所检查的证据不会随历史增长。AutoDream 在写路径之外合并重复锚点，且不重写任何记录，并将任务会话蒸馏为技能。禁用 AutoDream 时，MIRIX-2.0 在所有五个计时基准上回答速度快于 HyperMem。它无需微调，可与闭源和开源模型一起运行，代码公开。",
-      "frontier_review": {
-        "id": "2611.12068",
-        "topic": "learning",
-        "reason_zh": "比较智能体如何存储与检索长期记忆，并在记忆中记录信息来源。作者提供框架实现。",
-        "limitations_zh": "端到端效果依赖数据库、检索配置与被测智能体，仓库本身不能证明可达到论文的评测成绩。",
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/Mirix-AI/MIRIX",
-            "checked_at": "2026-11-17"
-          }
-        ]
-      }
+      "title_zh": "预算、读出还是推理？小型推理模型在拍卖竞价中何处损失价值",
+      "abstract_zh": "广告平台和市场向竞标者展示竞价景观（bid landscape），即每个候选出价的预计获胜概率，并越来越多地让基于推理语言模型的智能体选择出价。我们向六个 4B 至 14B 参数的开源推理模型提供此类景观，获胜曲线来自 eBay 成交价和模拟广告市场（AuctionNet），并在留出拍卖上将其出价与精确计算器进行评分。由于智能体已获得估计值，价值损失可按原因拆分。两类失败属于模型本身。即使其自身轨迹中写出的数值已将该选项排在第一，它们仍会略过最佳选项；并且其错误答案倾向于菜单上的最高出价。这种倾向与出价大小有关，而非其在列表中的位置，并且在采样后仍然存在。在 eBay 上、按出价付费（pay-your-bid）定价、强制 768 个 token 时，错误答案使竞标者损失计算器出价所获盈余的 7-17%。算术错误很少。另外两类损失来自操作者选择。token 上限会截断轨迹：若允许在 4,096 个 token 内自行停止，五个模型可恢复计算器相对于不进行推理的模型所具领先优势的 91-100%。在推理块仍打开时索取答案会造成误读：先关闭该块可将最弱模型在 eBay 上从 42% 提升至 84%，在 AuctionNet 上从 24% 提升至 81%。最后，一项审计会标记与轨迹自身数值不一致的出价，并用计算器出价覆盖它们，在嵌套交叉验证下，将强制 768 个 token 时恢复计算器领先优势的比例在 eBay 上从 42-85% 提升至 84-100%，且相同的读取器设置可从 eBay 迁移到 AuctionNet。"
     },
     {
       "id": "arxiv:2611.14076",
@@ -152,7 +144,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 63.42,
+        "score": 63.29,
         "reason_zh": "从全图和放大区域的识别差异中构造细粒度监督，覆盖计数、文字识别等任务，并提供训练和评测代码。",
         "limitations_zh": "本论文的任务与图像分辨率有明确范围，读小字或细节的结果不能直接外推到开放场景。",
         "evidence_url": "https://arxiv.org/abs/2611.14076"
@@ -174,38 +166,32 @@
       }
     },
     {
-      "id": "arxiv:2612.10820",
-      "arxiv_id": "2612.10820",
+      "id": "arxiv:2612.12341",
+      "arxiv_id": "2612.12341",
       "source": "arXiv",
-      "title_en": "SafeSG: Detect Late, Repair Early with Scene Graphs for Safer Next-Scale Autoregressive Image Generation",
-      "abstract_en": "Open-weight text-to-image models can be prompted to produce harmful images, such as graphic violence or nudity, and making them safer without degrading what they draw remains hard. Existing defenses erase unsafe concepts, steer sampling or fine-tune on safety data, but they often remove only part of the harm or alter the scene well beyond it. Even methods that localize their edits do not say which objects made an image harmful, so their repairs cannot be checked and training cannot focus on the content that caused the harm. We propose SafeSG, a two-part method for next-scale autoregressive models. Both parts use a scene graph read from the model's own intermediate previews, with each object scored for harm. Scene-Rewind repairs a generation while it runs. We find that in these models harm is decided early but revealed late: a vision-language judge detects it reliably only midway through generation, when rewinding a little no longer removes it. Scene-Rewind therefore checks for harm at that midway point, rewrites the scene description from the graph and regenerates from an early scale. Scene-Graph Repair Tuning (SGRT) then fine-tunes the model on these repairs inside the graph-flagged regions, so that it draws less harm and repairs succeed sooner. On held-out violent prompts, SafeSG cuts the harmful outputs of Infinity-8B from 98% to 8-14%, well below the best published methods, without harming benign prompts or image quality; on adult art-study prompts, it reduces detected nudity from 62% to 1%. Scene graphs thus make it possible to detect, repair and train against harm at the level of the objects that cause it, with every change open to inspection. Code and resources: https://samarthraina.github.io/SafeSG/",
-      "source_comment": "34 pages. Content warning: contains depictions of violence (mostly blurred) and censored nudity. Project page: https://samarthraina.github.io/SafeSG/ Code: https://github.com/samarthraina/SafeSG",
-      "published_at": "2026-12-07T10:50:51.000Z",
+      "title_en": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+      "abstract_en": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content. Existing methods typically preserve history through post-hoc selection or compression of previously generated visual representations and reuse them as static context. While effective for preserving past information, these static memories cannot adapt to evolving video dynamics and may lead to quality degradation during long rollouts. In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution. Specifically, memory is represented as compact latent tokens that are jointly denoised with video tokens in a shared diffusion transformer. At each step, the previous memory state guides video synthesis, while newly generated content is incorporated into the next memory state to support subsequent generation. To mitigate optimization conflicts between video generation and memory evolution, we introduce Dual-LoRA Self-Attention, which decouples their parameter adaptations. We further introduce a Historical Readout Task that explicitly supervises the evolving memory to retain future-useful information, such as subject identity. Extensive experiments on LTX and Wan demonstrate improved short-video quality and long-horizon performance under bounded memory constraints. The code is available at https://github.com/wangruoyu02/ARMem.",
+      "published_at": "2026-12-08T02:27:39.000Z",
       "published_precision": "day",
       "authors": [
-        "Samarth Raina",
-        "Renjith Prasad Kaippilly Mana",
-        "Aayush Ranjan",
-        "Nasrin Imanpour",
-        "Jayin Khanna",
-        "Suranjana Trivedy",
-        "Amitava Das",
-        "Amit Sheth"
+        "Ruoyu Wang",
+        "Qingdong He",
+        "Xu Peng",
+        "Yu Wu",
+        "Yabiao Wang"
       ],
       "cats": [
-        "cs.CV",
-        "cs.AI",
-        "cs.LG"
+        "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2612.10820",
-      "html_url": "https://arxiv.org/abs/2612.10820",
-      "pdf_url": "https://arxiv.org/pdf/2612.10820",
+      "url": "https://arxiv.org/abs/2612.12341",
+      "html_url": "https://arxiv.org/abs/2612.12341",
+      "pdf_url": "https://arxiv.org/pdf/2612.12341",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/samarthraina/SafeSG",
-          "checked_at": "2026-12-08T23:51:15.442Z"
+          "url": "https://github.com/wangruoyu02/ARMem",
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -216,8 +202,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/samarthraina/SafeSG",
-            "checked_at": "2026-12-08T23:51:15.442Z"
+            "url": "https://github.com/wangruoyu02/ARMem",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
@@ -225,13 +211,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.59,
+        "score": 52.63,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2612.10820"
+        "evidence_url": "https://arxiv.org/abs/2612.12341"
       },
-      "title_zh": "SafeSG：利用场景图进行晚检测与早修复，以实现更安全的下一尺度自回归图像生成",
-      "abstract_zh": "开放权重的文本到图像模型可被提示生成有害图像，例如露骨的暴力或裸体，而在不降低其绘制内容的前提下使其更安全仍然困难。现有防御会擦除不安全概念、引导采样或在安全数据上微调，但它们通常只去除部分危害，或对场景的改动远远超出危害本身。即使是将编辑局部化的方法，也没有说明哪些对象使图像有害，因此其修复无法被检查，训练也无法聚焦于造成危害的内容。我们提出 SafeSG，一种用于下一尺度自回归模型的两部分方法。两部分都使用从模型自身中间预览读取的场景图，并为每个对象的有害性评分。Scene-Rewind 在生成运行过程中进行修复。我们发现，在这些模型中，危害很早就被决定，但很晚才显现：视觉语言评判器只有在生成中途才能可靠检测到它，而此时稍微回退已无法将其去除。因此，Scene-Rewind 在该中途点检查危害，根据场景图重写场景描述，并从较早的尺度重新生成。Scene-Graph Repair Tuning（SGRT）随后在场景图标记的区域内对这些修复进行模型微调，使其绘制更少危害，并使修复更早成功。在留出的暴力提示上，SafeSG 将 Infinity-8B 的有害输出从 98% 降至 8–14%，远低于已发表的最佳方法，同时不损害良性提示或图像质量；在成人艺术研究提示上，它将检测到的裸体从 62% 降至 1%。因此，场景图使得在造成危害的对象层面进行检测、修复和训练成为可能，且每项更改都可被检查。代码与资源：https://samarthraina.github.io/SafeSG/"
+      "title_zh": "ARMem：用于流式视频生成的自回归潜在记忆",
+      "abstract_zh": "长时程自回归（AR）视频生成需要紧凑的记忆，在适应不断变化的内容的同时保留持续信息。现有方法通常通过事后选择或压缩先前生成的视觉表示来保留历史，并将其作为静态上下文重用。尽管这些静态记忆在保留过去信息方面有效，但无法适应不断变化的视频动态，并可能在长时程生成过程中导致质量下降。本文提出 ARMem，一种将 AR 建模从视频生成扩展到记忆演化的自回归记忆范式。具体而言，记忆被表示为紧凑的潜在 token，在共享扩散 Transformer 中与视频 token 联合去噪。每一步中，前一记忆状态引导视频合成，而新生成的内容被并入下一记忆状态以支持后续生成。为缓解视频生成与记忆演化之间的优化冲突，我们引入 Dual-LoRA Self-Attention，将二者的参数适配解耦。我们进一步引入 Historical Readout Task，显式监督演化中的记忆以保留未来有用的信息，例如主体身份。在 LTX 和 Wan 上的大量实验表明，在有界记忆约束下，短视频质量和长时程性能均有所提升。代码见 https://github.com/wangruoyu02/ARMem。"
     },
     {
       "id": "arxiv:2611.15844",
@@ -273,7 +259,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 63.75,
+        "score": 63.61,
         "reason_zh": "把预训练图像生成器改造成分割、深度等任务共用的视觉感知模型，可用作者流程比较统一模型和专用模型。",
         "limitations_zh": "各视觉任务使用不同的数据与指标，部署时还需要核对算力、模型权重和基础模型许可。",
         "evidence_url": "https://arxiv.org/abs/2611.15844"
@@ -377,7 +363,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 62.27,
+        "score": 62.13,
         "reason_zh": "为视觉语言模型改进推测解码，作者仓库提供实现和基准脚本，可对照生成吞吐量。",
         "limitations_zh": "加速幅度取决于主模型、草稿模型、硬件与解码配置。比较时应使用同样的负载。",
         "evidence_url": "https://arxiv.org/abs/2611.18482"
@@ -400,32 +386,59 @@
       }
     },
     {
-      "id": "arxiv:2612.04330",
-      "arxiv_id": "2612.04330",
+      "id": "arxiv:2612.13645",
+      "arxiv_id": "2612.13645",
       "source": "arXiv",
-      "title_en": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
-      "abstract_en": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
-      "published_at": "2026-12-02T18:52:12.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Yang Yi",
-        "Heqing Yang",
-        "Haojun Xu",
-        "Linjiang Huang",
-        "Si Liu"
-      ],
       "cats": [
+        "cs.AI",
+        "cs.LG",
         "cs.RO"
       ],
-      "url": "https://arxiv.org/abs/2612.04330",
-      "html_url": "https://arxiv.org/abs/2612.04330",
-      "pdf_url": "https://arxiv.org/pdf/2612.04330",
-      "field": "robotics",
+      "title_en": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+      "title_zh": "在推理时控制机器人行为：视觉语言动作模型中基于权重的SAE引导",
+      "abstract_en": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequences of failures. Furthermore, the scarcity of robotics data constrains conventional interpretability methods. We address both challenges via inference-time steering. We apply a Sparse Autoencoder (SAE) based steering method that operates directly on weight vectors rather than activations, disentangling polysemantic features to precisely amplify target concepts without additional training data. Using OpenVLA-Libero10 on long-horizon tasks, we first benchmark prompt based and prior weight space steering baselines. Our proposed SAE based steering reduces execution time by 0.5-1.42 seconds and improves task success at certain steering strengths on LIBERO-10 for the concept \"fast\". Our work establishes the effectiveness of SAE-based weight-space steering framework for VLA models and surfaces fundamental asymmetries in concept controllability, offering key insights for safe, interpretable robot deployment. Code: https://github.com/sweta-98/RSAI_VLA_interp",
+      "abstract_zh": "视觉语言动作（VLA）模型将多模态输入映射为机器人动作，然而尽管失败会带来直接的物理后果，其可解释性仍严重缺乏探索（与大语言模型和视觉语言模型不同）。此外，机器人数据的稀缺限制了传统的可解释性方法。我们通过推理时引导来应对这两个挑战。我们应用一种基于稀疏自编码器（SAE）的引导方法，该方法直接作用于权重向量而非激活，解耦多义特征，从而无需额外训练数据即可精确放大目标概念。在长时程任务上使用OpenVLA-Libero10，我们首先对基于提示的引导和先前的权重空间引导基线进行基准测试。我们提出的基于SAE的引导将执行时间缩短0.5–1.42秒，并在LIBERO-10上对“快速”概念在特定引导强度下提高任务成功率。我们的工作确立了基于SAE的权重空间引导框架对VLA模型的有效性，并揭示了概念可控性中的基本不对称性，为安全、可解释的机器人部署提供了关键见解。代码：https://github.com/sweta-98/RSAI_VLA_interp",
+      "highlight_zh": "",
+      "digest_zh": "",
+      "authors": [
+        "Sweta Jena",
+        "Shruthi Muthukumar",
+        "Adithya Casichetty Addepalli",
+        "Likhit Bhogadi",
+        "Ronit Jalihal",
+        "Hemang Jain",
+        "Ponnurangam Kumaraguru"
+      ],
+      "url": "https://arxiv.org/abs/2612.13645",
+      "pdf_url": "https://arxiv.org/pdf/2612.13645",
+      "html_url": "https://arxiv.org/abs/2612.13645",
+      "published_at": "2026-12-08T18:28:55.000Z",
+      "upvotes": 0,
+      "heat": 0,
+      "featured": false,
+      "subtags": [
+        "多模态",
+        "大模型"
+      ],
+      "image": "",
+      "frontier": false,
+      "crossTag": "",
+      "field": "ml",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 52.81,
+        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
+        "evidence_url": "https://arxiv.org/abs/2612.13645"
+      },
+      "source_comment": "Accepted at the 1st IJCAI Workshop on Safe Physical AI (SPAI). 15 pages",
+      "published_precision": "day",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/yy-yi/StageCraft",
-          "checked_at": "2026-12-03T15:21:24.913Z"
+          "url": "https://github.com/sweta-98/RSAI_VLA_interp",
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -436,56 +449,39 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/yy-yi/StageCraft",
-            "checked_at": "2026-12-03T15:21:24.913Z"
+            "url": "https://github.com/sweta-98/RSAI_VLA_interp",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 51.34,
-        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
-        "evidence_url": "https://arxiv.org/abs/2612.04330"
-      },
-      "title_zh": "行动前预演：面向机器人操作的闭环场景重建",
-      "abstract_zh": "机器人操作需要对场景的几何结构与关节运动进行推理，但候选运动背后的空间假设往往是隐式的。我们提出 StageCraft，一个无需训练的智能体框架，通过在机器人执行前预演运动，使这些假设可被检查。StageCraft 从 RGB 视图、估计深度、物体掩码、相机标定和机器人状态中迭代重建与任务相关的铰接式三维场景，并将其用作可重置沙盒。预演失败后，智能体检查失败原因，并在重新规划前修正动作或场景。在将轨迹发送给机器人之前，StageCraft 依据任务特定标准审查该轨迹，验证源观测是最新的，并检查速度限制。受保护执行中的观测会为下一次场景更新提供信息。预演与执行证据用于指导可复用场景资产、铰接模型和技能的保留与细化，以服务重复出现的任务。使用 Depth Anything 3 从 RGB 估计的深度，StageCraft 在 34 个任务族中的 46 个基准实例上成功 21 个（45.65%），并取得 54.02/100 的实例平均原生终端得分。预演占所有记录控制步骤的 61.6%。在共同成功的实例上，与 Agent-as-Policy 相比，StageCraft 在记忆任务上使用的机械臂移动命令少 55.7%，原生步骤少 12.0%。代码见 https://github.com/yy-yi/StageCraft"
+      }
     },
     {
-      "id": "arxiv:2611.34068",
-      "arxiv_id": "2611.34068",
+      "id": "arxiv:2611.37497",
+      "arxiv_id": "2611.37497",
       "source": "arXiv",
-      "title_en": "Budget, Readout or Reasoning? Where Small Reasoning Models Lose Value in Auction Bidding",
-      "abstract_en": "Ad platforms and marketplaces show bidders a bid landscape, the estimated chance of winning at each candidate bid, and increasingly let agents built on reasoning language models choose the bid. We give six open reasoning models of 4B to 14B parameters such landscapes, with win curves from eBay closing prices and from a simulated advertising market (AuctionNet), and score their bids on held-out auctions against an exact calculator. Because the agent is handed the estimates, the lost value can be split by cause. Two failures belong to the models. They pass over the best option even when the values written in their own trace already rank it first, and their wrong answers lean toward the highest bid on the menu. The lean is about the bid's size, not its place in the list, and it survives sampling. At 768 forced tokens on eBay, under pay-your-bid pricing, the wrong answers cost bidders 7-17% of the surplus the calculator's bids earn. Arithmetic errors are rare. Two further losses come from operator choices. A token cap cuts traces short: allowed to stop on their own within 4,096 tokens, five models recover 91-100% of the calculator's lead over a model that does no reasoning. Asking for the answer while the reasoning block is still open misreads it: closing the block first lifts the weakest model from 42% to 84% on eBay and from 24% to 81% on AuctionNet. Finally, an audit that flags bids disagreeing with the trace's own numbers, and overrides them with the calculator's bid, raises the share of the calculator's lead recovered at 768 forced tokens from 42-85% to 84-100% on eBay under nested cross-validation, and the same reader settings transfer from eBay to AuctionNet.",
-      "source_comment": "19 pages, 2 figures, 23 tables. Code and data: https://github.com/DataismLab/bid-reasoning",
-      "published_at": "2026-11-25T09:40:08.000Z",
+      "title_en": "Solver-as-Teacher: Solver-Guided On-Policy Post-Training Framework for PDE Foundation Models",
+      "abstract_en": "PDE foundation models (PDE-FMs) promise general-purpose surrogate simulation, yet deploying a pretrained model to a new physical regime inevitably introduces distribution mismatch, demanding task-specific post-training. The dominant approach, supervised fine-tuning (SFT), is fundamentally off-policy: the model trains on pre-generated states but is evaluated autoregressively on its own. In chaotic regimes, this mismatch is catastrophic as per-step errors compound exponentially along the Lyapunov spectrum, and exact pointwise trajectory matching beyond the predictability horizon becomes an ill-posed training signal. To resolve this, we introduce Solver-as-Teacher (SaT), an on-policy post-training framework for PDE-FMs. During training, the student rolls out autoregressively; a numerical solver branches multi-step correction targets from each student-visited state; and the student is updated against these solver corrections, learning to correct its own rollout dynamics. We instantiate SaT in a unified post-training suite with SFT, physics-informed temporal alignment, and learned-teacher on-policy distillation. Across seven 2D/3D PDE benchmarks and six pretrained PDE-FMs, SaT variants achieve the lowest 50-step rollout RMSE in 23 of 24 in-distribution model-task pairs. The best SaT variant reduces RMSE over SFT up to 90.0%, and SaT gives the lowest RMSE on all seven OOD parameter-shift benchmarks. Code is available at https://github.com/tum-pbs/Solver-as-Teacher.",
+      "source_comment": "Accepted at NeurIPS 2026. 41 pages. Code: https://github.com/tum-pbs/Solver-as-Teacher. Project page: https://tum-pbs.github.io/Solver-as-Teacher/",
+      "published_at": "2026-11-27T14:10:04.000Z",
       "published_precision": "day",
       "authors": [
-        "Mahbod Khaleti",
-        "Seyed Reza Tavakoli",
-        "Baran Hoseini",
-        "Alireza Noori",
-        "Amir Amini",
-        "Koorosh Aslansefat",
-        "Marjan Alirezaie",
-        "Ali Habibnia"
+        "Hao Wei",
+        "Shangzhe Li",
+        "Nils Thuerey"
       ],
       "cats": [
-        "cs.AI",
-        "cs.CL",
-        "econ.GN"
+        "cs.LG"
       ],
-      "url": "https://arxiv.org/abs/2611.34068",
-      "html_url": "https://arxiv.org/abs/2611.34068",
-      "pdf_url": "https://arxiv.org/pdf/2611.34068",
-      "field": "nlp",
+      "url": "https://arxiv.org/abs/2611.37497",
+      "html_url": "https://arxiv.org/abs/2611.37497",
+      "pdf_url": "https://arxiv.org/pdf/2611.37497",
+      "field": "ml",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/DataismLab/bid-reasoning",
-          "checked_at": "2026-12-03T15:21:24.913Z"
+          "url": "https://github.com/tum-pbs/Solver-as-Teacher",
+          "checked_at": "2026-12-08T02:34:17.302Z"
         }
       ],
       "ai_frontier": {
@@ -496,8 +492,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/DataismLab/bid-reasoning",
-            "checked_at": "2026-12-03T15:21:24.913Z"
+            "url": "https://github.com/tum-pbs/Solver-as-Teacher",
+            "checked_at": "2026-12-08T02:34:17.302Z"
           }
         ],
         "stage": "preprint"
@@ -505,13 +501,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 49.38,
-        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
+        "score": 47.83,
+        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。可查阅原文的方法描述。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
-        "evidence_url": "https://arxiv.org/abs/2611.34068"
+        "evidence_url": "https://arxiv.org/abs/2611.37497"
       },
-      "title_zh": "预算、读出还是推理？小型推理模型在拍卖竞价中何处损失价值",
-      "abstract_zh": "广告平台和市场向竞标者展示竞价景观（bid landscape），即每个候选出价的预计获胜概率，并越来越多地让基于推理语言模型的智能体选择出价。我们向六个 4B 至 14B 参数的开源推理模型提供此类景观，获胜曲线来自 eBay 成交价和模拟广告市场（AuctionNet），并在留出拍卖上将其出价与精确计算器进行评分。由于智能体已获得估计值，价值损失可按原因拆分。两类失败属于模型本身。即使其自身轨迹中写出的数值已将该选项排在第一，它们仍会略过最佳选项；并且其错误答案倾向于菜单上的最高出价。这种倾向与出价大小有关，而非其在列表中的位置，并且在采样后仍然存在。在 eBay 上、按出价付费（pay-your-bid）定价、强制 768 个 token 时，错误答案使竞标者损失计算器出价所获盈余的 7-17%。算术错误很少。另外两类损失来自操作者选择。token 上限会截断轨迹：若允许在 4,096 个 token 内自行停止，五个模型可恢复计算器相对于不进行推理的模型所具领先优势的 91-100%。在推理块仍打开时索取答案会造成误读：先关闭该块可将最弱模型在 eBay 上从 42% 提升至 84%，在 AuctionNet 上从 24% 提升至 81%。最后，一项审计会标记与轨迹自身数值不一致的出价，并用计算器出价覆盖它们，在嵌套交叉验证下，将强制 768 个 token 时恢复计算器领先优势的比例在 eBay 上从 42-85% 提升至 84-100%，且相同的读取器设置可从 eBay 迁移到 AuctionNet。"
+      "title_zh": "Solver-as-Teacher：面向PDE基础模型的求解器引导同策略后训练框架",
+      "abstract_zh": "PDE基础模型（PDE-FMs）有望实现通用代理仿真，但将预训练模型部署到新的物理工况时不可避免地会引入分布不匹配，因而需要任务特定的后训练。主流方法监督微调（SFT）本质上是离策略的：模型在预生成状态上训练，却在评估时以自回归方式基于自身预测进行。在混沌工况中，这种不匹配是灾难性的，因为每一步误差会沿Lyapunov谱呈指数累积，而在可预测视界之外进行逐点精确轨迹匹配会成为不适定的训练信号。为解决这一问题，我们提出Solver-as-Teacher（SaT），一种面向PDE-FMs的同策略后训练框架。训练期间，学生模型自回归展开；数值求解器从每个学生模型访问过的状态分支生成多步校正目标；学生模型根据这些求解器校正进行更新，学习校正自身的展开动力学。我们在一个统一的后训练套件中实例化SaT，该套件包含SFT、物理知情的时间对齐以及学习型教师同策略蒸馏。在七个二维/三维PDE基准和六个预训练PDE-FMs上，SaT变体在24个分布内模型-任务对中的23个取得了最低的50步展开RMSE。最佳SaT变体相比SFT将RMSE最多降低90.0%，并且SaT在所有七个OOD参数偏移基准上取得最低RMSE。代码可在https://github.com/tum-pbs/Solver-as-Teacher获取。"
     },
     {
       "id": "arxiv:2611.17334",
@@ -556,7 +552,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 55.01,
+        "score": 54.88,
         "reason_zh": "分开分析多模态模型的视觉编码与后续处理，适合判断视觉表示本身与训练设计分别贡献了什么。",
         "limitations_zh": "先看论文和项目页的对照实验。本站未核验到作者公开的实现。",
         "evidence_url": "https://arxiv.org/abs/2611.17334"
@@ -577,33 +573,38 @@
       }
     },
     {
-      "id": "arxiv:2611.24433",
-      "arxiv_id": "2611.24433",
+      "id": "arxiv:2612.10820",
+      "arxiv_id": "2612.10820",
       "source": "arXiv",
-      "title_en": "MLIE-CoT: Chain-of-Thought Reasoning via Multi-Level Image Editing",
-      "abstract_en": "Chain-of-thought (CoT) reasoning has proven effective in improving the reasoning abilities of large language models by breaking complex tasks into step-by-step solutions. In recent years, researchers have attempted to extend CoT reasoning to visual generative models to improve their ability to handle complex tasks. However, existing CoT methods for text-to-image generation still rely mainly on textual reasoning and therefore cannot fully use and preserve the correct semantic information already present in an image, as even the most detailed language cannot capture all visual information. With advances in image generation, models such as FLUX and BAGEL can generate images conditioned on visual inputs. Recent work has attempted to carry images forward as context in the chain of thought, but this introduces another limitation: unsuitable earlier images can strongly interfere with the model, while repeated whole-image regeneration introduces new hallucinations at each round and causes them to accumulate. To address these issues, we propose MLIE-CoT, a visual chain-of-thought framework based on multi-level image editing. MLIE-CoT learns to select the repair granularity from three levels, preserving correct semantics whenever possible during reasoning while reducing the effect of incorrect content. To improve the ability of multimodal models to route errors of different severity to appropriate repair levels, we construct an image-repair dataset covering different error cases and use it to train a repair-level router. Extensive experiments demonstrate that MLIE-CoT significantly outperforms both its base models and methods using fixed repair strategies, producing clear improvements across multiple benchmarks.",
-      "source_comment": "11 pages, 5 figures. Code: https://github.com/yang031119/MLIE-CoT",
-      "published_at": "2026-11-18T13:49:34.000Z",
+      "title_en": "SafeSG: Detect Late, Repair Early with Scene Graphs for Safer Next-Scale Autoregressive Image Generation",
+      "abstract_en": "Open-weight text-to-image models can be prompted to produce harmful images, such as graphic violence or nudity, and making them safer without degrading what they draw remains hard. Existing defenses erase unsafe concepts, steer sampling or fine-tune on safety data, but they often remove only part of the harm or alter the scene well beyond it. Even methods that localize their edits do not say which objects made an image harmful, so their repairs cannot be checked and training cannot focus on the content that caused the harm. We propose SafeSG, a two-part method for next-scale autoregressive models. Both parts use a scene graph read from the model's own intermediate previews, with each object scored for harm. Scene-Rewind repairs a generation while it runs. We find that in these models harm is decided early but revealed late: a vision-language judge detects it reliably only midway through generation, when rewinding a little no longer removes it. Scene-Rewind therefore checks for harm at that midway point, rewrites the scene description from the graph and regenerates from an early scale. Scene-Graph Repair Tuning (SGRT) then fine-tunes the model on these repairs inside the graph-flagged regions, so that it draws less harm and repairs succeed sooner. On held-out violent prompts, SafeSG cuts the harmful outputs of Infinity-8B from 98% to 8-14%, well below the best published methods, without harming benign prompts or image quality; on adult art-study prompts, it reduces detected nudity from 62% to 1%. Scene graphs thus make it possible to detect, repair and train against harm at the level of the objects that cause it, with every change open to inspection. Code and resources: https://samarthraina.github.io/SafeSG/",
+      "source_comment": "34 pages. Content warning: contains depictions of violence (mostly blurred) and censored nudity. Project page: https://samarthraina.github.io/SafeSG/ Code: https://github.com/samarthraina/SafeSG",
+      "published_at": "2026-12-07T10:50:51.000Z",
       "published_precision": "day",
       "authors": [
-        "Baichuan Yang",
-        "Dongyuan Xu",
-        "Zhao Yang",
-        "Yong Liu",
-        "Bing Su"
+        "Samarth Raina",
+        "Renjith Prasad Kaippilly Mana",
+        "Aayush Ranjan",
+        "Nasrin Imanpour",
+        "Jayin Khanna",
+        "Suranjana Trivedy",
+        "Amitava Das",
+        "Amit Sheth"
       ],
       "cats": [
-        "cs.CV"
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
       ],
-      "url": "https://arxiv.org/abs/2611.24433",
-      "html_url": "https://arxiv.org/abs/2611.24433",
-      "pdf_url": "https://arxiv.org/pdf/2611.24433",
+      "url": "https://arxiv.org/abs/2612.10820",
+      "html_url": "https://arxiv.org/abs/2612.10820",
+      "pdf_url": "https://arxiv.org/pdf/2612.10820",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/yang031119/MLIE-CoT",
-          "checked_at": "2026-12-03T15:21:24.913Z"
+          "url": "https://github.com/samarthraina/SafeSG",
+          "checked_at": "2026-12-08T23:51:15.442Z"
         }
       ],
       "ai_frontier": {
@@ -614,8 +615,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/yang031119/MLIE-CoT",
-            "checked_at": "2026-12-03T15:21:24.913Z"
+            "url": "https://github.com/samarthraina/SafeSG",
+            "checked_at": "2026-12-08T23:51:15.442Z"
           }
         ],
         "stage": "preprint"
@@ -623,13 +624,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.56,
+        "score": 52.45,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2611.24433"
+        "evidence_url": "https://arxiv.org/abs/2612.10820"
       },
-      "title_zh": "MLIE-CoT：基于多级图像编辑的思维链推理",
-      "abstract_zh": "思维链（CoT）推理已被证明能通过将复杂任务分解为逐步解决方案来有效提升大语言模型的推理能力。近年来，研究者尝试将CoT推理扩展到视觉生成模型，以提升其处理复杂任务的能力。然而，现有用于文本到图像生成的CoT方法仍主要依赖文本推理，因此无法充分利用并保留图像中已有的正确语义信息，因为即使最详细的文本也无法捕捉所有视觉信息。随着图像生成技术的进步，FLUX和BAGEL等模型能够以视觉输入为条件生成图像。近期工作尝试在思维链中将图像作为上下文向前传递，但这带来了另一个限制：不合适的早期图像会强烈干扰模型，而重复的整图重生成会在每一轮引入新的幻觉并使其累积。为解决这些问题，我们提出MLIE-CoT，一种基于多级图像编辑的视觉思维链框架。MLIE-CoT学习从三个层级中选择修复粒度，在推理过程中尽可能保留正确语义，同时减少错误内容的影响。为提升多模态模型将不同严重程度的错误路由到适当修复层级的能力，我们构建了一个涵盖不同错误情况的图像修复数据集，并用其训练修复层级路由器。大量实验表明，MLIE-CoT显著优于其基础模型和使用固定修复策略的方法，在多个基准上取得明显提升。"
+      "title_zh": "SafeSG：利用场景图进行晚检测与早修复，以实现更安全的下一尺度自回归图像生成",
+      "abstract_zh": "开放权重的文本到图像模型可被提示生成有害图像，例如露骨的暴力或裸体，而在不降低其绘制内容的前提下使其更安全仍然困难。现有防御会擦除不安全概念、引导采样或在安全数据上微调，但它们通常只去除部分危害，或对场景的改动远远超出危害本身。即使是将编辑局部化的方法，也没有说明哪些对象使图像有害，因此其修复无法被检查，训练也无法聚焦于造成危害的内容。我们提出 SafeSG，一种用于下一尺度自回归模型的两部分方法。两部分都使用从模型自身中间预览读取的场景图，并为每个对象的有害性评分。Scene-Rewind 在生成运行过程中进行修复。我们发现，在这些模型中，危害很早就被决定，但很晚才显现：视觉语言评判器只有在生成中途才能可靠检测到它，而此时稍微回退已无法将其去除。因此，Scene-Rewind 在该中途点检查危害，根据场景图重写场景描述，并从较早的尺度重新生成。Scene-Graph Repair Tuning（SGRT）随后在场景图标记的区域内对这些修复进行模型微调，使其绘制更少危害，并使修复更早成功。在留出的暴力提示上，SafeSG 将 Infinity-8B 的有害输出从 98% 降至 8–14%，远低于已发表的最佳方法，同时不损害良性提示或图像质量；在成人艺术研究提示上，它将检测到的裸体从 62% 降至 1%。因此，场景图使得在造成危害的对象层面进行检测、修复和训练成为可能，且每项更改都可被检查。代码与资源：https://samarthraina.github.io/SafeSG/"
     },
     {
       "id": "arxiv:2612.06784",
@@ -669,7 +670,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.71,
+        "score": 51.57,
         "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
         "evidence_url": "https://arxiv.org/abs/2612.06784"
@@ -749,7 +750,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.54,
+        "score": 52.4,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2612.10406"
@@ -792,7 +793,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 54.53,
+        "score": 54.4,
         "reason_zh": "为冻结的视觉语言动作模型增加低时延动作验证，适合了解如何比较动作质量和控制开销。",
         "limitations_zh": "论文使用 LIBERO-10 和作者台架机械臂进行实验，迁移到不同机械臂和控制频率要另行评估。",
         "evidence_url": "https://arxiv.org/abs/2611.14834"
@@ -895,36 +896,33 @@
       }
     },
     {
-      "id": "arxiv:2612.10137",
-      "arxiv_id": "2612.10137",
+      "id": "arxiv:2612.12749",
+      "arxiv_id": "2612.12749",
       "source": "arXiv",
-      "title_en": "The Object Is the State: A Configuration World Model for Procedural Video Understanding",
-      "abstract_en": "A central question in procedural video understanding, for tasks such as assembling a machine or cooking a dish, is where the procedure stands: which steps are complete, what state the object is in, and whether a mistake has occurred. We argue that progress in such procedures is better represented by the state of the manipulated object than by frame-wise action or step labels. The procedure advances when the object changes, whereas many actions leave it unchanged. Recognizing this state well does not mean timing its changes well. On the standard split of the IMPACT assembly benchmark, the strongest temporal action segmentation model on the same frozen video and image features recognizes the component states almost as well as our model. Yet its transition-F1, which scores changes within one second of their annotation, is 8 points lower. We introduce the Object-Configuration World Model (OCWM), a world model whose state is the configuration of the object, with each component absent, in progress, or in place. OCWM separates visual evidence for the current configuration from evidence for its changes and combines both with admissible dynamics induced from the training recordings. Exact inference yields one posterior for component states and completed steps. OCWM improves the best transition-F1 from 50 to 58 on this split and from 13 to 29 on the IndustReal assembly benchmark. On the CaptainCook4D cooking benchmark, it improves step segmentation by 6.6 F1@50 points over the strongest segmentation model. Applied to two other segmentation models, it raises their transition-F1 on IMPACT by 12 and 13 points. These results support persistent object state and explicit change modeling as a foundation for procedural video understanding. The source code is publicly available at https://github.com/Kratos-Wen/OCWM.",
-      "source_comment": "15 pages, 3 figures, 6 tables. Code: https://github.com/Kratos-Wen/OCWM",
-      "published_at": "2026-12-07T00:17:45.000Z",
+      "title_en": "EndoVLG: Region-to-Region Vision-Language Modeling for Endoscopy Report Generation",
+      "abstract_en": "Gastrointestinal endoscopy is essential for early cancer screening. However, diagnostic reports are still written manually. This is timeconsuming and inconsistent, and busy clinicians often omit clinical detail. Automating report generation with multimodal large language models (MLLMs) is a natural direction, but existing MLLM approaches encode each endoscopic image as a single global feature vector. This dilutes small pathological cues, such as polyps, within surrounding-tissue noise, and it discards the surface-texture and geometric morphology that a professional report requires. We propose EndoVLG to address this gap: an automated endoscopy report generation framework built on a Fine-Grained Region-to-Region mechanism that decomposes each image into three clinically meaningful streams (Global Context, Local Texture, and Geometry) instead of one undifferentiated feature vector, so that overall context and fine lesion detail are both preserved. EndoVLG is trained through a three-stage progressive strategy. The BKAI-IGH NeoPolyp dataset supplies image-mask pairs for vision-encoder pretraining and a balanced malignant/benign diagnostic-alignment stage. The large-scale Kvasir-VQAx1 benchmark then provides complexity-stratified question-answer supervision for semantic alignment and LoRA-based report generation. On the Kvasir-VQA-x1 test set, EndoVLG outperforms the strongest published baseline on 5 of 8 standard NLG metrics, including the highest BERT-F1 (95.78), while remaining competitive on the rest. These results show that decoupling and re-fusing global, textural, and geometric cues improves alignment with reference reports. Code is available at https://github.com/khanhlong247/EndoVLG.",
+      "source_comment": "accepted to SoICT 2026",
+      "published_at": "2026-12-08T08:48:32.000Z",
       "published_precision": "day",
       "authors": [
-        "Di Wen",
-        "Wenhao Guo",
-        "Kailun Yang",
-        "Yufan Chen",
-        "Junwei Zheng",
-        "Ruiping Liu",
-        "Rainer Stiefelhagen",
-        "Kunyu Peng"
+        "Khanh Truong Long",
+        "Tung Nguyen Vu",
+        "Cong Nguyen Chi",
+        "Trang Mai Xuan"
       ],
       "cats": [
-        "cs.CV"
+        "cs.CV",
+        "cs.AI"
       ],
-      "url": "https://arxiv.org/abs/2612.10137",
-      "html_url": "https://arxiv.org/abs/2612.10137",
-      "pdf_url": "https://arxiv.org/pdf/2612.10137",
+      "url": "https://arxiv.org/abs/2612.12749",
+      "html_url": "https://arxiv.org/abs/2612.12749",
+      "pdf_url": "https://arxiv.org/pdf/2612.12749",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/Kratos-Wen/OCWM",
-          "checked_at": "2026-12-08T23:51:15.442Z"
+          "url": "https://github.com/khanhlong247/EndoVLG",
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -935,8 +933,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/Kratos-Wen/OCWM",
-            "checked_at": "2026-12-08T23:51:15.442Z"
+            "url": "https://github.com/khanhlong247/EndoVLG",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
@@ -944,40 +942,42 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.47,
+        "score": 52.7,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
-        "evidence_url": "https://arxiv.org/abs/2612.10137"
+        "evidence_url": "https://arxiv.org/abs/2612.12749"
       },
-      "title_zh": "对象即状态：一种用于过程视频理解的配置世界模型",
-      "abstract_zh": "在过程视频理解中，对于组装机器或烹饪菜肴等任务，一个核心问题是过程进行到何处：哪些步骤已完成、对象处于何种状态，以及是否发生了错误。我们认为，此类过程的进展更适合由被操作对象的状态来表示，而不是由逐帧动作或步骤标签表示。当对象发生变化时，过程才推进，而许多动作并不会改变对象。很好地识别这种状态并不意味着能很好地把握其变化时机。在 IMPACT 组装基准的标准划分上，使用相同冻结视频和图像特征的最强时序动作分割模型识别组件状态的能力几乎与我们的模型相当。然而，其 transition-F1（在标注时间一秒内对变化进行评分）低了 8 个百分点。我们引入对象配置世界模型（OCWM），其状态是对象的配置，每个组件处于缺失、进行中或就位状态。OCWM 将对当前配置的视觉证据与对其变化的证据分开，并结合从训练记录中归纳出的可允许动态。精确推断产生一个关于组件状态和已完成步骤的后验。OCWM 在该划分上将最佳 transition-F1 从 50 提高到 58，在 IndustReal 组装基准上从 13 提高到 29。在 CaptainCook4D 烹饪基准上，它比最强的分割模型将步骤分割提高了 6.6 个 F1@50 点。应用于另外两个分割模型时，它将其在 IMPACT 上的 transition-F1 分别提高 12 和 13 个百分点。这些结果支持将持久对象状态和显式变化建模作为过程视频理解的基础。源代码公开于 https://github.com/Kratos-Wen/OCWM。"
+      "title_zh": "EndoVLG：用于内镜报告生成的区域到区域视觉-语言建模",
+      "abstract_zh": "胃肠内镜对早期癌症筛查至关重要。然而，诊断报告仍由人工撰写。这耗时且不一致，繁忙的临床医生常遗漏临床细节。使用多模态大语言模型（MLLM）自动生成报告是一个自然方向，但现有 MLLM 方法将每张内镜图像编码为单一全局特征向量。这会在周围组织噪声中稀释小病理线索（如息肉），并丢弃专业报告所需的表面纹理和几何形态。我们提出 EndoVLG 以填补这一空白：一个基于细粒度区域到区域机制的自动化内镜报告生成框架，该机制将每张图像分解为三个具有临床意义的流（全局上下文、局部纹理和几何），而非一个未区分的特征向量，从而同时保留整体上下文和细粒度病灶细节。EndoVLG 通过三阶段渐进策略训练。BKAI-IGH NeoPolyp 数据集提供图像-掩码对，用于视觉编码器预训练以及平衡的恶性/良性诊断对齐阶段。大规模 Kvasir-VQAx1 基准随后提供按复杂度分层的问答监督，用于语义对齐和基于 LoRA 的报告生成。在 Kvasir-VQA-x1 测试集上，EndoVLG 在 8 个标准 NLG 指标中的 5 个上优于已发表的最强基线，包括最高的 BERT-F1（95.78），并在其余指标上保持竞争力。这些结果表明，解耦并重新融合全局、纹理和几何线索可改善与参考报告的对齐。代码见 https://github.com/khanhlong247/EndoVLG。"
     },
     {
-      "id": "arxiv:2611.25457",
-      "arxiv_id": "2611.25457",
+      "id": "arxiv:2611.24433",
+      "arxiv_id": "2611.24433",
       "source": "arXiv",
-      "title_en": "CANDOR: Contrastive Self-Denoising Rewards for Label-Free Text-to-Image Post-Training",
-      "abstract_en": "Post-training text-to-image generators with reinforcement learning usually relies on external reward models that need annotated preferences or auxiliary evaluators and are prone to reward hacking. We show that the generator's own denoising accuracy, used by a recent intrinsic reward, is a poor proxy for prompt fidelity. Within a same-prompt group, this absolute self-confidence is dominated by image complexity and ranks correct samples above incorrect ones near chance. We introduce CANDOR (Contrastive Alignment from Null-referenced Denoising lOg-Ratio), the log-ratio of unconditional to conditional denoising errors under shared noise probes, which measures how much the prompt helps the model denoise its own sample. It cancels prompt-independent difficulty that scales both errors and ranks the better of two same-prompt samples higher in 60% and 63% of pairs on compositional generation and text rendering. As the only Flow-GRPO reward for a flow-matching model, CANDOR improves text rendering, aesthetic and human-preference scores over the base model and a prior absolute self-confidence reward, with text-rendering and preference gains that stronger classifier-free guidance does not reproduce. On public Flow-GRPO adapters trained on external rewards, CANDOR further raises PickScore and ImageReward, so it can complement those rewards. Code is available at https://github.com/jhlee0619/candor.",
-      "source_comment": "10 pages, 3 figures, 5 tables",
-      "published_at": "2026-11-19T03:37:59.000Z",
+      "title_en": "MLIE-CoT: Chain-of-Thought Reasoning via Multi-Level Image Editing",
+      "abstract_en": "Chain-of-thought (CoT) reasoning has proven effective in improving the reasoning abilities of large language models by breaking complex tasks into step-by-step solutions. In recent years, researchers have attempted to extend CoT reasoning to visual generative models to improve their ability to handle complex tasks. However, existing CoT methods for text-to-image generation still rely mainly on textual reasoning and therefore cannot fully use and preserve the correct semantic information already present in an image, as even the most detailed language cannot capture all visual information. With advances in image generation, models such as FLUX and BAGEL can generate images conditioned on visual inputs. Recent work has attempted to carry images forward as context in the chain of thought, but this introduces another limitation: unsuitable earlier images can strongly interfere with the model, while repeated whole-image regeneration introduces new hallucinations at each round and causes them to accumulate. To address these issues, we propose MLIE-CoT, a visual chain-of-thought framework based on multi-level image editing. MLIE-CoT learns to select the repair granularity from three levels, preserving correct semantics whenever possible during reasoning while reducing the effect of incorrect content. To improve the ability of multimodal models to route errors of different severity to appropriate repair levels, we construct an image-repair dataset covering different error cases and use it to train a repair-level router. Extensive experiments demonstrate that MLIE-CoT significantly outperforms both its base models and methods using fixed repair strategies, producing clear improvements across multiple benchmarks.",
+      "source_comment": "11 pages, 5 figures. Code: https://github.com/yang031119/MLIE-CoT",
+      "published_at": "2026-11-18T13:49:34.000Z",
       "published_precision": "day",
       "authors": [
-        "Junhyeok Lee",
-        "Byung-Hoon Kim",
-        "Kyu Sung Choi"
+        "Baichuan Yang",
+        "Dongyuan Xu",
+        "Zhao Yang",
+        "Yong Liu",
+        "Bing Su"
       ],
       "cats": [
         "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2611.25457",
-      "html_url": "https://arxiv.org/abs/2611.25457",
-      "pdf_url": "https://arxiv.org/pdf/2611.25457",
+      "url": "https://arxiv.org/abs/2611.24433",
+      "html_url": "https://arxiv.org/abs/2611.24433",
+      "pdf_url": "https://arxiv.org/pdf/2611.24433",
       "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/jhlee0619/candor",
-          "checked_at": "2026-12-05T08:19:27.940Z"
+          "url": "https://github.com/yang031119/MLIE-CoT",
+          "checked_at": "2026-12-03T15:21:24.913Z"
         }
       ],
       "ai_frontier": {
@@ -988,8 +988,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/jhlee0619/candor",
-            "checked_at": "2026-12-05T08:19:27.940Z"
+            "url": "https://github.com/yang031119/MLIE-CoT",
+            "checked_at": "2026-12-03T15:21:24.913Z"
           }
         ],
         "stage": "preprint"
@@ -997,13 +997,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.71,
-        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。可查阅原文的方法描述。",
+        "score": 47.42,
+        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2611.25457"
+        "evidence_url": "https://arxiv.org/abs/2611.24433"
       },
-      "title_zh": "CANDOR：用于无标签文本到图像后训练的对比自去噪奖励",
-      "abstract_zh": "使用强化学习对文本到图像生成器进行后训练通常依赖外部奖励模型，这些模型需要标注偏好或辅助评估器，并且容易受到奖励黑客攻击。我们表明，近期一种内在奖励所使用的生成器自身去噪准确率，是提示保真度的一个糟糕代理指标。在同一提示组内，这种绝对自置信度被图像复杂度主导，其将正确样本排在错误样本之上的能力接近随机水平。我们提出 CANDOR（Contrastive Alignment from Null-referenced Denoising lOg-Ratio），即共享噪声探针下无条件去噪误差与条件去噪误差之比的对数，它衡量提示在多大程度上帮助模型去噪其自身样本。它抵消了会同时放大两种误差的提示无关难度，并在组合生成和文本渲染上分别于 60% 和 63% 的样本对中将同一提示下两个样本中更好的那个排得更高。作为流匹配模型唯一的 Flow-GRPO 奖励，CANDOR 在文本渲染、美学和人类偏好分数上优于基础模型和先前的绝对自置信度奖励，并且其文本渲染和偏好提升无法通过更强的无分类器引导复现。在基于外部奖励训练的公开 Flow-GRPO 适配器上，CANDOR 进一步提高了 PickScore 和 ImageReward，因此它可以补充这些奖励。代码见 https://github.com/jhlee0619/candor。"
+      "title_zh": "MLIE-CoT：基于多级图像编辑的思维链推理",
+      "abstract_zh": "思维链（CoT）推理已被证明能通过将复杂任务分解为逐步解决方案来有效提升大语言模型的推理能力。近年来，研究者尝试将CoT推理扩展到视觉生成模型，以提升其处理复杂任务的能力。然而，现有用于文本到图像生成的CoT方法仍主要依赖文本推理，因此无法充分利用并保留图像中已有的正确语义信息，因为即使最详细的文本也无法捕捉所有视觉信息。随着图像生成技术的进步，FLUX和BAGEL等模型能够以视觉输入为条件生成图像。近期工作尝试在思维链中将图像作为上下文向前传递，但这带来了另一个限制：不合适的早期图像会强烈干扰模型，而重复的整图重生成会在每一轮引入新的幻觉并使其累积。为解决这些问题，我们提出MLIE-CoT，一种基于多级图像编辑的视觉思维链框架。MLIE-CoT学习从三个层级中选择修复粒度，在推理过程中尽可能保留正确语义，同时减少错误内容的影响。为提升多模态模型将不同严重程度的错误路由到适当修复层级的能力，我们构建了一个涵盖不同错误情况的图像修复数据集，并用其训练修复层级路由器。大量实验表明，MLIE-CoT显著优于其基础模型和使用固定修复策略的方法，在多个基准上取得明显提升。"
     },
     {
       "id": "arxiv:2003.08934",
@@ -1152,13 +1152,348 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.45,
+        "score": 47.31,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2611.23807"
       },
       "title_zh": "Sightline：用于快速SVG生成的长窗口投机解码",
       "abstract_zh": "可缩放矢量图形（SVG）生成模型将图形写为代码，每个token需要一次前向传播，因此绘制速度较慢。投机解码可以在无损情况下加速它们，而块式草稿器每次可猜测多个token。在SVG上，它们的许多轮次会接受整个草稿，并只在验证窗口处结束。我们发现其未命中很少且成簇出现，并且它们在块内比在自然语言中深入得多仍能保持准确。一个游程恒等式和三个命题表明，一旦候选足够宽，更长的窗口是有益的，直至草稿器的视野上限。我们提出Sightline，将窗口长度设为与草稿器视野一样长，并配以足够宽以填满该窗口的草稿树。实验涵盖文本到SVG和图像到SVG，使用三个模型，在来自MMSVG、MMSVG-2M和SArena的六个基准上进行。在每种设置下，Sightline都是所比较的无损解码器中最快的。在SArena上，当所有解码器共享同一循环控制时，它仍然最快。在来自另外四个模型家族的六个模型（其输出SVG代码、压缩SVG token或Lottie JSON）的几乎所有设置中，它也领先。分析将这一领先追溯到较短窗口会截断的轮次，无论是在无循环内容还是在循环中。投机解码也为通过渲染选择样本节省时间，这优于按似然选择。这些结果表明，在矢量图形上的投机解码应验证到草稿器所能看到的程度。代码和数据见 https://github.com/LiZaiyuan0619/Sightline。"
+    },
+    {
+      "id": "arxiv:2612.04330",
+      "arxiv_id": "2612.04330",
+      "source": "arXiv",
+      "title_en": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "abstract_en": "Robot manipulation requires reasoning about the geometry and articulation of a scene, yet the spatial assumptions behind candidate motions are often implicit. We present StageCraft, a training-free agentic framework that makes these assumptions inspectable by rehearsing motions before robot execution. StageCraft iteratively reconstructs a task-relevant articulated 3D scene from RGB views, estimated depth, object masks, camera calibration, and robot state, and uses it as a resettable sandbox. After a failed rehearsal, the agent inspects the failure and revises the action or scene before replanning. Before sending a trajectory to the robot, StageCraft reviews it against task-specific criteria, verifies that the source observation is current, and checks velocity limits. Observations from guarded execution inform the next scene update. Rehearsal and execution evidence guides the retention and refinement of reusable scene assets, articulated models, and skills for recurring tasks. Using depth estimated from RGB by Depth Anything 3, StageCraft succeeds on 21 of 46 benchmark instances (45.65%) across 34 task families and achieves an instance-averaged native terminal score of 54.02/100. Rehearsal accounts for 61.6% of all recorded control steps. Compared with Agent-as-Policy on shared successes, StageCraft uses 55.7% fewer arm-movement commands and 12.0% fewer native steps on memory tasks. Code is available at https://github.com/yy-yi/StageCraft",
+      "published_at": "2026-12-02T18:52:12.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Yang Yi",
+        "Heqing Yang",
+        "Haojun Xu",
+        "Linjiang Huang",
+        "Si Liu"
+      ],
+      "cats": [
+        "cs.RO"
+      ],
+      "url": "https://arxiv.org/abs/2612.04330",
+      "html_url": "https://arxiv.org/abs/2612.04330",
+      "pdf_url": "https://arxiv.org/pdf/2612.04330",
+      "field": "robotics",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/yy-yi/StageCraft",
+          "checked_at": "2026-12-03T15:21:24.913Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "embodied",
+        "topics": [
+          "embodied"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/yy-yi/StageCraft",
+            "checked_at": "2026-12-03T15:21:24.913Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 51.21,
+        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
+        "evidence_url": "https://arxiv.org/abs/2612.04330"
+      },
+      "title_zh": "行动前预演：面向机器人操作的闭环场景重建",
+      "abstract_zh": "机器人操作需要对场景的几何结构与关节运动进行推理，但候选运动背后的空间假设往往是隐式的。我们提出 StageCraft，一个无需训练的智能体框架，通过在机器人执行前预演运动，使这些假设可被检查。StageCraft 从 RGB 视图、估计深度、物体掩码、相机标定和机器人状态中迭代重建与任务相关的铰接式三维场景，并将其用作可重置沙盒。预演失败后，智能体检查失败原因，并在重新规划前修正动作或场景。在将轨迹发送给机器人之前，StageCraft 依据任务特定标准审查该轨迹，验证源观测是最新的，并检查速度限制。受保护执行中的观测会为下一次场景更新提供信息。预演与执行证据用于指导可复用场景资产、铰接模型和技能的保留与细化，以服务重复出现的任务。使用 Depth Anything 3 从 RGB 估计的深度，StageCraft 在 34 个任务族中的 46 个基准实例上成功 21 个（45.65%），并取得 54.02/100 的实例平均原生终端得分。预演占所有记录控制步骤的 61.6%。在共同成功的实例上，与 Agent-as-Policy 相比，StageCraft 在记忆任务上使用的机械臂移动命令少 55.7%，原生步骤少 12.0%。代码见 https://github.com/yy-yi/StageCraft"
+    },
+    {
+      "id": "arxiv:2611.26510",
+      "arxiv_id": "2611.26510",
+      "source": "arXiv",
+      "cats": [
+        "cs.CL"
+      ],
+      "title_en": "AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher",
+      "title_zh": "AutoMaster：通过使同一模型成为更好的教师实现自主后训练",
+      "abstract_en": "Task success alone does not specify which behaviors post-training should reinforce. Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirable habits and elicit underrepresented effective behaviors during teacher rollouts, then fine-tunes a student model on the resulting trajectories. We introduce AutoMaster, an autonomous post-training system in which an LLM agent develops these interventions through trajectory analysis, skill design, data selection, and feedback from rollouts and evaluation. Across Terminal, Search, and software engineering tasks with 4B and 9B student models, AutoMaster improves mean performance over Vanilla SFT on successful unguided teacher trajectories by 1.42-8.99 percentage points, with the teacher, task pool, training set size, and SFT recipe held fixed. Together with the ablations and trajectory analyses, these results suggest that behavioral shaping can make a fixed model a more effective teacher. We further find that retaining skill instructions during SFT yields higher mean performance than removing them across all six settings, despite their absence at evaluation and identical supervised outputs. These findings suggest that preserving skill context as part of a training demonstration can support better behavioral internalization.",
+      "abstract_zh": "仅凭任务成功并不能确定后训练应强化哪些行为。即使是成功的教师轨迹也可能包含无依据的假设、无效重复或表面化验证。我们提出 Skill-FT（Skill-Guided Fine-Tuning），它使用自然语言技能在教师 rollout 期间抑制不良习惯并引出代表性不足的有效行为，然后在所得轨迹上微调目标模型。我们提出 AutoMaster，一种自主后训练系统，其中 LLM 智能体通过轨迹分析、技能设计、数据选择以及来自 rollout 和目标模型评估的反馈来开发这些干预。在使用 4B 和 9B 目标模型的 Terminal、Search 和软件工程任务中，在教师、任务池、训练集规模和 SFT 配方保持固定的情况下，AutoMaster 相较于在成功的无引导教师轨迹上进行 Vanilla SFT，将平均性能提高 1.42–8.99 个百分点。结合消融和轨迹分析，这些结果表明行为塑造可以使固定模型成为更有效的教师。我们进一步发现，在所有六种设置中，SFT 期间保留技能指令比移除它们获得更高的平均性能，尽管评估时这些指令不存在且监督输出相同。这些发现表明，将技能上下文保留为训练示范的一部分可以支持更好的行为内化。",
+      "highlight_zh": "",
+      "digest_zh": "",
+      "authors": [
+        "Guoxin Chen",
+        "Shuang Sun",
+        "Fanzhe Meng",
+        "Xinyu Tang",
+        "Ruihua Song",
+        "Wayne Xin Zhao"
+      ],
+      "url": "https://arxiv.org/abs/2611.26510",
+      "pdf_url": "https://arxiv.org/pdf/2611.26510",
+      "html_url": "https://arxiv.org/abs/2611.26510",
+      "published_at": "2026-11-19T17:57:59.000Z",
+      "upvotes": 15,
+      "heat": 8,
+      "featured": false,
+      "subtags": [
+        "基因组",
+        "大模型",
+        "智能体"
+      ],
+      "image": "",
+      "frontier": false,
+      "crossTag": "",
+      "field": "nlp",
+      "interest_checked_at": "2026-11-23T08:04:51.878Z",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 47.73,
+        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
+        "evidence_url": "https://arxiv.org/abs/2611.26510"
+      },
+      "source_comment": "Website: https://aweai-team.github.io/AutoMaster/ Code: https://github.com/RUCAIBox/AutoMaster Models: https://huggingface.co/collections/RUC-AIBOX/automaster",
+      "published_precision": "day",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/RUCAIBox/AutoMaster",
+          "checked_at": "2026-12-04T13:55:06.883Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "learning",
+        "topics": [
+          "learning"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/RUCAIBox/AutoMaster",
+            "checked_at": "2026-12-04T13:55:06.883Z"
+          }
+        ],
+        "stage": "preprint"
+      }
+    },
+    {
+      "id": "arxiv:2612.10137",
+      "arxiv_id": "2612.10137",
+      "source": "arXiv",
+      "title_en": "The Object Is the State: A Configuration World Model for Procedural Video Understanding",
+      "abstract_en": "A central question in procedural video understanding, for tasks such as assembling a machine or cooking a dish, is where the procedure stands: which steps are complete, what state the object is in, and whether a mistake has occurred. We argue that progress in such procedures is better represented by the state of the manipulated object than by frame-wise action or step labels. The procedure advances when the object changes, whereas many actions leave it unchanged. Recognizing this state well does not mean timing its changes well. On the standard split of the IMPACT assembly benchmark, the strongest temporal action segmentation model on the same frozen video and image features recognizes the component states almost as well as our model. Yet its transition-F1, which scores changes within one second of their annotation, is 8 points lower. We introduce the Object-Configuration World Model (OCWM), a world model whose state is the configuration of the object, with each component absent, in progress, or in place. OCWM separates visual evidence for the current configuration from evidence for its changes and combines both with admissible dynamics induced from the training recordings. Exact inference yields one posterior for component states and completed steps. OCWM improves the best transition-F1 from 50 to 58 on this split and from 13 to 29 on the IndustReal assembly benchmark. On the CaptainCook4D cooking benchmark, it improves step segmentation by 6.6 F1@50 points over the strongest segmentation model. Applied to two other segmentation models, it raises their transition-F1 on IMPACT by 12 and 13 points. These results support persistent object state and explicit change modeling as a foundation for procedural video understanding. The source code is publicly available at https://github.com/Kratos-Wen/OCWM.",
+      "source_comment": "15 pages, 3 figures, 6 tables. Code: https://github.com/Kratos-Wen/OCWM",
+      "published_at": "2026-12-07T00:17:45.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Di Wen",
+        "Wenhao Guo",
+        "Kailun Yang",
+        "Yufan Chen",
+        "Junwei Zheng",
+        "Ruiping Liu",
+        "Rainer Stiefelhagen",
+        "Kunyu Peng"
+      ],
+      "cats": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2612.10137",
+      "html_url": "https://arxiv.org/abs/2612.10137",
+      "pdf_url": "https://arxiv.org/pdf/2612.10137",
+      "field": "vision",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/Kratos-Wen/OCWM",
+          "checked_at": "2026-12-08T23:51:15.442Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "multimodal",
+        "topics": [
+          "multimodal"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/Kratos-Wen/OCWM",
+            "checked_at": "2026-12-08T23:51:15.442Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 52.34,
+        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
+        "evidence_url": "https://arxiv.org/abs/2612.10137"
+      },
+      "title_zh": "对象即状态：一种用于过程视频理解的配置世界模型",
+      "abstract_zh": "在过程视频理解中，对于组装机器或烹饪菜肴等任务，一个核心问题是过程进行到何处：哪些步骤已完成、对象处于何种状态，以及是否发生了错误。我们认为，此类过程的进展更适合由被操作对象的状态来表示，而不是由逐帧动作或步骤标签表示。当对象发生变化时，过程才推进，而许多动作并不会改变对象。很好地识别这种状态并不意味着能很好地把握其变化时机。在 IMPACT 组装基准的标准划分上，使用相同冻结视频和图像特征的最强时序动作分割模型识别组件状态的能力几乎与我们的模型相当。然而，其 transition-F1（在标注时间一秒内对变化进行评分）低了 8 个百分点。我们引入对象配置世界模型（OCWM），其状态是对象的配置，每个组件处于缺失、进行中或就位状态。OCWM 将对当前配置的视觉证据与对其变化的证据分开，并结合从训练记录中归纳出的可允许动态。精确推断产生一个关于组件状态和已完成步骤的后验。OCWM 在该划分上将最佳 transition-F1 从 50 提高到 58，在 IndustReal 组装基准上从 13 提高到 29。在 CaptainCook4D 烹饪基准上，它比最强的分割模型将步骤分割提高了 6.6 个 F1@50 点。应用于另外两个分割模型时，它将其在 IMPACT 上的 transition-F1 分别提高 12 和 13 个百分点。这些结果支持将持久对象状态和显式变化建模作为过程视频理解的基础。源代码公开于 https://github.com/Kratos-Wen/OCWM。"
+    },
+    {
+      "id": "arxiv:2612.13637",
+      "arxiv_id": "2612.13637",
+      "source": "arXiv",
+      "title_en": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+      "abstract_en": "Recent advances in text-image-to-video (TI2V) generation have transformed unrealistic outputs into visually convincing videos. Existing benchmarks primarily assess visual quality, temporal consistency, and physical plausibility. However, industrial task fidelity, structural integrity, and operational compliance remain under-evaluated by current benchmarks. To bridge this gap, we introduce FORGE-Bench, a benchmark for evaluating the industrial functional fidelity of video generation models. FORGE-Bench spans five industrial domains and evaluates six complementary dimensions: industrial logic and fact alignment, geometric integrity, physical plausibility, temporal consistency, reference and motion fidelity, and application usefulness. It comprises 500 carefully constructed text-image pairs and evaluates ten video generation models on the same tasks. Our evaluation uses evidence-grounded, axis-specific score caps for detected failures and scales the six-axis mean once by required-event coverage, accounting for missing essential events while preserving diagnostic scores. We further introduce weakness targets to support targeted analysis of model failure modes. Reaggregating complete cached judgments, the best-performing model achieves an event-gated overall score of 34.23 out of 100, averaged across its 500 tasks. Models struggle particularly with industrial logic and physical constraints, with mean event-gated axis scores of only 12.61 and 19.70 for industrial logic and fact alignment and physical plausibility, respectively.",
+      "published_at": "2026-12-08T18:24:07.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Donggang Li",
+        "Yifan Zhou",
+        "Peiyuan Zhang",
+        "Mingxin Liu",
+        "Xuanyi Zhou",
+        "Qibing Ren",
+        "Xue Yang"
+      ],
+      "cats": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.13637",
+      "html_url": "https://arxiv.org/abs/2612.13637",
+      "pdf_url": "https://arxiv.org/pdf/2612.13637",
+      "field": "vision",
+      "ai_frontier": {
+        "primary_topic": "generation",
+        "topics": [
+          "generation"
+        ],
+        "resources": [],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 45.81,
+        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
+        "evidence_url": "https://arxiv.org/abs/2612.13637"
+      },
+      "title_zh": "FORGE-Bench：面向工业视频生成的工厂导向推理与生成评估",
+      "abstract_zh": "文本-图像到视频（TI2V）生成的最新进展已将不真实的输出转变为视觉上可信的视频。现有基准主要评估视觉质量、时间一致性和物理合理性。然而，工业任务保真度、结构完整性和操作合规性仍未被当前基准充分评估。为弥合这一差距，我们引入 FORGE-Bench，一个用于评估视频生成模型工业功能保真度的基准。FORGE-Bench 涵盖五个工业领域，并评估六个互补维度：工业逻辑与事实对齐、几何完整性、物理合理性、时间一致性、参考与运动保真度以及应用有用性。它包含 500 个精心构建的文本-图像对，并在相同任务上评估十个视频生成模型。我们的评估对检测到的失败采用基于证据的、按轴特定的分数上限，并用必需事件覆盖率对六轴均值进行一次缩放，在保留诊断分数的同时考虑缺失的关键事件。我们进一步引入弱点目标，以支持对模型失败模式的针对性分析。重新聚合完整的缓存判断后，表现最好的模型在其 500 个任务上的平均事件门控总分为 34.23（满分 100）。模型尤其在工业逻辑和物理约束方面表现不佳，工业逻辑与事实对齐以及物理合理性的平均事件门控轴分数分别仅为 12.61 和 19.70。"
+    },
+    {
+      "id": "arxiv:2611.19773",
+      "arxiv_id": "2611.19773",
+      "source": "arXiv",
+      "title_en": "SemLite-GS: Semantic-Selective Parallel Gaussian Splatting for Lightweight Building Reconstruction from UAV Oblique Imagery",
+      "abstract_en": "Lightweight 3D building models support urban spatial analysis, but their production often requires dense scene reconstruction, building extraction, and mesh simplification. Although 3D Gaussian Splatting (3DGS) is more efficient than conventional multi-view stereo, existing large-scale methods lack semantic selection and parallel instance-level training. We present SemLite-GS, a building-centric framework that reconstructs lightweight building meshes from large-scale UAV oblique imagery. First, an orthographic reference map establishes globally consistent building identities, which are propagated to oblique views to form camera-instance pairs and regions of interest. Second, semantic-selective parallel PGSR training jointly processes multiple pairs within relevant image regions while updating only target Gaussians; contextual Gaussians remain fixed to preserve visibility. Third, architectural planes extracted from rendered depth, opacity, and normal maps guide signed distance field optimization, producing meshes with adaptive polygon allocation and well-defined structural boundaries. Experiments on multiple large-scale UAV datasets demonstrate that our SemLite-GS substantially reduces building reconstruction time compared with representative full-scene 3DGS methods. With comparable polygon budgets, SemLite-GS achieves superior preservation of dominant planar structures and sharp architectural transitions compared with conventional dense reconstruction followed by mesh decimation. The source code is available at https://github.com/IRIS-LAB-whu/SemLite-GS.",
+      "published_at": "2026-11-15T03:59:03.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Tengfei Wang",
+        "Xin Wang",
+        "Zihan Li",
+        "Quanjian Ji",
+        "Yifei Yu",
+        "Dong Lin",
+        "Zongqian Zhan"
+      ],
+      "cats": [
+        "cs.CV"
+      ],
+      "url": "https://arxiv.org/abs/2611.19773",
+      "html_url": "https://arxiv.org/abs/2611.19773",
+      "pdf_url": "https://arxiv.org/pdf/2611.19773",
+      "field": "vision",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
+          "checked_at": "2026-12-09T11:54:02.592Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "vision",
+        "topics": [
+          "vision"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
+            "checked_at": "2026-12-09T11:54:02.592Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 46.51,
+        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
+        "evidence_url": "https://arxiv.org/abs/2611.19773"
+      },
+      "title_zh": "SemLite-GS：面向无人机倾斜影像轻量级建筑重建的语义选择性并行高斯泼溅",
+      "abstract_zh": "轻量级三维建筑模型可支持城市空间分析，但其生产通常需要稠密场景重建、建筑提取和网格简化。尽管三维高斯泼溅（3DGS）比传统多视图立体更高效，但现有大规模方法缺乏语义选择与并行实例级训练。我们提出 SemLite-GS，一个以建筑为中心的框架，可从大规模无人机倾斜影像重建轻量级建筑网格。首先，正交参考图建立全局一致的建筑身份，并将其传播到倾斜视图，以形成相机-实例对和感兴趣区域。其次，语义选择性并行 PGSR 训练在相关图像区域内联合处理多个对，同时仅更新目标高斯；上下文高斯保持固定以保持可见性。第三，从渲染深度图、不透明度图和法线图中提取的建筑平面引导有符号距离场优化，生成具有自适应多边形分配和明确定义结构边界的网格。在多个大规模无人机数据集上的实验表明，与代表性的全场景 3DGS 方法相比，我们的 SemLite-GS 显著减少了建筑重建时间。在相当的多边形预算下，与传统的稠密重建后接网格简化相比，SemLite-GS 在保留主要平面结构和锐利建筑过渡方面表现更优。源代码见 https://github.com/IRIS-LAB-whu/SemLite-GS。"
+    },
+    {
+      "id": "arxiv:2611.33625",
+      "arxiv_id": "2611.33625",
+      "source": "arXiv",
+      "title_en": "State Space Attention: Learning Context-Dependent Memory Retention",
+      "abstract_en": "Standard attention's key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard attention. A learned scorer rescores every chunk against newly arriving context and the rest of memory. A fixed-context Transformer is then the special case that always keeps the most recent tokens. We train the scorer and reader jointly, either moving gradually from a differentiable soft weighting of memories to hard retention, or with hard retention from the start. To produce signal for the scorer, we generate supervised samples during training, a technique we call recovery. We compare SSA with recurrent models, bounded-memory attention methods, and full-attention Transformers across retrieval, variable tracking, multi-hop reasoning, and language modeling. On our retrieval and reasoning benchmarks, SSA matches or comes within a few points of full attention on most tasks, far outperforms a Transformer with the same readable budget on every long-context retrieval task we evaluate, and matches or outperforms one with about 4 times that budget, while using constant inference memory. The largest remaining gap to full attention at small language model scale is on RULER. SSA makes a fixed number of tokens useful over a longer context, and since it reads memory with standard attention, we propose that it can be stacked with KV cache eviction methods. We also pretrain and post-train 400M-parameter models and measure how SSA's training and inference costs scale with context length and model size. Together, these experiments examine the capabilities and limitations of learned memory retention for long-context sequence modeling.",
+      "source_comment": "36 pages, 3 figures, 37 tables. Code: https://github.com/Ege-Cakar/State-Space-Attention",
+      "published_at": "2026-11-25T01:56:07.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Ege Çakar",
+        "Cengiz Pehlevan"
+      ],
+      "cats": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "url": "https://arxiv.org/abs/2611.33625",
+      "html_url": "https://arxiv.org/abs/2611.33625",
+      "pdf_url": "https://arxiv.org/pdf/2611.33625",
+      "field": "ml",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/Ege-Cakar/State-Space-Attention",
+          "checked_at": "2026-12-04T13:55:06.883Z"
+        }
+      ],
+      "ai_frontier": {
+        "primary_topic": "efficiency",
+        "topics": [
+          "efficiency"
+        ],
+        "resources": [
+          {
+            "kind": "code",
+            "url": "https://github.com/Ege-Cakar/State-Space-Attention",
+            "checked_at": "2026-12-04T13:55:06.883Z"
+          }
+        ],
+        "stage": "preprint"
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 47.16,
+        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
+        "evidence_url": "https://arxiv.org/abs/2611.33625"
+      },
+      "title_zh": "状态空间注意力（State Space Attention）：学习上下文相关的记忆保留",
+      "abstract_zh": "标准注意力的键值缓存随上下文长度线性增长。对其加以限制就引出了一个问题：序列模型应为长上下文推理保留什么。我们认为这一选择应当被学习，并提出状态空间注意力（State Space Attention, SSA），它学习保留一组有界的过去表示，并用标准注意力读取这些表示。一个学习得到的评分器会根据新到达的上下文和记忆的其余部分对每个块重新评分。于是，固定上下文 Transformer 是始终保留最近 token 的特例。我们联合训练评分器和读取器，要么从对记忆的可微软加权逐步过渡到硬保留，要么从一开始就采用硬保留。为了给评分器产生信号，我们在训练期间生成监督样本，这一技术我们称为 recovery。我们在检索、变量跟踪、多跳推理和语言建模任务上，将 SSA 与循环模型、有界记忆注意力方法和全注意力 Transformer 进行比较。在我们的检索和推理基准上，SSA 在大多数任务上与全注意力相当或差距在几个百分点以内，在我们评估的每个长上下文检索任务上，都远远优于具有相同可读预算的 Transformer，并且与具有约 4 倍该预算的 Transformer 相当或更优，同时使用恒定的推理内存。在小语言模型规模下，与全注意力相比剩余的最大差距在 RULER 上。SSA 使固定数量的 token 在更长的上下文中发挥作用，并且由于它用标准注意力读取记忆，我们提出它可以与 KV 缓存驱逐方法叠加。我们还预训练和后训练了 400M 参数模型，并测量 SSA 的训练和推理成本如何随上下文长度和模型大小扩展。这些实验共同考察了用于长上下文序列建模的学习式记忆保留的能力和局限性。"
     },
     {
       "id": "arxiv:2612.06147",
@@ -1212,7 +1547,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 49.6,
+        "score": 49.46,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。可查阅原文的方法描述。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2612.06147"
@@ -1221,57 +1556,48 @@
       "abstract_zh": "已部署的通用机器人策略会持续产生 rollout，这些 rollout 可用于提升其性能。关键问题在于，当这些 rollout 混合成功与失败时，如何在其上训练。仅模仿成功的 rollout 带来的收益有限，因为它们反映的是策略已经执行的行为；而失败的 rollout 则揭示了策略仍需改进之处。现有后训练方法通常通过学习到的价值模型或质量分数来利用失败样本，但这些估计存在噪声，并且孤立地评判每个 rollout。我们提出 LoopEngine，一种递归后训练框架，仅使用二值任务结果，从成功和失败的 rollout 中高效改进通用策略。LoopEngine 首先模仿成功的 rollout，然后通过将每个任务结果与其组内其他 rollout 的结果进行比较，从失败的 rollout 中学习。该比较还包含上一轮，因此即使当前所有结果相同，它仍能给出反馈。更新后的策略会重新部署以收集下一轮数据。我们在仿真基准和真实环境中评估 LoopEngine，它持续提升策略性能，并在单任务和多任务操作设置中实现有效的后训练。"
     },
     {
-      "id": "arxiv:2611.37497",
-      "arxiv_id": "2611.37497",
+      "id": "arxiv:2612.12990",
+      "arxiv_id": "2612.12990",
       "source": "arXiv",
-      "title_en": "Solver-as-Teacher: Solver-Guided On-Policy Post-Training Framework for PDE Foundation Models",
-      "abstract_en": "PDE foundation models (PDE-FMs) promise general-purpose surrogate simulation, yet deploying a pretrained model to a new physical regime inevitably introduces distribution mismatch, demanding task-specific post-training. The dominant approach, supervised fine-tuning (SFT), is fundamentally off-policy: the model trains on pre-generated states but is evaluated autoregressively on its own. In chaotic regimes, this mismatch is catastrophic as per-step errors compound exponentially along the Lyapunov spectrum, and exact pointwise trajectory matching beyond the predictability horizon becomes an ill-posed training signal. To resolve this, we introduce Solver-as-Teacher (SaT), an on-policy post-training framework for PDE-FMs. During training, the student rolls out autoregressively; a numerical solver branches multi-step correction targets from each student-visited state; and the student is updated against these solver corrections, learning to correct its own rollout dynamics. We instantiate SaT in a unified post-training suite with SFT, physics-informed temporal alignment, and learned-teacher on-policy distillation. Across seven 2D/3D PDE benchmarks and six pretrained PDE-FMs, SaT variants achieve the lowest 50-step rollout RMSE in 23 of 24 in-distribution model-task pairs. The best SaT variant reduces RMSE over SFT up to 90.0%, and SaT gives the lowest RMSE on all seven OOD parameter-shift benchmarks. Code is available at https://github.com/tum-pbs/Solver-as-Teacher.",
-      "source_comment": "Accepted at NeurIPS 2026. 41 pages. Code: https://github.com/tum-pbs/Solver-as-Teacher. Project page: https://tum-pbs.github.io/Solver-as-Teacher/",
-      "published_at": "2026-11-27T14:10:04.000Z",
+      "title_en": "Safety Alignment for Reasoning Models via Segment-aware Reinforcement Learning with On-Policy Self-Reflective Distillation",
+      "abstract_en": "Large reasoning models (LRMs) generate explicit intermediate reasoning for complex problem solving, but introduce safety risks in both reasoning traces and final responses. RL-based safety alignment uses external verifiers to improve safety generalization, yet its sequence-level rewards uniformly update reasoning and final-answer segments as well as safety-critical and irrelevant tokens. Recent on-policy distillation methods provide dense token-level guidance by conditioning the teacher policy on safety-related privileged information. However, existing safety privileged information is typically fixed or manually specified, which may yield a teacher distribution that is insufficiently tailored to the safety-relevant context of a sampled response. To this end, we propose VISOR, a novel safety alignment method that combines Segment-aware Reinforcement learning with Verifier-grounded, Instance-wise On-policy self-reflective distillation. Specifically, VISOR uses separate verifiers to evaluate reasoning and final-answer safety, and applies each segment-specific advantage only to its corresponding tokens. A segment-specific reflector constructs instance-wise privileged information from the sampled behavior and verifier reward, which conditions the same policy in teacher mode. The distribution gap between teacher and student then provides dense token-level updates within each segment. Together, segment-aware reinforcement learning provides verifier-grounded safety directions, while instance-wise distillation allocates them densely within each segment, yielding dense and reliable safety alignment. Experiments on safety and general reasoning benchmarks show that VISOR improves safety alignment while better preserving helpfulness and reasoning capability than baselines.",
+      "source_comment": "13 pages, 3 figures, 5 tables",
+      "published_at": "2026-12-08T11:40:47.000Z",
       "published_precision": "day",
       "authors": [
-        "Hao Wei",
-        "Shangzhe Li",
-        "Nils Thuerey"
+        "Yichen Sun",
+        "Qirui Liu",
+        "Licheng Pan",
+        "Xuekun Zhang",
+        "Lei Liu",
+        "Yue Shen",
+        "Zhixuan Chu"
       ],
       "cats": [
-        "cs.LG"
+        "cs.AI"
       ],
-      "url": "https://arxiv.org/abs/2611.37497",
-      "html_url": "https://arxiv.org/abs/2611.37497",
-      "pdf_url": "https://arxiv.org/pdf/2611.37497",
+      "url": "https://arxiv.org/abs/2612.12990",
+      "html_url": "https://arxiv.org/abs/2612.12990",
+      "pdf_url": "https://arxiv.org/pdf/2612.12990",
       "field": "ml",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/tum-pbs/Solver-as-Teacher",
-          "checked_at": "2026-12-08T02:34:17.302Z"
-        }
-      ],
       "ai_frontier": {
         "primary_topic": "learning",
         "topics": [
           "learning"
         ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/tum-pbs/Solver-as-Teacher",
-            "checked_at": "2026-12-08T02:34:17.302Z"
-          }
-        ],
+        "resources": [],
         "stage": "preprint"
       },
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.96,
-        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。可查阅原文的方法描述。",
+        "score": 45.73,
+        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
-        "evidence_url": "https://arxiv.org/abs/2611.37497"
+        "evidence_url": "https://arxiv.org/abs/2612.12990"
       },
-      "title_zh": "Solver-as-Teacher：面向PDE基础模型的求解器引导同策略后训练框架",
-      "abstract_zh": "PDE基础模型（PDE-FMs）有望实现通用代理仿真，但将预训练模型部署到新的物理工况时不可避免地会引入分布不匹配，因而需要任务特定的后训练。主流方法监督微调（SFT）本质上是离策略的：模型在预生成状态上训练，却在评估时以自回归方式基于自身预测进行。在混沌工况中，这种不匹配是灾难性的，因为每一步误差会沿Lyapunov谱呈指数累积，而在可预测视界之外进行逐点精确轨迹匹配会成为不适定的训练信号。为解决这一问题，我们提出Solver-as-Teacher（SaT），一种面向PDE-FMs的同策略后训练框架。训练期间，学生模型自回归展开；数值求解器从每个学生模型访问过的状态分支生成多步校正目标；学生模型根据这些求解器校正进行更新，学习校正自身的展开动力学。我们在一个统一的后训练套件中实例化SaT，该套件包含SFT、物理知情的时间对齐以及学习型教师同策略蒸馏。在七个二维/三维PDE基准和六个预训练PDE-FMs上，SaT变体在24个分布内模型-任务对中的23个取得了最低的50步展开RMSE。最佳SaT变体相比SFT将RMSE最多降低90.0%，并且SaT在所有七个OOD参数偏移基准上取得最低RMSE。代码可在https://github.com/tum-pbs/Solver-as-Teacher获取。"
+      "title_zh": "通过分段感知强化学习与同策略自反思蒸馏实现推理模型的安全对齐",
+      "abstract_zh": "大型推理模型（LRM）为复杂问题求解生成显式中间推理，但在推理轨迹和最终响应中均引入安全风险。基于强化学习的安全对齐使用外部验证器提升安全泛化能力，但其序列级奖励会统一更新推理段和最终答案段，以及安全关键和无关 token。近期的同策略蒸馏方法通过以安全相关特权信息为条件来调节教师策略，从而提供密集的 token 级指导。然而，现有安全特权信息通常是固定的或人工指定的，这可能产生一个未能充分适配采样响应的安全相关上下文的教师分布。为此，我们提出 VISOR，一种新颖的安全对齐方法，将分段感知强化学习与基于验证器的实例级同策略自反思蒸馏相结合。具体而言，VISOR 使用独立的验证器评估推理和最终答案的安全性，并将每个分段特定的优势仅应用于其对应的 token。分段特定的反射器从采样的行为和验证器奖励中构建实例级特权信息，以教师模式对同一策略进行条件化。教师与学生之间的分布差距随后在每个分段内提供密集的 token 级更新。总之，分段感知强化学习提供基于验证器的安全方向，而实例级蒸馏将其在每个分段内密集分配，从而实现密集且可靠的安全对齐。在安全和通用推理基准上的实验表明，VISOR 在改进安全对齐的同时，比基线更好地保留有用性和推理能力。"
     },
     {
       "id": "arxiv:2612.08358",
@@ -1318,7 +1644,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.91,
+        "score": 51.78,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
         "evidence_url": "https://arxiv.org/abs/2612.08358"
@@ -1327,101 +1653,68 @@
       "abstract_zh": "视觉语言模型（VLM）如何利用图像信息？本文在三个 VLM（Emu3-Chat、Janus-Pro 和 Qwen2.5-VL）上执行物体识别任务，开展一系列可解释性实验，以研究图像信息如何在模型中变得可言语化。我们的主要实证方法是在使用真实图像的模型运行与使用空白图像的模型运行之间进行激活补丁。我们表明，当把较早层的激活补丁到使用空白图像的模型中时，这些激活具有足以进行物体识别的视觉证据；而较后层的激活具有必要的视觉信息，将空白图像的激活补丁进去会降低文本输出。我们还表明，这种充分性-必要性差异源于冗余的视觉证据流：在真实图像运行中，补丁最后一个 token 的残差流激活，或补丁来自图像 token 的贡献，造成的损害都很小，而同时替换两者会导致大幅退化。低秩补丁显示，恢复目标标签的信息在较后层（但不是最后一层）变得紧凑；移除标签读出方向会大幅降低 Janus-Pro 中的这种恢复，但在 Qwen2.5-VL 或 Emu3 中不会。总之，这些结果解释了为什么在物体识别中补丁与损伤会不一致：视觉证据可以在模型局部依赖它之前就已可用且可恢复，这可能促成了表面上的视觉利用不足。"
     },
     {
-      "id": "arxiv:2611.15433",
-      "arxiv_id": "2611.15433",
+      "id": "arxiv:2612.13358",
+      "arxiv_id": "2612.13358",
       "source": "arXiv",
-      "title_en": "Verifier Choice is a Benchmark Design Variable: Auditing Structural Counting Evaluation in Text-to-Image Models",
-      "abstract_en": "Automatic evaluation is now central to text-to-image benchmarking, but the verifier that converts generated images into scores is often treated as an implementation detail. We argue that this is unsafe: an automatic benchmark score is a property of the image generator, prompt distribution, verifier, verifier-use protocol, and scoring rule, not of the generator alone. We study this issue in structural counting, a controlled setting where human-visible counts can be audited. We construct a verifier-centric audit suite over seven counting objects: cell phones, chairs, and traffic lights for object counting, and clover leaflets, dresser drawer fronts, power-strip sockets, and turbine blades for substructure counting. Across 6,240 generated images from Qwen-Image-2512 and FLUX.2-dev, we compare open MLLM verifiers under count-only, reject-aware, zero-shot and few-shot protocols, plus TIFA-like target queries, a detector baseline, and frontier closed-model checks on two hard objects. On a balanced 2,280-image evaluation split, aggregate score matching can coexist with image-level disagreement, and verifier-use protocols and generator distributions change the measured reliability. Every verifier-protocol configuration also shrinks the human score difference between the two generators, by 7.5-25.0 pp, and with a third generator, Z-Image, all four tested protocols reverse the human ordering of Z-Image and FLUX.2-dev on our fixed prompt suite. GPT-5.5 and Claude Opus 4.7 checks do not remove the failure modes: GPT-5.5 still has only 59.92% clover valid-count fidelity, while Claude Opus 4.7 has lower same-slice agreement ($κ=0.432$). We propose reporting automatic benchmark scores with a factorized verifier reliability profile: aggregate score gap, image-level agreement, generator-comparison distortion, valid-image count fidelity, rejection behavior, output compliance, and directional bias.",
-      "source_comment": "Accepted at NeurIPS 2026 (Evaluations and Datasets Track). 24 pages. Data: https://huggingface.co/datasets/neurips2026-ed443/audit-release . Code: https://github.com/AzusaCat1111/verifier-choice-audit",
-      "published_at": "2026-11-11T13:04:28.000Z",
+      "title_en": "Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3",
+      "abstract_en": "Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional attention poses two challenges: target video frames depend on future video frames, preventing streaming, and attention cost grows quadratically with video length, slowing down editing. To address these challenges, we propose F$^2$Edit, a framework toward real-time streaming video editing. Unlike prior methods that typically add source features to target features at corresponding spatial positions, F$^2$Edit at its core leverages a sparse attention mechanism, where each target frame attends only to its corresponding source frame and a bounded window of target key-value tokens. This design achieves the best of three worlds: (1) it removes dependencies on future tokens, enabling streaming without a separate teacher-forcing or self-forcing stage; (2) it makes attention complexity linear in video length, bringing editing toward real time; and (3) attending to the entire corresponding source frame supports a wider range of edits, including changes to spatial layout. Moreover, to further speed up editing, we introduce an edit-region head that identifies the regions to edit after the first denoising step, so that subsequent steps process only the tokens in those regions, and refine the editor by preference optimization on its own samples. Experiments demonstrate that F$^2$Edit achieves editing quality comparable to that of offline editing and, in streaming mode, runs end to end at 2.4 FPS on two A100 GPUs and 24 FPS on eight B200 GPUs.",
+      "source_comment": "23 pages, 18 figures, 10 tables, including supplementary material",
+      "published_at": "2026-12-08T15:22:21.000Z",
       "published_precision": "day",
       "authors": [
-        "Shurun Li",
-        "Michael Hua Wang",
-        "Haibo Zeng",
-        "Long Wang"
+        "Zhonghao Dai",
+        "Yunfeng Wu",
+        "Songhua Liu"
       ],
       "cats": [
         "cs.CV",
-        "cs.LG"
+        "cs.AI"
       ],
-      "url": "https://arxiv.org/abs/2611.15433",
-      "html_url": "https://arxiv.org/abs/2611.15433",
-      "pdf_url": "https://arxiv.org/pdf/2611.15433",
+      "url": "https://arxiv.org/abs/2612.13358",
+      "html_url": "https://arxiv.org/abs/2612.13358",
+      "pdf_url": "https://arxiv.org/pdf/2612.13358",
       "field": "vision",
-      "frontier_resources": [
-        {
-          "kind": "data",
-          "url": "https://huggingface.co/datasets/neurips2026-ed443/audit-release",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        },
-        {
-          "kind": "code",
-          "url": "https://github.com/AzusaCat1111/verifier-choice-audit",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ],
       "ai_frontier": {
         "primary_topic": "generation",
         "topics": [
-          "generation"
+          "generation",
+          "learning"
         ],
-        "resources": [
-          {
-            "kind": "data",
-            "url": "https://huggingface.co/datasets/neurips2026-ed443/audit-release",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          },
-          {
-            "kind": "code",
-            "url": "https://github.com/AzusaCat1111/verifier-choice-audit",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          }
-        ],
+        "resources": [],
         "stage": "preprint"
       },
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.68,
+        "score": 45.77,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2611.15433"
+        "evidence_url": "https://arxiv.org/abs/2612.13358"
       },
-      "title_zh": "验证器选择是基准设计变量：审计文本到图像模型中的结构计数评估",
-      "abstract_zh": "自动评估如今已成为文本到图像基准测试的核心，但将生成图像转换为分数的验证器往往被视为实现细节。我们认为这不安全：自动基准分数是图像生成器、提示分布、验证器、验证器使用协议和评分规则的属性，而不仅是生成器本身的属性。我们在结构计数这一可控设置中研究该问题，其中人类可见的计数可以被审计。我们构建了一个以验证器为中心的审计套件，覆盖七个计数对象：用于目标计数的手机、椅子和交通灯，以及用于子结构计数的三叶草小叶、梳妆台抽屉面板、电源插排插座和涡轮叶片。在来自 Qwen-Image-2512 和 FLUX.2-dev 的 6,240 张生成图像上，我们比较了开放 MLLM 验证器在仅计数、拒绝感知、零样本和少样本协议下的表现，并加入类似 TIFA 的目标查询、一个检测器基线，以及对两个困难对象的前沿闭源模型检查。在一个平衡的 2,280 张图像评估划分上，聚合分数匹配可以与图像级不一致并存，且验证器使用协议和生成器分布会改变所测得的可靠性。每一种验证器-协议配置还都会缩小两个生成器之间的人类分数差，缩小幅度为 7.5–25.0 个百分点；并且加入第三个生成器 Z-Image 后，在我们固定的提示套件上，所有四种测试协议都逆转了 Z-Image 与 FLUX.2-dev 的人类排序。GPT-5.5 和 Claude Opus 4.7 的检查并未消除这些失效模式：GPT-5.5 在三叶草有效计数保真度上仍仅为 59.92%，而 Claude Opus 4.7 的同切片一致性更低（κ=0.432）。我们提出用分解式验证器可靠性画像来报告自动基准分数：聚合分数差、图像级一致性、生成器比较失真、有效图像计数保真度、拒绝行为、输出合规性和方向性偏差。"
+      "title_zh": "面向流式的稀疏性：迈向在 Minimax-H3 上的实时视频编辑",
+      "abstract_zh": "基于多模态扩散 Transformer（MMDiT）的现代视频生成器（如 H3）依赖多模态注意力，在单一模型中灵活处理文本到视频、图像到视频和视频到视频生成。然而，在视频编辑中，这种完全双向注意力带来两个挑战：目标视频帧依赖未来视频帧，阻碍流式处理；注意力成本随视频长度呈二次增长，拖慢编辑速度。为应对这些挑战，我们提出 F$^2$Edit，一个面向实时流式视频编辑的框架。与以往通常在对应空间位置将源特征加到目标特征的方法不同，F$^2$Edit 的核心利用稀疏注意力机制，其中每个目标帧仅关注其对应的源帧和有界窗口内的目标键值 token。该设计实现三方面优势：(1) 消除对未来 token 的依赖，无需单独的教师强制或自强制阶段即可实现流式处理；(2) 使注意力复杂度随视频长度线性增长，将编辑推向实时；(3) 关注完整的对应源帧支持更广泛的编辑，包括空间布局的改变。此外，为进一步加速编辑，我们引入编辑区域头，在第一步去噪后识别待编辑区域，使后续步骤仅处理这些区域中的 token，并通过在自身样本上进行偏好优化来精炼编辑器。实验表明，F$^2$Edit 达到与离线编辑相当的编辑质量，并在流式模式下于两块 A100 GPU 上以 2.4 FPS 端到端运行，在八块 B200 GPU 上以 24 FPS 运行。"
     },
     {
-      "id": "arxiv:2611.19773",
-      "arxiv_id": "2611.19773",
+      "id": "arxiv:2611.18519",
+      "arxiv_id": "2611.18519",
       "source": "arXiv",
-      "title_en": "SemLite-GS: Semantic-Selective Parallel Gaussian Splatting for Lightweight Building Reconstruction from UAV Oblique Imagery",
-      "abstract_en": "Lightweight 3D building models support urban spatial analysis, but their production often requires dense scene reconstruction, building extraction, and mesh simplification. Although 3D Gaussian Splatting (3DGS) is more efficient than conventional multi-view stereo, existing large-scale methods lack semantic selection and parallel instance-level training. We present SemLite-GS, a building-centric framework that reconstructs lightweight building meshes from large-scale UAV oblique imagery. First, an orthographic reference map establishes globally consistent building identities, which are propagated to oblique views to form camera-instance pairs and regions of interest. Second, semantic-selective parallel PGSR training jointly processes multiple pairs within relevant image regions while updating only target Gaussians; contextual Gaussians remain fixed to preserve visibility. Third, architectural planes extracted from rendered depth, opacity, and normal maps guide signed distance field optimization, producing meshes with adaptive polygon allocation and well-defined structural boundaries. Experiments on multiple large-scale UAV datasets demonstrate that our SemLite-GS substantially reduces building reconstruction time compared with representative full-scene 3DGS methods. With comparable polygon budgets, SemLite-GS achieves superior preservation of dominant planar structures and sharp architectural transitions compared with conventional dense reconstruction followed by mesh decimation. The source code is available at https://github.com/IRIS-LAB-whu/SemLite-GS.",
-      "published_at": "2026-11-15T03:59:03.000Z",
+      "title_en": "Box-conditional Hypothesis Testing for Out-of-Distribution Object Detection",
+      "abstract_en": "Detecting out-of-distribution (OOD) objects is essential for ensuring the reliability and safety of object detectors in real-world deployment. We treat the decision on a detected box as a hypothesis test with the null hypothesis that the box covers an object of an in-distribution (ID) class. The null distribution changes with the size of the box and its contact with the image border, and the detector observes both. The test can therefore rank a box only against ID boxes of the same size and border contact, which gives a distribution-free bound on the false-alarm rate for each of them and uncovers the separation that one null distribution hides. The power of the test also rests on the layer it reads. Layers built only for the ID classes have no reason to keep what sets an unknown object apart, so the test reads the features before them. We propose \\textbf{PLUM}, a training-free score that pools the last backbone stage inside the box and ranks its distance to the ID classes among ID boxes of the same size and border contact. On the standard benchmark, PLUM reaches the highest AUROC among the compared methods without external models, with 91.5 and 94.5 on PASCAL-VOC and 95.1 and 97.5 on BDD100K. Code: https://github.com/DDOZMI/PLUM",
+      "source_comment": "18 pages, 7 figures, 13 tables",
+      "published_at": "2026-11-13T18:36:23.000Z",
       "published_precision": "day",
       "authors": [
-        "Tengfei Wang",
-        "Xin Wang",
-        "Zihan Li",
-        "Quanjian Ji",
-        "Yifei Yu",
-        "Dong Lin",
-        "Zongqian Zhan"
+        "Donghoon Lee",
+        "Jusung Park",
+        "Shinjin Kang"
       ],
       "cats": [
         "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2611.19773",
-      "html_url": "https://arxiv.org/abs/2611.19773",
-      "pdf_url": "https://arxiv.org/pdf/2611.19773",
+      "url": "https://arxiv.org/abs/2611.18519",
+      "html_url": "https://arxiv.org/abs/2611.18519",
+      "pdf_url": "https://arxiv.org/pdf/2611.18519",
       "field": "vision",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ],
       "ai_frontier": {
         "primary_topic": "vision",
         "topics": [
@@ -1430,8 +1723,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
-            "checked_at": "2026-12-02T11:21:54.484Z"
+            "url": "https://github.com/DDOZMI/PLUM",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
@@ -1439,40 +1732,47 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.65,
+        "score": 46.14,
         "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2611.19773"
+        "evidence_url": "https://arxiv.org/abs/2611.18519"
       },
-      "title_zh": "SemLite-GS：面向无人机倾斜影像轻量级建筑重建的语义选择性并行高斯泼溅",
-      "abstract_zh": "轻量级三维建筑模型可支持城市空间分析，但其生产通常需要稠密场景重建、建筑提取和网格简化。尽管三维高斯泼溅（3DGS）比传统多视图立体更高效，但现有大规模方法缺乏语义选择与并行实例级训练。我们提出 SemLite-GS，一个以建筑为中心的框架，可从大规模无人机倾斜影像重建轻量级建筑网格。首先，正交参考图建立全局一致的建筑身份，并将其传播到倾斜视图，以形成相机-实例对和感兴趣区域。其次，语义选择性并行 PGSR 训练在相关图像区域内联合处理多个对，同时仅更新目标高斯；上下文高斯保持固定以保持可见性。第三，从渲染深度图、不透明度图和法线图中提取的建筑平面引导有符号距离场优化，生成具有自适应多边形分配和明确定义结构边界的网格。在多个大规模无人机数据集上的实验表明，与代表性的全场景 3DGS 方法相比，我们的 SemLite-GS 显著减少了建筑重建时间。在相当的多边形预算下，与传统的稠密重建后接网格简化相比，SemLite-GS 在保留主要平面结构和锐利建筑过渡方面表现更优。源代码见 https://github.com/IRIS-LAB-whu/SemLite-GS。"
+      "title_zh": "用于分布外目标检测的框条件假设检验",
+      "abstract_zh": "检测分布外（OOD）目标对于确保目标检测器在现实部署中的可靠性和安全性至关重要。我们将对检测框的决策视为假设检验，零假设是该框覆盖一个分布内（ID）类别的目标。零分布随框的大小及其与图像边界的接触而变化，而检测器观察到这两者。因此，该检验只能将框与具有相同大小和边界接触的 ID 框进行排序比较，这为每个框给出了无分布假设的误报率界，并揭示了单一零分布所掩盖的分离。检验的功效还取决于它所读取的层。仅为 ID 类别构建的层没有理由保留使未知目标与众不同的内容，因此该检验读取它们之前的特征。我们提出 PLUM，一种无需训练的分数，它池化框内最后一个骨干阶段，并在具有相同大小和边界接触的 ID 框中对某框到 ID 类别的距离进行排序。在标准基准上，PLUM 在无外部模型的比较方法中达到最高 AUROC，在 PASCAL-VOC 上为 91.5 和 94.5，在 BDD100K 上为 95.1 和 97.5。代码：https://github.com/DDOZMI/PLUM",
+      "frontier_resources": [
+        {
+          "kind": "code",
+          "url": "https://github.com/DDOZMI/PLUM",
+          "checked_at": "2026-12-09T11:54:02.592Z"
+        }
+      ]
     },
     {
-      "id": "arxiv:2611.33625",
-      "arxiv_id": "2611.33625",
+      "id": "arxiv:2611.30027",
+      "arxiv_id": "2611.30027",
       "source": "arXiv",
-      "title_en": "State Space Attention: Learning Context-Dependent Memory Retention",
-      "abstract_en": "Standard attention's key-value cache grows linearly with context length. Bounding it raises the question of what a sequence model should retain for long-context reasoning. We argue this choice should be learned, and introduce State Space Attention (SSA), which learns to keep a bounded set of past representations and reads them with standard attention. A learned scorer rescores every chunk against newly arriving context and the rest of memory. A fixed-context Transformer is then the special case that always keeps the most recent tokens. We train the scorer and reader jointly, either moving gradually from a differentiable soft weighting of memories to hard retention, or with hard retention from the start. To produce signal for the scorer, we generate supervised samples during training, a technique we call recovery. We compare SSA with recurrent models, bounded-memory attention methods, and full-attention Transformers across retrieval, variable tracking, multi-hop reasoning, and language modeling. On our retrieval and reasoning benchmarks, SSA matches or comes within a few points of full attention on most tasks, far outperforms a Transformer with the same readable budget on every long-context retrieval task we evaluate, and matches or outperforms one with about 4 times that budget, while using constant inference memory. The largest remaining gap to full attention at small language model scale is on RULER. SSA makes a fixed number of tokens useful over a longer context, and since it reads memory with standard attention, we propose that it can be stacked with KV cache eviction methods. We also pretrain and post-train 400M-parameter models and measure how SSA's training and inference costs scale with context length and model size. Together, these experiments examine the capabilities and limitations of learned memory retention for long-context sequence modeling.",
-      "source_comment": "36 pages, 3 figures, 37 tables. Code: https://github.com/Ege-Cakar/State-Space-Attention",
-      "published_at": "2026-11-25T01:56:07.000Z",
+      "title_en": "Fast 4-bit KV-Cache Decoding on Hopper GPUs: Why Existing Kernels Are Slow and How to Fix Them",
+      "abstract_en": "A 4-bit KV cache reads about half the bytes of FP8, but Hopper GPUs have no FP4 hardware and little instruction-issue capacity per byte of memory bandwidth, so 4-bit values must be decoded in software. On H200, vLLM's NVFP4 KV path (FlashInfer's decode) reaches 10-20% of memory bandwidth and is up to 1.7x slower than FP8. NVBit instruction counts show two causes: the kernels behind vLLM's 4-bit paths (FlashInfer NVFP4, Triton UltraQuant) execute 2-6x Hopper's issue budget per byte and serialize loading, decoding and matrix multiplies. Our Hopper-native decode kernel overlaps a TMA producer warp with two compute warpgroups, lays the cache out at write time so decoded values feed the tensor cores from registers, and swaps the matrix operands so small query groups need no padding. On H200 it reaches 67-75% of peak bandwidth at batch 32-128 and at all 11 shapes is 1.12-1.49x faster than the faster of XQA and FlashAttention-4's proposed native FP8. Inside vLLM, with an accuracy recipe (K mean removal and rotation, 4 BF16 sink tokens, BF16 layer 0), it decodes 1.12-1.64x faster per step on Llama-3.1-8B than vLLM's FlashInfer FP8 path at batch 8 and above (1.04-1.24x over FlashAttention-4's FP8), is level at batch 1, and holds 1.63x as many tokens. On one H200 under a reasoning-like request stream, the highest rate at which 99% of requests meet the latency targets is 1.23-1.32x FP8's on Llama-3.1-8B and 1.67-2.20x on Qwen2.5-72B, as the cache becomes the limit; prefill-heavy streams are worse (7% slower prefill). On five 7B-32B models, repeated runs show no significant accuracy difference from BF16 KV. In Qwen2-family models, whose reasoning variants collapse under FP8 KV, layer 0's key mean is almost entirely the key-projection bias identified by prior work, seen through RoPE and computable from the weights alone; keeping that layer in BF16 restores FP8 KV and, with K mean removal, 4-bit KV.",
+      "source_comment": "31 pages. Code: https://github.com/thomaszhang2661/kv4-hopper",
+      "published_at": "2026-11-23T04:29:01.000Z",
       "published_precision": "day",
       "authors": [
-        "Ege Çakar",
-        "Cengiz Pehlevan"
+        "Jian Zhang"
       ],
       "cats": [
         "cs.LG",
-        "cs.CL"
+        "cs.DC",
+        "cs.PF"
       ],
-      "url": "https://arxiv.org/abs/2611.33625",
-      "html_url": "https://arxiv.org/abs/2611.33625",
-      "pdf_url": "https://arxiv.org/pdf/2611.33625",
+      "url": "https://arxiv.org/abs/2611.30027",
+      "html_url": "https://arxiv.org/abs/2611.30027",
+      "pdf_url": "https://arxiv.org/pdf/2611.30027",
       "field": "ml",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-          "checked_at": "2026-12-04T13:55:06.883Z"
+          "url": "https://github.com/thomaszhang2661/kv4-hopper",
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -1483,8 +1783,8 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-            "checked_at": "2026-12-04T13:55:06.883Z"
+            "url": "https://github.com/thomaszhang2661/kv4-hopper",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
@@ -1492,13 +1792,13 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.29,
-        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
+        "score": 46.65,
+        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。可查阅原文的方法描述。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
-        "evidence_url": "https://arxiv.org/abs/2611.33625"
+        "evidence_url": "https://arxiv.org/abs/2611.30027"
       },
-      "title_zh": "状态空间注意力（State Space Attention）：学习上下文相关的记忆保留",
-      "abstract_zh": "标准注意力的键值缓存随上下文长度线性增长。对其加以限制就引出了一个问题：序列模型应为长上下文推理保留什么。我们认为这一选择应当被学习，并提出状态空间注意力（State Space Attention, SSA），它学习保留一组有界的过去表示，并用标准注意力读取这些表示。一个学习得到的评分器会根据新到达的上下文和记忆的其余部分对每个块重新评分。于是，固定上下文 Transformer 是始终保留最近 token 的特例。我们联合训练评分器和读取器，要么从对记忆的可微软加权逐步过渡到硬保留，要么从一开始就采用硬保留。为了给评分器产生信号，我们在训练期间生成监督样本，这一技术我们称为 recovery。我们在检索、变量跟踪、多跳推理和语言建模任务上，将 SSA 与循环模型、有界记忆注意力方法和全注意力 Transformer 进行比较。在我们的检索和推理基准上，SSA 在大多数任务上与全注意力相当或差距在几个百分点以内，在我们评估的每个长上下文检索任务上，都远远优于具有相同可读预算的 Transformer，并且与具有约 4 倍该预算的 Transformer 相当或更优，同时使用恒定的推理内存。在小语言模型规模下，与全注意力相比剩余的最大差距在 RULER 上。SSA 使固定数量的 token 在更长的上下文中发挥作用，并且由于它用标准注意力读取记忆，我们提出它可以与 KV 缓存驱逐方法叠加。我们还预训练和后训练了 400M 参数模型，并测量 SSA 的训练和推理成本如何随上下文长度和模型大小扩展。这些实验共同考察了用于长上下文序列建模的学习式记忆保留的能力和局限性。"
+      "title_zh": "Hopper GPU上的快速4比特KV缓存解码：现有内核为何慢以及如何修复",
+      "abstract_zh": "4比特KV缓存读取的字节数约为FP8的一半，但Hopper GPU没有FP4硬件，且每字节内存带宽对应的指令发射能力很小，因此4比特值必须在软件中解码。在H200上，vLLM的NVFP4 KV路径（FlashInfer的解码）仅达到内存带宽的10-20%，且比FP8最多慢1.7倍。NVBit指令计数显示两个原因：vLLM的4比特路径（FlashInfer NVFP4、Triton UltraQuant）背后的内核每字节执行的指令量是Hopper发射预算的2-6倍，并且将加载、解码和矩阵乘法串行化。我们的Hopper原生解码内核将一个TMA生产者warp与两个计算warpgroup重叠，在写入时对缓存进行布局，使解码后的值从寄存器送入张量核心，并交换矩阵操作数，使小查询组无需填充。在H200上，它在批次32-128时达到峰值带宽的67-75%，并且在所有11种形状上比XQA和FlashAttention-4所提出的原生FP8中较快者快1.12-1.49倍。在vLLM内部，配合一套精度方案（K均值移除与旋转、4个BF16 sink token、BF16第0层），在Llama-3.1-8B上批次8及以上时每步解码比vLLM的FlashInfer FP8路径快1.12-1.64倍（相较FlashAttention-4的FP8为1.04-1.24倍），批次1时持平，并可容纳1.63倍的token数。在单块H200上，在类推理请求流下，99%请求满足延迟目标的最高速率为：Llama-3.1-8B上为FP8的1.23-1.32倍，Qwen2.5-72B上为1.67-2.20倍（此时缓存成为瓶颈）；prefill密集的流表现更差（prefill慢7%）。在五个7B-32B模型上，重复运行显示与BF16 KV相比无显著精度差异。在Qwen2系列模型中，其推理变体在FP8 KV下会崩溃，第0层的键均值几乎完全是先前工作所识别的键投影偏置，经过RoPE作用后可见，且仅由权重即可计算；将该层保持为BF16可恢复FP8 KV，若再结合K均值移除，则可恢复4比特KV。"
     },
     {
       "id": "arxiv:2611.33010",
@@ -1544,7 +1844,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 49.2,
+        "score": 49.06,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2611.33010"
@@ -1555,7 +1855,7 @@
         {
           "kind": "code",
           "url": "https://github.com/iPPLab/robodojo-mirror",
-          "checked_at": "2026-12-02T11:21:54.484Z"
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -1567,355 +1867,20 @@
           {
             "kind": "code",
             "url": "https://github.com/iPPLab/robodojo-mirror",
-            "checked_at": "2026-12-02T11:21:54.484Z"
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
       }
-    },
-    {
-      "id": "arxiv:2611.26510",
-      "arxiv_id": "2611.26510",
-      "source": "arXiv",
-      "cats": [
-        "cs.CL"
-      ],
-      "title_en": "AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher",
-      "title_zh": "AutoMaster：通过使同一模型成为更好的教师实现自主后训练",
-      "abstract_en": "Task success alone does not specify which behaviors post-training should reinforce. Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirable habits and elicit underrepresented effective behaviors during teacher rollouts, then fine-tunes a student model on the resulting trajectories. We introduce AutoMaster, an autonomous post-training system in which an LLM agent develops these interventions through trajectory analysis, skill design, data selection, and feedback from rollouts and evaluation. Across Terminal, Search, and software engineering tasks with 4B and 9B student models, AutoMaster improves mean performance over Vanilla SFT on successful unguided teacher trajectories by 1.42-8.99 percentage points, with the teacher, task pool, training set size, and SFT recipe held fixed. Together with the ablations and trajectory analyses, these results suggest that behavioral shaping can make a fixed model a more effective teacher. We further find that retaining skill instructions during SFT yields higher mean performance than removing them across all six settings, despite their absence at evaluation and identical supervised outputs. These findings suggest that preserving skill context as part of a training demonstration can support better behavioral internalization.",
-      "abstract_zh": "仅凭任务成功并不能确定后训练应强化哪些行为。即使是成功的教师轨迹也可能包含无依据的假设、无效重复或表面化验证。我们提出 Skill-FT（Skill-Guided Fine-Tuning），它使用自然语言技能在教师 rollout 期间抑制不良习惯并引出代表性不足的有效行为，然后在所得轨迹上微调目标模型。我们提出 AutoMaster，一种自主后训练系统，其中 LLM 智能体通过轨迹分析、技能设计、数据选择以及来自 rollout 和目标模型评估的反馈来开发这些干预。在使用 4B 和 9B 目标模型的 Terminal、Search 和软件工程任务中，在教师、任务池、训练集规模和 SFT 配方保持固定的情况下，AutoMaster 相较于在成功的无引导教师轨迹上进行 Vanilla SFT，将平均性能提高 1.42–8.99 个百分点。结合消融和轨迹分析，这些结果表明行为塑造可以使固定模型成为更有效的教师。我们进一步发现，在所有六种设置中，SFT 期间保留技能指令比移除它们获得更高的平均性能，尽管评估时这些指令不存在且监督输出相同。这些发现表明，将技能上下文保留为训练示范的一部分可以支持更好的行为内化。",
-      "highlight_zh": "",
-      "digest_zh": "",
-      "authors": [
-        "Guoxin Chen",
-        "Shuang Sun",
-        "Fanzhe Meng",
-        "Xinyu Tang",
-        "Ruihua Song",
-        "Wayne Xin Zhao"
-      ],
-      "url": "https://arxiv.org/abs/2611.26510",
-      "pdf_url": "https://arxiv.org/pdf/2611.26510",
-      "html_url": "https://arxiv.org/abs/2611.26510",
-      "published_at": "2026-11-19T17:57:59.000Z",
-      "upvotes": 15,
-      "heat": 8,
-      "featured": false,
-      "subtags": [
-        "基因组",
-        "大模型",
-        "智能体"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "nlp",
-      "interest_checked_at": "2026-11-23T08:04:51.878Z",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 47.87,
-        "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
-        "evidence_url": "https://arxiv.org/abs/2611.26510"
-      },
-      "source_comment": "Website: https://aweai-team.github.io/AutoMaster/ Code: https://github.com/RUCAIBox/AutoMaster Models: https://huggingface.co/collections/RUC-AIBOX/automaster",
-      "published_precision": "day",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/RUCAIBox/AutoMaster",
-          "checked_at": "2026-12-04T13:55:06.883Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "learning",
-        "topics": [
-          "learning"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/RUCAIBox/AutoMaster",
-            "checked_at": "2026-12-04T13:55:06.883Z"
-          }
-        ],
-        "stage": "preprint"
-      }
-    },
-    {
-      "id": "arxiv:2612.05443",
-      "arxiv_id": "2612.05443",
-      "source": "arXiv",
-      "cats": [
-        "cs.LG"
-      ],
-      "title_en": "Source-Free Cross-Domain Continual Learning via Orthogonal Sharpness-Aware Vision Language Models",
-      "title_zh": "基于正交锐度感知视觉语言模型的无源跨域持续学习",
-      "abstract_en": "The goal of source-free cross-domain continual learning is to transfer knowledge of a source continual learner across to a target continual learner without any labels while protecting the privacy and integrity of the source continual learner and its corresponding data. A recent work in this domain suffers from poor plasticity where both models are fixed and rely only on prototypes and covariance matrices using random Fourier features. Another gap lies in the rigid structure where the classification decision is drawn from two decoupled branches. This paper proposes orthogonal sharpness-aware vision-language model (OSA-VLM) which learns a task-specific differential LoRA expert per task on top of a frozen CLIP backbone, such that the update of a new task is fully isolated from previous tasks using the sharpness-aware optimization strategy toward flat minima, thus avoiding the catastrophic interference problem. To remedy the domain shift, OSA-VLM applies the dataset distillation technique where source knowledge is transformed into a compact set of synthetic anchors. Since no task identifier is available at test time, a non-parametric router selects an expert of every test sample through the Mahalanobis distance with a shared covariance matrix. Our rigorous experiments confirms the advantage of OSA-VLM where it outperforms prior arts with up to 20% margins. The code of our algorithm is open-sourced in https://github.com/amri-muhaimin-au/osa-vlm.",
-      "abstract_zh": "无源跨域持续学习的目标是在不使用任何标签的情况下，把源持续学习器的知识迁移到目标持续学习器，同时保护源模型及其数据的隐私与完整性。该方向近期工作可塑性较差：两个模型均被冻结，仅依赖随机傅里叶特征下的原型与协方差矩阵；另一个缺陷是分类决策取自两个解耦分支的刚性结构。本文提出正交锐度感知视觉语言模型（OSA-VLM）：在冻结的 CLIP 主干上为每个任务学习一个任务特定的差分 LoRA 专家，并通过面向平坦极小值的锐度感知优化策略，使新任务的更新与旧任务完全隔离，从而避免灾难性干扰。为缓解域偏移，OSA-VLM 采用数据集蒸馏，把源知识转化为一组紧凑的合成锚点。由于测试时没有任务标识，采用非参数路由器，以共享协方差矩阵下的马氏距离为每个测试样本选择专家。严格实验证实了 OSA-VLM 的优势，其超越先前方法最高达 20% 的幅度。算法代码已开源于 https://github.com/amri-muhaimin-au/osa-vlm。",
-      "highlight_zh": "冻结 CLIP 加任务级 LoRA 专家与锐度感知，无源持续学习领先 20%",
-      "digest_zh": "【研究什么】现实中的模型常要在新领域里不断学新任务，但源领域的模型和数据因隐私不能共享，也不能回头访问，这被称为“无源跨域持续学习”。难点有两处：一是不能遗忘旧任务（灾难性遗忘），二是新领域的分布和源领域不同（域偏移）。已有做法把两个模型都冻住，只靠随机傅里叶特征算出的原型和协方差来对齐，可塑性差、学不动；分类还走两条互不耦合的分支，结构僵硬。【方法】作者提出 OSA-VLM：以冻结的 CLIP 视觉语言模型为主干，为每个任务单独训练一个差分 LoRA 专家，相当于给每个任务配一块可插拔的小插件，新任务的更新不会改动旧插件；训练时用锐度感知优化（SAM）把解推向平坦极小值，进一步提升隔离效果。为补上域偏移，用数据集蒸馏把源知识压成少量合成锚点参与训练。测试时并不知道样本属于哪个任务，于是用基于共享协方差矩阵的马氏距离做非参数路由，为每个样本挑选最合适的专家。【结果】实验显示 OSA-VLM 稳定优于此前方法，最高领先幅度约 20%，代码已开源。【为何重要】它把参数高效微调（LoRA）、锐度感知优化与视觉语言模型结合起来，给出了在不共享数据、不访问源模型的前提下持续适应新领域的可行方案，而且推理时不需要任务编号，更贴近真实部署场景。",
-      "authors": [
-        "Amri Muhaimin",
-        "Mahardhika Pratama",
-        "Rizal Hamdan Arigusti",
-        "Sunu Wibirama"
-      ],
-      "url": "https://arxiv.org/abs/2612.05443",
-      "pdf_url": "https://arxiv.org/pdf/2612.05443",
-      "html_url": "https://arxiv.org/abs/2612.05443",
-      "published_at": "2026-12-03T10:38:42.000Z",
-      "upvotes": 0,
-      "heat": 0,
-      "featured": false,
-      "subtags": [
-        "医学影像",
-        "多模态"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "ml",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 51.52,
-        "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
-        "evidence_url": "https://arxiv.org/abs/2612.05443"
-      },
-      "source_comment": "Code: https://github.com/amri-muhaimin-au/osa-vlm",
-      "published_precision": "day",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/amri-muhaimin-au/osa-vlm",
-          "checked_at": "2026-12-04T13:55:06.883Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "multimodal",
-        "topics": [
-          "multimodal"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/amri-muhaimin-au/osa-vlm",
-            "checked_at": "2026-12-04T13:55:06.883Z"
-          }
-        ],
-        "stage": "preprint"
-      }
-    },
-    {
-      "id": "arxiv:2612.11383",
-      "arxiv_id": "2612.11383",
-      "source": "arXiv",
-      "title_en": "AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation",
-      "abstract_en": "Audio-video diffusion transformers (AV-DiTs) generate video with synchronized audio, but sampling takes dozens of costly dual-stream passes. Training-free caching assumes a single modality, whereas an AV-DiT's streams interact at every block: caching one feeds stale features into the other. We present AVCache, exploiting the streams' compute asymmetry: audio, with negligible step latency, is computed every step, while caching targets the video stream. On skip steps, cached per-layer video-to-audio (V2A) attention residuals keep audio visually conditioned. Skips are gated by combining an online Kalman-filter estimate of video drift with Cross-Modal Coupling Invariance, our finding that cross-modal influence, relative to a modality's own change, depends only on the timestep and is calibrated once. At compute steps, AVCache periodically recomputes only AV-critical tokens, located via V2A attention, and fast-changing tokens. Experiments on LTX-2 and Ovi show substantial acceleration with negligible degradation in video quality, audio quality, and audio-visual alignment.",
-      "source_comment": "Accepted to AAAI 2027",
-      "published_at": "2026-12-07T16:13:36.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Jiahao Tian",
-        "Qingsong Xie",
-        "Zhifeng Li",
-        "Chi Zhang"
-      ],
-      "cats": [
-        "cs.SD",
-        "cs.CV"
-      ],
-      "url": "https://arxiv.org/abs/2612.11383",
-      "html_url": "https://arxiv.org/abs/2612.11383",
-      "pdf_url": "https://arxiv.org/pdf/2612.11383",
-      "field": "vision",
-      "ai_frontier": {
-        "primary_topic": "generation",
-        "topics": [
-          "generation"
-        ],
-        "resources": [],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 45.65,
-        "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
-        "evidence_url": "https://arxiv.org/abs/2612.11383"
-      },
-      "title_zh": "AVCache：面向快速音视频生成的跨模态感知扩散缓存",
-      "abstract_zh": "音视频扩散 Transformer（AV-DiT）生成带同步音频的视频，但采样需要数十次昂贵的双流传递。免训练缓存假设只有单一模态，而 AV-DiT 的各流在每个模块处都会交互：缓存其中一个流会将过时特征输入另一个流。我们提出 AVCache，利用两流的计算不对称性：音频的步骤延迟可忽略，因此每一步都计算音频，而缓存则针对视频流。在跳过步骤中，缓存的逐层视频到音频（V2A）注意力残差使音频持续获得视觉条件。跳过由以下方式门控：将视频漂移的在线卡尔曼滤波估计与跨模态耦合不变性相结合；我们的发现是，跨模态影响相对于某个模态自身的变化仅取决于时间步，并且只需校准一次。在计算步骤中，AVCache 定期仅重新计算 AV 关键 token（通过 V2A 注意力定位）以及快速变化的 token。在 LTX-2 和 Ovi 上的实验表明，其实现了显著加速，同时在视频质量、音频质量和音视频对齐方面的退化可忽略不计。"
-    },
-    {
-      "id": "arxiv:2611.18519",
-      "arxiv_id": "2611.18519",
-      "source": "arXiv",
-      "title_en": "Box-conditional Hypothesis Testing for Out-of-Distribution Object Detection",
-      "abstract_en": "Detecting out-of-distribution (OOD) objects is essential for ensuring the reliability and safety of object detectors in real-world deployment. We treat the decision on a detected box as a hypothesis test with the null hypothesis that the box covers an object of an in-distribution (ID) class. The null distribution changes with the size of the box and its contact with the image border, and the detector observes both. The test can therefore rank a box only against ID boxes of the same size and border contact, which gives a distribution-free bound on the false-alarm rate for each of them and uncovers the separation that one null distribution hides. The power of the test also rests on the layer it reads. Layers built only for the ID classes have no reason to keep what sets an unknown object apart, so the test reads the features before them. We propose \\textbf{PLUM}, a training-free score that pools the last backbone stage inside the box and ranks its distance to the ID classes among ID boxes of the same size and border contact. On the standard benchmark, PLUM reaches the highest AUROC among the compared methods without external models, with 91.5 and 94.5 on PASCAL-VOC and 95.1 and 97.5 on BDD100K. Code: https://github.com/DDOZMI/PLUM",
-      "source_comment": "18 pages, 7 figures, 13 tables",
-      "published_at": "2026-11-13T18:36:23.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Donghoon Lee",
-        "Jusung Park",
-        "Shinjin Kang"
-      ],
-      "cats": [
-        "cs.CV"
-      ],
-      "url": "https://arxiv.org/abs/2611.18519",
-      "html_url": "https://arxiv.org/abs/2611.18519",
-      "pdf_url": "https://arxiv.org/pdf/2611.18519",
-      "field": "vision",
-      "ai_frontier": {
-        "primary_topic": "vision",
-        "topics": [
-          "vision"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/DDOZMI/PLUM",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 46.28,
-        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2611.18519"
-      },
-      "title_zh": "用于分布外目标检测的框条件假设检验",
-      "abstract_zh": "检测分布外（OOD）目标对于确保目标检测器在现实部署中的可靠性和安全性至关重要。我们将对检测框的决策视为假设检验，零假设是该框覆盖一个分布内（ID）类别的目标。零分布随框的大小及其与图像边界的接触而变化，而检测器观察到这两者。因此，该检验只能将框与具有相同大小和边界接触的 ID 框进行排序比较，这为每个框给出了无分布假设的误报率界，并揭示了单一零分布所掩盖的分离。检验的功效还取决于它所读取的层。仅为 ID 类别构建的层没有理由保留使未知目标与众不同的内容，因此该检验读取它们之前的特征。我们提出 PLUM，一种无需训练的分数，它池化框内最后一个骨干阶段，并在具有相同大小和边界接触的 ID 框中对某框到 ID 类别的距离进行排序。在标准基准上，PLUM 在无外部模型的比较方法中达到最高 AUROC，在 PASCAL-VOC 上为 91.5 和 94.5，在 BDD100K 上为 95.1 和 97.5。代码：https://github.com/DDOZMI/PLUM",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/DDOZMI/PLUM",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ]
-    },
-    {
-      "id": "arxiv:2611.30027",
-      "arxiv_id": "2611.30027",
-      "source": "arXiv",
-      "title_en": "Fast 4-bit KV-Cache Decoding on Hopper GPUs: Why Existing Kernels Are Slow and How to Fix Them",
-      "abstract_en": "A 4-bit KV cache reads about half the bytes of FP8, but Hopper GPUs have no FP4 hardware and little instruction-issue capacity per byte of memory bandwidth, so 4-bit values must be decoded in software. On H200, vLLM's NVFP4 KV path (FlashInfer's decode) reaches 10-20% of memory bandwidth and is up to 1.7x slower than FP8. NVBit instruction counts show two causes: the kernels behind vLLM's 4-bit paths (FlashInfer NVFP4, Triton UltraQuant) execute 2-6x Hopper's issue budget per byte and serialize loading, decoding and matrix multiplies. Our Hopper-native decode kernel overlaps a TMA producer warp with two compute warpgroups, lays the cache out at write time so decoded values feed the tensor cores from registers, and swaps the matrix operands so small query groups need no padding. On H200 it reaches 67-75% of peak bandwidth at batch 32-128 and at all 11 shapes is 1.12-1.49x faster than the faster of XQA and FlashAttention-4's proposed native FP8. Inside vLLM, with an accuracy recipe (K mean removal and rotation, 4 BF16 sink tokens, BF16 layer 0), it decodes 1.12-1.64x faster per step on Llama-3.1-8B than vLLM's FlashInfer FP8 path at batch 8 and above (1.04-1.24x over FlashAttention-4's FP8), is level at batch 1, and holds 1.63x as many tokens. On one H200 under a reasoning-like request stream, the highest rate at which 99% of requests meet the latency targets is 1.23-1.32x FP8's on Llama-3.1-8B and 1.67-2.20x on Qwen2.5-72B, as the cache becomes the limit; prefill-heavy streams are worse (7% slower prefill). On five 7B-32B models, repeated runs show no significant accuracy difference from BF16 KV. In Qwen2-family models, whose reasoning variants collapse under FP8 KV, layer 0's key mean is almost entirely the key-projection bias identified by prior work, seen through RoPE and computable from the weights alone; keeping that layer in BF16 restores FP8 KV and, with K mean removal, 4-bit KV.",
-      "source_comment": "31 pages. Code: https://github.com/thomaszhang2661/kv4-hopper",
-      "published_at": "2026-11-23T04:29:01.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Jian Zhang"
-      ],
-      "cats": [
-        "cs.LG",
-        "cs.DC",
-        "cs.PF"
-      ],
-      "url": "https://arxiv.org/abs/2611.30027",
-      "html_url": "https://arxiv.org/abs/2611.30027",
-      "pdf_url": "https://arxiv.org/pdf/2611.30027",
-      "field": "ml",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/thomaszhang2661/kv4-hopper",
-          "checked_at": "2026-12-02T11:21:54.484Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "efficiency",
-        "topics": [
-          "efficiency"
-        ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/thomaszhang2661/kv4-hopper",
-            "checked_at": "2026-12-02T11:21:54.484Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 46.78,
-        "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。可查阅原文的方法描述。",
-        "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
-        "evidence_url": "https://arxiv.org/abs/2611.30027"
-      },
-      "title_zh": "Hopper GPU上的快速4比特KV缓存解码：现有内核为何慢以及如何修复",
-      "abstract_zh": "4比特KV缓存读取的字节数约为FP8的一半，但Hopper GPU没有FP4硬件，且每字节内存带宽对应的指令发射能力很小，因此4比特值必须在软件中解码。在H200上，vLLM的NVFP4 KV路径（FlashInfer的解码）仅达到内存带宽的10-20%，且比FP8最多慢1.7倍。NVBit指令计数显示两个原因：vLLM的4比特路径（FlashInfer NVFP4、Triton UltraQuant）背后的内核每字节执行的指令量是Hopper发射预算的2-6倍，并且将加载、解码和矩阵乘法串行化。我们的Hopper原生解码内核将一个TMA生产者warp与两个计算warpgroup重叠，在写入时对缓存进行布局，使解码后的值从寄存器送入张量核心，并交换矩阵操作数，使小查询组无需填充。在H200上，它在批次32-128时达到峰值带宽的67-75%，并且在所有11种形状上比XQA和FlashAttention-4所提出的原生FP8中较快者快1.12-1.49倍。在vLLM内部，配合一套精度方案（K均值移除与旋转、4个BF16 sink token、BF16第0层），在Llama-3.1-8B上批次8及以上时每步解码比vLLM的FlashInfer FP8路径快1.12-1.64倍（相较FlashAttention-4的FP8为1.04-1.24倍），批次1时持平，并可容纳1.63倍的token数。在单块H200上，在类推理请求流下，99%请求满足延迟目标的最高速率为：Llama-3.1-8B上为FP8的1.23-1.32倍，Qwen2.5-72B上为1.67-2.20倍（此时缓存成为瓶颈）；prefill密集的流表现更差（prefill慢7%）。在五个7B-32B模型上，重复运行显示与BF16 KV相比无显著精度差异。在Qwen2系列模型中，其推理变体在FP8 KV下会崩溃，第0层的键均值几乎完全是先前工作所识别的键投影偏置，经过RoPE作用后可见，且仅由权重即可计算；将该层保持为BF16可恢复FP8 KV，若再结合K均值移除，则可恢复4比特KV。"
-    },
-    {
-      "id": "arxiv:2612.08663",
-      "arxiv_id": "2612.08663",
-      "source": "arXiv",
-      "title_en": "One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO",
-      "abstract_en": "The dominant robot manipulation policies are vision-language-action (VLA) models that map camera images and an instruction directly to motor commands, after training on large sets of robot demonstrations. On LIBERO-PRO, which perturbs the objects, their positions, the instruction, the task and the environment of the LIBERO benchmark, these models fall to between 40% and 73% overall, and most of them reach almost zero when the objects are simply moved. We propose K9D-v2, a simple architecture based solely on grounding, dispensing with learned motor policies entirely. A language model reads each task once, from its first camera frame, and names the objects and the steps. In every episode the named objects are found again in 3D from the robot's own cameras, and general skills act on them and check each result. K9D-v2 uses no robot demonstrations, no training on LIBERO data, and no model calls during an episode. On the full official LIBERO-PRO protocol (200 tasks, 50 official initial states each, 10,000 episodes, frozen code, plans sealed before the run) it achieves 93.80%, improving over the best published VLA result (73%) by more than 20 points, and it holds between 90.4% and 97.1% on every perturbation type, where the best model on the official leaderboard drops to 11% under position and task changes. Planning all 203 tasks cost 69 language-model calls ($0.61) in total.",
-      "source_comment": "13 pages, 2 figures, 3 tables. Every log, the video of every episode, the sealed plans and the code: https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2 . Data: https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
-      "published_at": "2026-12-05T07:52:02.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Aarav Jaisingh"
-      ],
-      "cats": [
-        "cs.RO"
-      ],
-      "url": "https://arxiv.org/abs/2612.08663",
-      "html_url": "https://arxiv.org/abs/2612.08663",
-      "pdf_url": "https://arxiv.org/pdf/2612.08663",
-      "field": "robotics",
-      "frontier_resources": [
-        {
-          "kind": "data",
-          "url": "https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
-          "checked_at": "2026-12-08T23:51:15.442Z"
-        }
-      ],
-      "ai_frontier": {
-        "primary_topic": "embodied",
-        "topics": [
-          "embodied"
-        ],
-        "resources": [
-          {
-            "kind": "data",
-            "url": "https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
-            "checked_at": "2026-12-08T23:51:15.442Z"
-          }
-        ],
-        "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 49.02,
-        "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
-        "evidence_url": "https://arxiv.org/abs/2612.08663"
-      },
-      "title_zh": "一眼足矣：无需记忆的机器人操作，在 LIBERO-PRO 上达到 93.8%",
-      "abstract_zh": "主流的机器人操作策略是视觉-语言-动作（VLA）模型，它们在大规模机器人演示数据上训练后，将相机图像和指令直接映射为电机命令。在 LIBERO-PRO 上（该基准扰动 LIBERO 基准的对象、其位置、指令、任务和环境），这些模型的总体表现降至 40% 至 73% 之间，并且其中大多数在对象被简单移动时几乎降至零。我们提出 K9D-v2，一种仅基于 grounding 的简单架构，完全摒弃学习到的电机策略。语言模型从第一帧相机图像读取每个任务一次，并命名对象和步骤。在每个回合中，被命名的对象会从机器人自身相机中以 3D 重新找到，通用技能对其执行动作并检查每个结果。K9D-v2 不使用机器人演示、不在 LIBERO 数据上训练，且在一个回合中不进行模型调用。在完整的官方 LIBERO-PRO 协议上（200 个任务，每个 50 个官方初始状态，10,000 个回合，冻结代码，运行前封存计划），它达到 93.80%，比已发表的最佳 VLA 结果（73%）提高超过 20 个百分点，并且在每种扰动类型上都保持在 90.4% 至 97.1% 之间；而官方排行榜上的最佳模型在位置和任务变化下降至 11%。规划全部 203 个任务总共花费 69 次语言模型调用（0.61 美元）。"
     }
   ],
   "sources": {
     "archive": {
       "date": "2026-12-09",
-      "generatedAt": "2026-12-08T23:44:58.443Z"
+      "generatedAt": "2026-12-09T11:50:03.658Z"
     },
     "arxiv": {
-      "checkedAt": "2026-12-08T23:51:15.442Z",
+      "checkedAt": "2026-12-09T11:54:02.592Z",
       "queriesSucceeded": 7,
       "queriesAttempted": 7
     }
