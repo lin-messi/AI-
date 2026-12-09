@@ -6,9 +6,29 @@
   "assets": {
     "directory": ".cloudflare-build/out",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": [
+      "/api/*"
+    ],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "observability": { "enabled": true }
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RESEARCH",
+        "class_name": "ResearchStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "research-workbench-v1",
+      "new_sqlite_classes": [
+        "ResearchStore"
+      ]
+    }
+  ]
 }

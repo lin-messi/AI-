@@ -1,3 +1,6 @@
+import libraryManifest from "../data/library/manifest.json" with { type: "json" };
+import { accountAPI, libraryAPI } from "./research.mjs";
+export { ResearchStore } from "./research.mjs";
 import status from "../.cloudflare-build/status.json" with { type: "json" };
 import { translateOnePaper } from "../scripts/enrich-papers.mjs";
 import { GET as getPDF } from "../app/api/paper-pdf/route.js";
@@ -10,6 +13,8 @@ const json = (body, code = 200) => Response.json(body, {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/account/")) return accountAPI(request, env);
+    if (url.pathname === "/api/library" || url.pathname === "/api/library/detail") return libraryAPI(request, env, libraryManifest);
     if (url.pathname === "/api/status") {
       if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
       return json(status);

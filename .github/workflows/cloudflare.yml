@@ -22,7 +22,7 @@ on:
   # GITHUB_TOKEN commits do not trigger another push workflow.
   # These completion events deploy the data committed by the existing jobs.
   workflow_run:
-    workflows: ["每日抓取 AI 新闻", "抓取 RoboMaster 规则入口与目录", "监测 RoboMaster 规则更新"]
+    workflows: ["每日抓取 AI 新闻", "抓取 RoboMaster 规则入口与目录", "监测 RoboMaster 规则更新", "更新会议论文库"]
     types: [completed]
     branches: [main]
 
@@ -50,6 +50,7 @@ jobs:
       - run: npm run build:cloudflare
       - run: npm run test:cloudflare
       - run: npm run test:recommendations
+      - run: npm run test:workbench
       - name: 验证 Worker 包
         run: npx wrangler deploy --dry-run
       - name: 部署到 Cloudflare

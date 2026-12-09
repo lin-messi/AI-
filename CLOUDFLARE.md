@@ -94,3 +94,17 @@ npm run deploy:cloudflare
 - https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/
 - https://developers.cloudflare.com/workers/configuration/secrets/
 - https://developers.cloudflare.com/workers/platform/pricing/
+
+## 科研工作台
+
+公开会议目录以静态资产提供，检索时按会议分段读取，首次访问无需将整库写入数据库。个人数据独立保存。
+
+工作台入口为 `/workbench/`。现有 Worker 新增 `RESEARCH` Durable Object 绑定和 `research-workbench-v1` SQLite 迁移，随正常部署创建，无需另填数据库密钥。
+
+用户以用户名和至少 12 位密码注册。注册页面显示一次恢复码，用户应保存该码以便找回账户。浏览器收藏可以在登录后手动迁移，原浏览器记录继续保留。笔记写入使用版本校验，多设备同时修改时保留未保存草稿并提示载入云端记录。
+
+运行 `npm run fetch:library` 更新 2024—2026 年八个会议的公开目录，也可用 `-- --venue=AAAI --year=2026` 单独更新。目录下载失败会保留前次记录。经用户授权，`更新会议论文库` 工作流每周日北京时间 11:31 抓取目录、提交主分支，并由现有 Cloudflare 工作流自动部署；也支持在 Actions 中手动运行。
+
+`indexed` 表示已解析官方论文集目录，`program` 表示按官方公开日程收录，`not_scheduled` 表示该年未举办。收录范围包含官方目录中的主会与附属轨道，文献条目保留来源轨道时会显示对应信息。中文解读按需调用已有 AI 服务，缺少摘要时显示原文入口。
+
+Zotero 可通过论文页或我的文献中的 RIS 导出导入。在线 Zotero 账户同步作为后续功能。

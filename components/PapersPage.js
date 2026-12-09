@@ -15,6 +15,7 @@ export function AcademicNav({ frontier = false, tab }) {
   const en = lang === "en";
   const active = tab || (frontier ? "frontier" : "papers");
   const links = [
+    ["workbench", "/workbench/", "科研工作台", "Research workbench"],
     ["papers", "/papers/", "学术论文", "Academic papers"],
     ["frontier", "/papers/ai-frontier/", "AI 前沿", "AI Frontier"],
     ["tracking", "/papers/tracking/", "收藏追踪", "Saved paper updates"],
