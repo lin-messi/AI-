@@ -45,6 +45,7 @@ export default function useResearchAccount(ready) {
       const state = await api("state");
       if (epoch !== generation.current) return;
       install(session.user, state.documents);
+      setSyncMessage("");
     } catch (error) {
       if (epoch !== generation.current) return;
       if (error.status === 503 || error instanceof SyntaxError) setCloudEnabled(false);

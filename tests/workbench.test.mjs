@@ -1,10 +1,11 @@
+import { makeLocalSearchPlan, compilePaperQuery } from "../lib/library-search.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { parseICLR, parseProceedings } from "../scripts/fetch-library.mjs";
 import { accountAPI, documentPatch, libraryAPI, ResearchStore } from "../worker/research.mjs";
 import { extractPaperMetadata } from "../worker/paper-metadata.mjs";
-import { searchTokens, toRIS } from "../lib/workbench-model.mjs";
+import { toRIS } from "../lib/workbench-model.mjs";
 
 function namespace(collections = {}) {
   const objects = new Map();
@@ -130,5 +131,73 @@ test("metadata and RIS retain source identity and prevent line injection", () =>
   const ris = toRIS([paper]);
   assert.equal(ris.split("\r\n").filter(line => line.startsWith("TY  -")).length, 1);
   assert.ok(ris.includes("T2  - AAAI"));
-  assert.deepEqual(searchTokens('目标检测 "OR"'), ["object", "detection", "or"]);
+  assert.ok(!toRIS([{ title_en: "Legacy saved paper", url: "https://example.com/paper" }]).includes("undefined"));
+  assert.ok(compilePaperQuery(makeLocalSearchPlan('目标检测 "OR"'))({ title_en: "Object Detection with OR-Gated Features" }) >= 0);
+});
+
+test("Chinese research questions match synonyms, abbreviations and unsegmented Chinese titles", async () => {
+  const { makeLocalSearchPlan, compilePaperQuery } = await import("../lib/library-search.mjs");
+  const plan = makeLocalSearchPlan("请帮我找一些关于无人机视觉导航的论文");
+  assert.equal(plan.unresolved, "");
+  const score = compilePaperQuery(plan);
+  assert.ok(score({ title_en: "Visual navigation for UAVs", authors: [] }) >= 0);
+  assert.ok(score({ title_en: "Vision-based navigation of drones", authors: [] }) >= 0);
+  assert.equal(score({ title_en: "Robot navigation in indoor environments", authors: [] }), -1);
+  const fewShot = compilePaperQuery(makeLocalSearchPlan("小样本目标检测"));
+  assert.ok(fewShot({ title_en: "Few-Shot Object Detection with Adaptive Prototypes" }) >= 0);
+  assert.equal(fewShot({ title_en: "Object Detection in Dense Traffic" }), -1);
+  const tracking = compilePaperQuery(makeLocalSearchPlan("多目标跟踪"));
+  assert.ok(tracking({ title_en: "MOT with Occlusion-Aware Association" }) >= 0);
+  assert.equal(tracking({ title_en: "Motion Recognition and Analysis" }), -1);
+  const literal = compilePaperQuery(makeLocalSearchPlan("人群"));
+  assert.ok(literal({ title_zh: "基于多模态的人群计数方法" }) >= 0);
+});
+
+test("unfamiliar Chinese concepts use one cached AI conversion across filters and pages", async () => {
+  const first = { key: "aaai-2026", year: 2026, venue: "AAAI", count: 2, hash: "query-test", file: "/library-data/aaai-2026.json" };
+  const paper = { id: "one", title_en: "Heterogeneous Representation Alignment", authors: ["Author"], venue: "AAAI", year: 2026 };
+  const { env } = namespace({ [first.file]: [paper, { ...paper, id: "two", title_en: "Object Recognition" }] });
+  env.AI_API_KEY = "local-test-key";
+  env.AI_BASE_URL = "https://ai.example";
+  env.AI_MODEL = "test-model";
+  const previous = globalThis.fetch;
+  let calls = 0;
+  try {
+    globalThis.fetch = async (url, options) => {
+      calls++;
+      assert.equal(url, "https://ai.example/chat/completions");
+      const request = JSON.parse(options.body);
+      assert.equal(request.messages.at(-1).content, "异构表征对齐");
+      assert.equal(request.max_tokens, 1024);
+      return Response.json({ choices: [{ message: { content: JSON.stringify({ groups: [["heterogeneous"], ["alignment", "aligning"]] }) } }] });
+    };
+    const search = async suffix => {
+      const response = await libraryAPI(new Request(origin + "/api/library?q=" + encodeURIComponent("异构表征对齐") + suffix), env, { collections: [first] });
+      assert.equal(response.status, 200);
+      return response.json();
+    };
+    const result = await search("");
+    assert.equal(result.total, 1);
+    assert.equal(result.items[0].id, paper.id);
+    assert.equal(result.querySource, "ai");
+    assert.deepEqual(result.queryTerms, ["heterogeneous", "alignment"]);
+    await search("&venue=AAAI&year=2026");
+    assert.equal(calls, 1);
+  } finally { globalThis.fetch = previous; }
+});
+
+test("failed or malformed query conversion retains the original constraints and reports the fallback", async () => {
+  const { makeLocalSearchPlan, validateAISearchPlan, compilePaperQuery } = await import("../lib/library-search.mjs");
+  const { createChineseSearchPlan } = await import("../worker/chinese-search.mjs");
+  assert.equal(validateAISearchPlan({ groups: [["中文"]] }, "未知术语"), null);
+  assert.equal(validateAISearchPlan({ groups: ["term"] }, "未知术语"), null);
+  assert.equal(validateAISearchPlan({ groups: [] }, "未知术语"), null);
+  const local = makeLocalSearchPlan("异构表征对齐");
+  const failed = await createChineseSearchPlan("异构表征对齐", { AI_API_KEY: "test" }, async () => { throw new Error("unavailable"); });
+  assert.deepEqual(failed.groups, local.groups);
+  assert.ok(failed.notice);
+  assert.equal(compilePaperQuery(failed)({ title_en: "Unrelated popular paper" }), -1);
+  let calls = 0;
+  await createChineseSearchPlan("人群计数", { AI_API_KEY: "test" }, async () => { calls++; return {}; });
+  assert.equal(calls, 0);
 });
