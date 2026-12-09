@@ -185,44 +185,23 @@ export class ResearchStore {
   async catalog(request) {
     const { collection, query = "", topic = "", offset = 0, limit = 30, countOnly = false, id = null } = await request.json();
     if (!collection?.hash || !/^\/library-data\/[a-z]+-\d{4}\.json$/.test(collection.file || "")) return respond({ error: "无效的论文集" }, 400);
-    const sql = this.ctx.storage.sql;
-    sql.exec("CREATE TABLE IF NOT EXISTS catalog_meta (hash TEXT PRIMARY KEY)");
-    sql.exec("CREATE TABLE IF NOT EXISTS catalog (id TEXT PRIMARY KEY, title TEXT NOT NULL, data TEXT NOT NULL, vision INTEGER, learning INTEGER, robotics INTEGER)");
-    sql.exec("CREATE VIRTUAL TABLE IF NOT EXISTS catalog_fts USING fts5(id UNINDEXED, words, tokenize='unicode61')");
-    const current = sql.exec("SELECT hash FROM catalog_meta LIMIT 1").toArray()[0]?.hash;
-    if (current !== collection.hash) {
-      const response = await this.env.ASSETS.fetch(new Request("https://assets.internal" + collection.file));
-      if (!response.ok) return respond({ error: "论文集加载失败" }, 503);
-      const { items } = await response.json();
-      if (!Array.isArray(items) || items.length !== collection.count) return respond({ error: "论文集校验未通过" }, 503);
-      this.ctx.storage.transactionSync(() => {
-        sql.exec("DELETE FROM catalog");
-        sql.exec("DELETE FROM catalog_fts");
-        for (const item of items) {
-          const topics = item.topics || researchTopics(item.title_en);
-          sql.exec("INSERT INTO catalog VALUES(?,?,?,?,?,?)", item.id, normalizeText(item.title_en), JSON.stringify(item),
-            Number(topics.includes("vision")), Number(topics.includes("learning")), Number(topics.includes("robotics")));
-          const words = normalizeText([item.title_en, item.title_zh, ...item.authors || [], item.abstract_en, item.doi, item.arxiv_id].filter(Boolean).join(" "));
-          sql.exec("INSERT INTO catalog_fts(id,words) VALUES(?,?)", item.id, words);
-        }
-        sql.exec("DELETE FROM catalog_meta");
-        sql.exec("INSERT INTO catalog_meta(hash) VALUES(?)", collection.hash);
-      });
-    }
-    if (id) {
-      const row = sql.exec("SELECT data FROM catalog WHERE id=?", id).toArray()[0];
-      return respond({ paper: row ? JSON.parse(row.data) : null });
-    }
+    // Public conference data stays in immutable assets, so first use does not
+    // consume database row writes from the free plan's daily allocation.
+    const response = await this.env.ASSETS.fetch(new Request("https://assets.internal" + collection.file));
+    if (!response.ok) return respond({ error: "论文集加载失败" }, 503);
+    const payload = await response.json();
+    if (!Array.isArray(payload.items) || payload.items.length !== collection.count) return respond({ error: "论文集校验未通过" }, 503);
+    if (id) return respond({ paper: payload.items.find(paper => paper.id === id) || null });
     const tokens = searchTokens(query);
-    const fts = tokens.map(token => '"' + token.replaceAll('"', '""') + '"*').join(" AND ");
-    const conditions = [];
-    const bindings = [];
-    if (fts) { conditions.push("c.id IN (SELECT id FROM catalog_fts WHERE catalog_fts MATCH ?)"); bindings.push(fts); }
-    if (["vision", "learning", "robotics"].includes(topic)) conditions.push("c." + topic + " = 1");
-    const where = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
-    const count = sql.exec("SELECT count(*) AS n FROM catalog c" + where, ...bindings).toArray()[0].n;
-    const items = countOnly ? [] : sql.exec("SELECT c.data FROM catalog c" + where + " ORDER BY c.title, c.id LIMIT ? OFFSET ?", ...bindings, limit, offset)
-      .toArray().map(row => JSON.parse(row.data));
+    const expressions = tokens.map(token => new RegExp("(^|[^\\p{L}\\p{N}])" + token, "u"));
+    const matches = payload.items.filter(item => {
+      if (topic && !(item.topics || researchTopics(item.title_en)).includes(topic)) return false;
+      if (!expressions.length) return true;
+      const words = normalizeText([item.title_en, item.title_zh, ...(item.authors || []), item.abstract_en, item.doi, item.arxiv_id].filter(Boolean).join(" "));
+      return expressions.every(expression => expression.test(words));
+    });
+    const count = matches.length;
+    const items = countOnly ? [] : matches.sort((a, b) => normalizeText(a.title_en).localeCompare(normalizeText(b.title_en)) || a.id.localeCompare(b.id)).slice(offset, offset + limit);
     return respond({ count, items });
   }
 }
@@ -291,8 +270,8 @@ export async function libraryAPI(request, env, manifest) {
   try {
     const counts = [];
     // Keep concurrent connections within the Worker limit.
-    for (let start = 0; start < selected.length; start += 4) {
-      const batch = selected.slice(start, start + 4);
+    for (let start = 0; start < selected.length; start += 2) {
+      const batch = selected.slice(start, start + 2);
       counts.push(...await Promise.all(batch.map(async collection => ({
         collection, count: !query && !topic ? collection.count : (await search(collection, true)).count,
       }))));

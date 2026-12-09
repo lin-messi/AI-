@@ -96,7 +96,7 @@ test("conference index supports author and Chinese queries, filtering and pagina
   const c = { id: "c", title_en: "Robot policy optimization", authors: ["Alice Example"], year: 2025, venue: "ICML", topics: ["robotics"] };
   const first = { key: "aaai-2026", year: 2026, venue: "AAAI", count: 2, hash: "first", file: "/library-data/aaai-2026.json" };
   const second = { key: "icml-2025", year: 2025, venue: "ICML", count: 1, hash: "second", file: "/library-data/icml-2025.json" };
-  const { env } = namespace({ [first.file]: [a, b], [second.file]: [c] });
+  const { env, objects } = namespace({ [first.file]: [a, b], [second.file]: [c] });
   const manifest = { collections: [first, second] };
   const query = async search => (await libraryAPI(new Request(origin + "/api/library?" + search), env, manifest)).json();
   assert.deepEqual((await query("q=Alice")).items.map(item => item.id), ["a", "c"]);
@@ -105,6 +105,10 @@ test("conference index supports author and Chinese queries, filtering and pagina
   assert.equal((await query("q=Alice&year=2025")).total, 1);
   assert.deepEqual((await query("q=Alice&offset=1")).items.map(item => item.id), ["c"]);
   assert.equal((await query("q=no-match")).total, 0);
+  for (const { db, kv } of objects.values()) {
+    assert.equal(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().length, 0, "public catalog search must not bulk-write database rows");
+    assert.equal(kv.size, 0);
+  }
   assert.equal((await libraryAPI(new Request(origin + "/api/library?offset=-1"), env, manifest)).status, 400);
 });
 

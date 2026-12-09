@@ -63,10 +63,15 @@ export default function useResearchAccount(ready) {
   async function loginAccount(action, credentials) {
     generation.current++;
     const response = await api(action, { method: "POST", body: JSON.stringify(credentials) });
-    const state = await api("state");
-    install(response.user, state.documents);
+    install(response.user, []);
     setCloudEnabled(true);
     setSyncMessage("");
+    try {
+      const state = await api("state");
+      install(response.user, state.documents);
+    } catch {
+      setSyncMessage("已登录，云端记录暂未载入，请刷新后重试。");
+    }
     return response;
   }
 
