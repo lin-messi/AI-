@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import useResearchAccount from "./useResearchAccount";
 
 // 全局状态：主题 / 语言 / 身份 / 收藏 / 已读
 const AppContext = createContext(null);
@@ -27,6 +28,11 @@ export default function AppProvider({ children }) {
   const [{ favs, favoritePaperMeta }, setFavorites] = useState({ favs: new Set(), favoritePaperMeta: {} });
   const [reads, setReads] = useState(new Set());
   const [ready, setReady] = useState(false);
+
+  const cloud = useResearchAccount(ready);
+  const cloudFavorites = new Set(Object.values(cloud.documents).filter(document => document.favorite).map(document => document.id));
+  const cloudReads = new Set(Object.values(cloud.documents).filter(document => document.read).map(document => document.id));
+  const cloudMeta = Object.fromEntries(Object.values(cloud.documents).filter(document => document.paper).map(document => [document.id, document.paper]));
 
   // 初始化：从 localStorage 读取
   useEffect(() => {
@@ -68,6 +74,10 @@ export default function AppProvider({ children }) {
   }, [favs, favoritePaperMeta, ready]);
 
   const toggleFav = (id, paper) => {
+    if (cloud.account) {
+      cloud.saveResearchDocument(id, { favorite: !cloudFavorites.has(id), ...(paper ? { paper } : {}) }).catch(() => {});
+      return;
+    }
     setFavorites((previous) => {
       const next = new Set(previous.favs);
       const meta = { ...previous.favoritePaperMeta };
@@ -85,6 +95,10 @@ export default function AppProvider({ children }) {
   };
 
   const toggleRead = (id) => {
+    if (cloud.account) {
+      cloud.saveResearchDocument(id, { read: !cloudReads.has(id) }).catch(() => {});
+      return;
+    }
     setReads((prev) => {
       const next = new Set(prev);
       next.has(id) ? next.delete(id) : next.add(id);
@@ -101,9 +115,11 @@ export default function AppProvider({ children }) {
     setLang,
     role,
     setRole,
-    favs,
-    favoritePaperMeta,
-    reads,
+    favs: cloud.account ? cloudFavorites : favs,
+    favoritePaperMeta: cloud.account ? cloudMeta : favoritePaperMeta,
+    reads: cloud.account ? cloudReads : reads,
+    browserFavorites: [...favs].map(id => ({ id, paper: favoritePaperMeta[id], read: reads.has(id) })),
+    ...cloud,
     toggleFav,
     toggleRead,
   };

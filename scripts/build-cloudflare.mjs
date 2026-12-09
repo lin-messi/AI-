@@ -85,3 +85,6 @@ status.rules = rules ? { season: rules.season || null, version: rules.version ||
 await fs.writeFile(path.join(build, "status.json"), JSON.stringify(status));
 await fs.writeFile(path.join(build, "out", "_headers"), `/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 console.log("Cloudflare assets and update status are ready.");
+
+// Serve full conference collections as versioned Worker assets.
+await fs.cp(path.join(root, "data", "library"), path.join(build, "out", "library-data"), { recursive: true });

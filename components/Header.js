@@ -12,7 +12,8 @@ export default function Header() {
   const onPapers = pathname?.startsWith("/papers");
   const onGithub = pathname?.startsWith("/github");
   const onRobo = pathname?.startsWith("/robomaster");
-  const onNews = !onPapers && !onGithub && !onRobo;
+  const onWorkbench = pathname?.startsWith("/workbench");
+  const onNews = !onPapers && !onGithub && !onRobo && !onWorkbench;
 
   return (
     <header className="site-header">
@@ -26,6 +27,7 @@ export default function Header() {
         </div>
 
         <nav className="seg nav-tabs" title={t.navNews}>
+          <Link className={onWorkbench ? "active" : ""} href="/workbench/">{lang === "en" ? "Workbench" : "工作台"}</Link>
           <Link className={onNews ? "active" : ""} href="/">
             {t.navNews}
           </Link>

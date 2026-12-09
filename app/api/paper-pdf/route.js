@@ -4,6 +4,9 @@
 export const dynamic = "force-dynamic";
 
 const ALLOW_HOSTS = [
+  "media.eventhosts.cc",
+  "ojs.aaai.org", "openaccess.thecvf.com", "www.ecva.net", "proceedings.neurips.cc",
+  "papers.nips.cc", "proceedings.mlr.press", "www.ijcai.org", "ijcai.org", "openreview.net", "raw.githubusercontent.com",
   "arxiv.org",
   "www.arxiv.org",
   "biorxiv.org",
@@ -44,10 +47,16 @@ export async function GET(req) {
     if (!upstream.ok) {
       return new Response(`上游错误 ${upstream.status}`, { status: 502 });
     }
+    const contentType = upstream.headers.get("content-type") || "";
+    if (!/application\/(?:pdf|octet-stream)/i.test(contentType)) {
+      await upstream.body?.cancel();
+      return new Response("来源尚未提供可直接阅读的 PDF，请打开原文", { status: 422 });
+    }
     return new Response(upstream.body, {
       status: 200,
       headers: {
-        "Content-Type": upstream.headers.get("content-type") || "application/pdf",
+        "Content-Type": "application/pdf",
+        "X-Content-Type-Options": "nosniff",
         "Content-Disposition": "inline",
         "Cache-Control": "public, max-age=3600",
       },
