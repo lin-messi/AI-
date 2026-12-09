@@ -1,0 +1,35 @@
+name: 更新会议论文库
+
+on:
+  schedule:
+    - cron: "31 3 * * 0"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: conference-library-refresh
+  cancel-in-progress: false
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch:library
+      - name: 保存论文目录
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/library
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -m "chore: 更新会议论文库"
+          git pull --rebase origin main
+          git push
