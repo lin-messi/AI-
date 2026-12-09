@@ -1,5 +1,7 @@
+import { compilePaperQuery, makeLocalSearchPlan } from "../lib/library-search.mjs";
+import { createChineseSearchPlan } from "./chinese-search.mjs";
 import { enrichPaperMetadata } from "./paper-metadata.mjs";
-import { normalizeText, researchTopics, safeURL, searchTokens } from "../lib/workbench-model.mjs";
+import { normalizeText, researchTopics, safeURL } from "../lib/workbench-model.mjs";
 
 const SESSION_DAYS = 30;
 const USERNAME = /^[a-z0-9][a-z0-9_-]{2,39}$/;
@@ -110,6 +112,7 @@ export class ResearchStore {
       return respond({ allowed: bucket.count <= 35 }, bucket.count <= 35 ? 200 : 429);
     }
     if (url.pathname === "/catalog") return this.catalog(request);
+    if (url.pathname === "/query") return this.queryPlan(request);
     const username = request.headers.get("X-Research-User");
     if (["/register", "/login", "/recover"].includes(url.pathname)) {
       let body;
@@ -182,8 +185,25 @@ export class ResearchStore {
     return respond({ error: "Not found" }, 404);
   }
 
+  async queryPlan(request) {
+    const { query, bucket } = await request.json();
+    const cached = await this.ctx.storage.get("search-plan-v1");
+    if (cached?.expiresAt > Date.now()) return respond(cached.plan);
+    if (this.pendingQuery) return respond(await this.pendingQuery);
+    this.pendingQuery = (async () => {
+      const limiter = this.env.RESEARCH.get(this.env.RESEARCH.idFromName("search-rate:" + bucket));
+      const allowed = await limiter.fetch("https://store/limit");
+      if (allowed.status === 429) return { ...makeLocalSearchPlan(query), notice: "中文转换请求较多，稍后可以重试。" };
+      const plan = await createChineseSearchPlan(query, this.env);
+      if (plan.source === "ai") await this.ctx.storage.put("search-plan-v1", { plan, expiresAt: Date.now() + 7 * 86400000 });
+      return plan;
+    })();
+    try { return respond(await this.pendingQuery); }
+    finally { this.pendingQuery = null; }
+  }
+
   async catalog(request) {
-    const { collection, query = "", topic = "", offset = 0, limit = 30, countOnly = false, id = null } = await request.json();
+    const { collection, query = "", plan = null, topic = "", offset = 0, limit = 30, countOnly = false, id = null } = await request.json();
     if (!collection?.hash || !/^\/library-data\/[a-z]+-\d{4}\.json$/.test(collection.file || "")) return respond({ error: "无效的论文集" }, 400);
     // Public conference data stays in immutable assets, so first use does not
     // consume database row writes from the free plan's daily allocation.
@@ -192,16 +212,16 @@ export class ResearchStore {
     const payload = await response.json();
     if (!Array.isArray(payload.items) || payload.items.length !== collection.count) return respond({ error: "论文集校验未通过" }, 503);
     if (id) return respond({ paper: payload.items.find(paper => paper.id === id) || null });
-    const tokens = searchTokens(query);
-    const expressions = tokens.map(token => new RegExp("(^|[^\\p{L}\\p{N}])" + token, "u"));
-    const matches = payload.items.filter(item => {
-      if (topic && !(item.topics || researchTopics(item.title_en)).includes(topic)) return false;
-      if (!expressions.length) return true;
-      const words = normalizeText([item.title_en, item.title_zh, ...(item.authors || []), item.abstract_en, item.doi, item.arxiv_id].filter(Boolean).join(" "));
-      return expressions.every(expression => expression.test(words));
-    });
+    const scorePaper = compilePaperQuery(plan || makeLocalSearchPlan(query));
+    const matches = [];
+    for (const item of payload.items) {
+      if (topic && !(item.topics || researchTopics(item.title_en)).includes(topic)) continue;
+      const score = scorePaper(item);
+      if (score >= 0) matches.push({ item, score });
+    }
     const count = matches.length;
-    const items = countOnly ? [] : matches.sort((a, b) => normalizeText(a.title_en).localeCompare(normalizeText(b.title_en)) || a.id.localeCompare(b.id)).slice(offset, offset + limit);
+    const items = countOnly ? [] : matches.sort((a, b) => b.score - a.score || normalizeText(a.item.title_en).localeCompare(normalizeText(b.item.title_en)) || a.item.id.localeCompare(b.item.id))
+      .slice(offset, offset + limit).map(row => row.item);
     return respond({ count, items });
   }
 }
@@ -260,10 +280,19 @@ export async function libraryAPI(request, env, manifest) {
   const offset = Number(url.searchParams.get("offset") || 0);
   const limit = 30;
   if (query.length > 200 || !Number.isSafeInteger(offset) || offset < 0 || (topic && !["vision", "learning", "robotics"].includes(topic))) return respond({ error: "检索条件有误" }, 400);
+  let plan = makeLocalSearchPlan(query);
+  if (plan.unresolved && env.AI_API_KEY) {
+    try {
+      const stub = env.RESEARCH.get(env.RESEARCH.idFromName("search-plan-v1:" + await hash(plan.original)));
+      const result = await stub.fetch("https://store/query", { method: "POST", body: JSON.stringify({ query, bucket: await hash(request.headers.get("CF-Connecting-IP") || "local") }) });
+      if (result.ok) plan = await result.json();
+    } catch { plan.notice = "中文转换暂时不可用，已按原始关键词检索。"; }
+  }
+  if (plan.unresolved && !plan.notice) plan.notice = "部分中文尚未转换，可尝试在检索框补充对应英文术语。";
   const selected = manifest.collections.filter(collection => collection.count && (!venue || collection.venue === venue) && (!year || String(collection.year) === year));
   async function search(collection, countOnly, start = 0, length = limit) {
     const stub = env.RESEARCH.get(env.RESEARCH.idFromName("catalog:" + collection.key));
-    const res = await stub.fetch("https://store/catalog", { method: "POST", body: JSON.stringify({ collection, query, topic, offset: start, limit: length, countOnly }) });
+    const res = await stub.fetch("https://store/catalog", { method: "POST", body: JSON.stringify({ collection, query, plan, topic, offset: start, limit: length, countOnly }) });
     if (!res.ok) throw new Error("论文集正在更新，请重试");
     return res.json();
   }
@@ -285,7 +314,7 @@ export async function libraryAPI(request, env, manifest) {
       skip = 0;
       if (items.length === limit) break;
     }
-    return respond({ items, total: counts.reduce((sum, row) => sum + row.count, 0), offset, limit, query,
+    return respond({ items, total: counts.reduce((sum, row) => sum + row.count, 0), offset, limit, query, queryTerms: plan.groups.map(group => group[0]), querySource: plan.source, queryNotice: plan.notice || "",
       collections: counts.map(({ collection, count }) => ({ key: collection.key, count })) });
   } catch {
     return respond({ error: "部分论文集暂时无法查询，请稍后重试" }, 503);

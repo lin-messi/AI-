@@ -96,7 +96,7 @@ export async function chatAnthropicJSONWithRetry(messages, opts = {}, retries = 
 }
 
 // 调用对话接口，要求返回 JSON 对象
-export async function chatJSON(messages, { temperature = 0.2, env, timeoutMs } = {}) {
+export async function chatJSON(messages, { temperature = 0.2, env, timeoutMs, maxTokens } = {}) {
   const { apiKey, baseURL, model } = getAIConfig(env);
   if (!apiKey) throw new Error("缺少 AI_API_KEY");
 
@@ -112,6 +112,7 @@ export async function chatJSON(messages, { temperature = 0.2, env, timeoutMs } =
       messages,
       temperature,
       response_format: { type: "json_object" },
+      ...(maxTokens ? { max_tokens: maxTokens } : {}),
     }),
   });
 
