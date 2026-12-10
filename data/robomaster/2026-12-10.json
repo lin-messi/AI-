@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-09T21:53:19.970Z",
+  "generatedAt": "2026-12-10T10:57:08.087Z",
   "categories": [
     {
       "key": "optical",
@@ -71,7 +71,7 @@
   "rules_fingerprint": "f212a27f12a5f612",
   "rules_season": "2027",
   "papers": {
-    "count": 70,
+    "count": 77,
     "items": [
       {
         "id": "arxiv:2609.25898",
@@ -400,6 +400,76 @@
           "task_id": "autoaim",
           "task": "装甲板自瞄与射击控制",
           "value": "low",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
+        "id": "arxiv:2611.36447",
+        "arxiv_id": "2611.36447",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.LG",
+          "eess.SY"
+        ],
+        "title_en": "Transformer-Guided Short-Horizon Predictive Control for Multirotor Landing on Moving Offshore Decks: Computation and Terminal Feasibility",
+        "title_zh": "面向移动海上平台降落的多旋翼无人机 Transformer 引导短时域预测控制：计算效率与终端可行性",
+        "abstract_en": "Landing a multirotor drone on a moving offshore deck requires tracking a moving target while respecting vehicle dynamics and actuator limits. This study evaluates model predictive control (MPC) implemented by sequential convex programming (SCP), with Haar-basis control corrections and Transformer- generated initial guesses. Full-horizon and short-decision-horizon controllers are compared under common terminal position and relative-velocity criteria. The shorter formulation reduces computation time but decreases the number of cases satisfying the prescribed terminal position and velocity requirements; larger Transformer training sets do not remove that limitation. Fixed, height-dependent and closing-time-dependent attitude- alignment weights are also compared without claiming a general improvement in landing feasibility. In a matched closed-loop case, sensitivity condensation and forward-difference derivatives reduce the median computation time by 54.9% while retaining close numerical agreement with the reference controller. Most updates nevertheless exceed the prescribed sampling interval. The simulations end at a clearance-offset target above the deck and do not model touchdown contact, execution-time delays or flight tests. The findings concern computational trade-offs and simulated terminal tracking, not demonstrated real-time autonomous landing",
+        "abstract_zh": "把多旋翼无人机降落到移动的海上平台，需要在满足飞行器动力学与执行机构限制的前提下跟踪移动目标。本研究评估了用序列凸规划（SCP）实现的模型预测控制（MPC），其中控制修正采用 Haar 基函数，初始猜测由 Transformer 生成。在统一的终端位置与相对速度指标下，比较了全时域与短决策时域两种控制器。短时域方案缩短了计算时间，但满足既定终端位置与速度要求的算例数量随之减少；扩大 Transformer 训练集也无法消除这一限制。研究还比较了固定、随高度变化和随接近时间变化的三类姿态对齐权重，但并未声称能普遍提升降落可行性。在一个匹配的闭环算例中，灵敏度凝聚与前向差分导数使中位计算时间减少 54.9%，同时与参考控制器保持高度数值一致；不过多数控制更新的耗时仍超过规定采样间隔。仿真终止于平台上方的间隙偏置目标点，未建模触地接触、执行时延，也未开展飞行试验。结论涉及计算权衡与仿真终端跟踪，而非已实现的实时自主降落。",
+        "highlight_zh": "短时域与 Transformer 初值可提速，但终端精度与实时性仍受限",
+        "digest_zh": "1. 研究什么问题：多旋翼无人机要降落在随波浪运动的离岸平台上，既要跟踪移动目标，又要满足机身动力学与电机推力等执行机构限制，这对在线计算的实时性提出很高要求。作者关心的是：缩短预测时域、并用学习模型提供初值，能否在算得过来与降得准之间取得平衡。\n2. 用了什么方法：控制器采用模型预测控制（MPC），用序列凸规划（SCP）求解，控制修正用 Haar 基函数参数化以降低变量规模；Transformer 负责生成优化的初始猜测，加快收敛。作者分别构建全时域与短决策时域两种版本，在相同的终端位置与相对速度判据下对比；并试验了固定、随高度变化、随接近时间变化三种姿态对齐权重。另在闭环算例中引入灵敏度凝聚与前向差分近似导数来压缩计算。\n3. 得到什么结果：短时域确实减少了计算时间，但满足终端位置与速度要求的算例比例下降，且扩大 Transformer 训练集并不能弥补这一损失；三种姿态权重只是对比，并未证明哪一种能普遍提高降落可行性。加速技巧使中位计算时间下降 54.9%，数值上与参考控制器接近，但大部分控制更新仍超出规定的采样间隔，说明离严格实时还有距离。\n4. 为何重要：它诚实地揭示了“算得快”与“落得准、落得稳”之间的权衡，并明确边界——仿真停在平台上方的间隙目标点，没有触地接触模型、没有执行时延、也没有实际飞行验证。因此这些结论应理解为计算层面的取舍与仿真终端跟踪表现，而非已实现的实时自主降落能力，为后续工程化研究划出了需要补齐的环节。",
+        "authors": [
+          "Athanasios Zeris"
+        ],
+        "url": "https://arxiv.org/abs/2611.36447v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.36447",
+        "html_url": "https://arxiv.org/abs/2611.36447",
+        "published_at": "2026-11-26T17:35:17.000Z",
+        "upvotes": 0,
+        "heat": 1830.6637383333334,
+        "featured": true,
+        "categories": [
+          "aerial",
+          "control"
+        ],
+        "image": "",
+        "comment": "19 pages,4 figures, 7 tables",
+        "relevance": 45,
+        "rule_matches": [
+          {
+            "task_id": "aerial",
+            "task": "空中系统自主飞行与机库交互",
+            "keywords": [
+              "multirotor",
+              "无人机",
+              "自主降落"
+            ]
+          }
+        ],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "control",
+              "label_zh": "机器人控制",
+              "label_en": "Robot Control"
+            }
+          ],
+          "lane": "recent",
+          "score": 36,
+          "quality": "implementation",
+          "reason_zh": "机器人控制的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；核对载荷、室内定位和通信前提；外部动捕、GPS或Wi-Fi条件不能直接搬入赛场",
+          "evidence_url": "https://arxiv.org/abs/2611.36447v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "把机库停机面当作终端目标，参考其短时域 MPC/SCP 加终端位置与相对速度约束的做法，用于空中机器人自动返航降库的最后进近、稳定悬停；但论文只做仿真、未建模触地与执行延迟，且目标是移动海上平台，需在室内定位与机载算力条件下重做，不能当作完整着陆方案。",
+          "task_id": "aerial",
+          "task": "空中系统自主飞行与机库交互",
+          "value": "mid",
           "rules_fingerprint": "f212a27f12a5f612",
           "season": "2027"
         }
@@ -774,6 +844,89 @@
           "task_id": "aerial",
           "task": "空中系统自主飞行与机库交互",
           "value": "low",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
+        "id": "arxiv:2612.13812",
+        "arxiv_id": "2612.13812",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "title_en": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+        "title_zh": "C-WARP：置信度感知的世界-动作-奖励预测，用于非完整约束机器人的长距离视觉伺服",
+        "abstract_en": "Imagine a mobile robot equipped with a camera is given a single image and must drive to the pose implicitly specified by the image. As the robot moves, the scene in the image can go out of sight, and non-holonomic motion constraints make this problem hard for classical visual servoing methods. We present C-WARP (Confidence-Aware World-Action-Reward Prediction), a long-range visual servoing method that decides when to pursue an estimated goal pose, when to seek better visual evidence, and when to stop. C-WARP localizes the goal image in a visual SLAM map, so the estimate survives visibility loss and improves as views accumulate. Early estimates can be wrong, however, and neither match count nor pose covariance tells the robot which ones to trust. We therefore learn a model that predicts the probability that an estimate lies within a given distance of the goal. The robot pursues an estimate when it is confident of the goal pose. When no estimate qualifies, the robot uses monocular depth from the goal image as a world model to predict the information-gain reward of each candidate action, and takes the most informative one. In contrast to existing methods which focus solely on the target-pose covariance, C-WARP actively seeks out poses which simultaneously improve feature quality and reduce goal-pose uncertainty. Across 1,200 start-goal pairs in two Gaussian Splatting scenes, C-WARP succeeds 15.0 percentage points (pp) (84.3% vs. 69.3%) and 16.7 pp (77.7% vs. 61.0%) more often than our baseline method. We also deploy C-WARP on a 1/5-scale car-like robot with all computation onboard and demonstrate its practical applicability.",
+        "abstract_zh": "设想给一台配备相机的移动机器人一张图像，它必须行驶到该图像所隐含指定的位姿。随着机器人移动，图像中的场景可能移出视野，而非完整运动约束使该问题对经典视觉伺服方法而言十分困难。我们提出 C-WARP（置信度感知的世界-动作-奖励预测），一种长距离视觉伺服方法，它决定何时前往一个估计的目标位姿、何时寻求更好的视觉证据以及何时停止。C-WARP 在视觉 SLAM 地图中定位目标图像，因此该估计在失去可见性后仍能保持，并随视图累积而改善。然而，早期估计可能出错，匹配数量与位姿协方差都无法告诉机器人哪些估计可信。因此，我们学习一个模型，用于预测估计值落在距目标给定位距离内的概率。当机器人对目标位姿有信心时，便前往该估计。当没有估计符合条件时，机器人利用目标图像的单目深度作为世界模型，预测每个候选动作的信息增益奖励，并选择信息量最大的动作。与仅关注目标位姿协方差的现有方法不同，C-WARP 主动寻找能同时改善特征质量并降低目标位姿不确定性的位姿。在两个 Gaussian Splatting 场景的 1200 组起点-目标对中，C-WARP 的成功率分别比我们的基线方法高 15.0 个百分点（84.3% 对 69.3%）和 16.7 个百分点（77.7% 对 61.0%）。我们还将 C-WARP 部署在一台 1/5 比例的类车机器人上，全部计算均在机载完成，并展示了其实际适用性。",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Sumin Hu",
+          "Yukang Cao",
+          "Rahul Moorthy Mahesh",
+          "Volkan Isler"
+        ],
+        "url": "https://arxiv.org/abs/2612.13812v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.13812",
+        "html_url": "https://arxiv.org/abs/2612.13812",
+        "published_at": "2026-12-08T18:11:20.000Z",
+        "upvotes": 0,
+        "heat": 2119.2646116666665,
+        "featured": false,
+        "categories": [
+          "slam",
+          "assembly"
+        ],
+        "image": "",
+        "comment": "30 pages, 19 figures, 14 tables",
+        "relevance": 43,
+        "rule_matches": [
+          {
+            "task_id": "sentry",
+            "task": "哨兵机器人自主导航与决策",
+            "keywords": [
+              "SLAM",
+              "SLAM"
+            ]
+          },
+          {
+            "task_id": "engineer",
+            "task": "重装机器人视觉装配",
+            "keywords": [
+              "visual servoing"
+            ]
+          }
+        ],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "slam",
+              "label_zh": "定位与建图",
+              "label_en": "Localization & Mapping"
+            },
+            {
+              "key": "assembly",
+              "label_zh": "视觉伺服与装配",
+              "label_en": "Visual Servoing & Assembly"
+            }
+          ],
+          "lane": "recent",
+          "score": 34,
+          "quality": "method",
+          "reason_zh": "定位与建图、视觉伺服与装配的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；须验证科技核心标签、刚体位姿与装配精度，人体姿态不能替代物体位姿；里程计、配准或建图不等于完整导航；须验证退化场景、重定位、传感器与标定条件；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2612.13812v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "可借鉴“目标位姿估计置信度不足时先主动移动相机获取更好观测、再执行伺服”的思路，用于重装机械臂对视觉标签/科技核心的视觉伺服：标签被遮挡或位姿协方差大时先调整视角再对接装配；但方法依赖视觉SLAM地图与单目深度，需替换为标签位姿估计并验证装配精度，不是现成装配方案。",
+          "task_id": "engineer",
+          "task": "重装机器人视觉装配",
+          "value": "mid",
           "rules_fingerprint": "f212a27f12a5f612",
           "season": "2027"
         }
@@ -2735,6 +2888,65 @@
         }
       },
       {
+        "id": "arxiv:2611.07663",
+        "arxiv_id": "2611.07663",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.AI"
+        ],
+        "title_en": "Energy-Aware Open-Vocabulary Detection Scheduling for Low-Power Robotic Autonomy",
+        "title_zh": "面向低功耗机器人自主性的能量感知开放词汇检测调度",
+        "abstract_en": "Open-vocabulary object detection (OVD) lets robots search for run-time object queries, but fixed-rate inference spends embedded compute on low-value frames during idle motion, map revisits, or stable viewpoints. This paper presents an energy-aware OVD scheduler for low-power mobile robots. The scheduler uses odometry, map change, and detector confidence to switch among low-, mid-, and high-power YOLO-World-S modes on a Jetson Orin Nano. We evaluate the energy-quality trade-off on an AgileX LIMO using 40 real navigation trials: two target objects, five placements per target-policy pair, and four perception policies. Across bottle and cup trials, the scheduler records 8/10 mission success compared with 7/10 for each fixed-rate baseline, while reducing mean Jetson input power (a Jetson-side power-draw metric) by 5.2% relative to an 8 Hz high-rate baseline and lowering achieved OVD call rate by 34.0%. It does not minimize mission-window Jetson input energy because longer missions can erase instantaneous power savings. A separate 60 s stationary microbenchmark isolates the perception workload: the scheduler lowers mean power from 8.045 W to 7.301 W and energy from 484.7 J to 438.1 J relative to the 8 Hz baseline. These results support robot-state-aware OVD scheduling as a promising power-management mechanism with competitive task reliability, while showing that mission-window Jetson input energy must be read together with task progress and runtime.",
+        "abstract_zh": "开放词汇目标检测（OVD）使机器人能够搜索运行时给出的目标查询，但固定频率推理会在空闲运动、地图重访或视点稳定期间将嵌入式算力花费在低价值帧上。本文提出一种面向低功耗移动机器人的能量感知 OVD 调度器。该调度器利用里程计、地图变化和检测器置信度，在 Jetson Orin Nano 上的低、中、高功率 YOLO-World-S 模式之间切换。我们在 AgileX LIMO 上通过 40 次真实导航试验评估能量-质量权衡：两个目标物体、每个目标-策略对五种摆放位置，以及四种感知策略。在瓶子与杯子试验中，该调度器取得 8/10 的任务成功率，而每个固定频率基线为 7/10；同时，相对于 8 Hz 高频率基线，平均 Jetson 输入功率（一项 Jetson 侧功耗指标）降低 5.2%，实际 OVD 调用频率降低 34.0%。它并未最小化任务窗口内的 Jetson 输入能量，因为更长的任务可能抵消瞬时功率节省。一项单独的 60 秒静止微基准测试隔离出感知工作负载：相对于 8 Hz 基线，该调度器将平均功率从 8.045 W 降至 7.301 W，能量从 484.7 J 降至 438.1 J。这些结果支持将机器人状态感知的 OVD 调度作为一种具有竞争力任务可靠性的有前景的功耗管理机制，同时表明任务窗口内的 Jetson 输入能量必须结合任务进度与运行时间一并解读。",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Abdul Basit",
+          "Muhammad Shafique"
+        ],
+        "url": "https://arxiv.org/abs/2611.07663v1",
+        "pdf_url": "https://arxiv.org/pdf/2611.07663",
+        "html_url": "https://arxiv.org/abs/2611.07663",
+        "published_at": "2026-11-05T08:46:48.000Z",
+        "upvotes": 0,
+        "heat": 1317.8555516666665,
+        "featured": false,
+        "categories": [
+          "aim"
+        ],
+        "image": "",
+        "comment": "6 pages, 8 figures, accepted for publication in ICARCV 2026",
+        "relevance": 40,
+        "rule_matches": [],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "aim",
+              "label_zh": "检测与目标跟踪",
+              "label_en": "Detection & Tracking"
+            }
+          ],
+          "lane": "recent",
+          "score": 32,
+          "quality": "method",
+          "reason_zh": "检测与目标跟踪的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；未证明装甲板/点阵屏幕识别、反陀螺预测与弹道闭环；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2611.07663v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "按里程计、地图变化和检测置信度在低/中/高三档检测频率间切换的做法，可作哨兵机载算力/功耗调度的参考（平稳行进、无目标时降帧省电）；但它检测的是开放词汇家用物体，与装甲板点阵识别、自瞄闭环无关，且不在本题可选任务范围内，实用度弱。",
+          "task_id": "",
+          "task": "",
+          "value": "low",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
         "id": "arxiv:2610.15308",
         "arxiv_id": "2610.15308",
         "source": "arXiv",
@@ -3246,6 +3458,142 @@
         }
       },
       {
+        "id": "arxiv:2612.14886",
+        "arxiv_id": "2612.14886",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.LG",
+          "eess.SY"
+        ],
+        "title_en": "PRESAGE: Predictive RErouting for Safe Action GEneration",
+        "title_zh": "PRESAGE：用于安全动作生成的预测性重路由",
+        "abstract_en": "From diffusion planners to vision-language-action models, generative motion policies learn complex manipulation from demonstrations. However, they have no mechanism to avoid collisions with a previously unseen or moving obstacle. We present PRESAGE, a training-free safety layer that uses a single control barrier function specification to protect the whole arm of a robot under a frozen generative policy against collisions. The specification is enforced as soft guidance at generation time, as a model predictive control filter at execution time, or as both. The layer reroutes every arm link and the carried object around the obstacle, using its predicted motion, instead of restricting the constraint to the end effector or braking along the motion plan. The layer is generator-agnostic and embodiment-agnostic by construction. We evaluate it on diffusion and flow-matching policies, across two manipulation tasks, four simulated robot arms and a real robot, with a human arm model as the moving obstacle. In the pick-and-place task with a moving human arm, the filter raises the safe success rate of Diffusion Policy from 20.5% to 61.5% with no collision, while no baseline exceeds 32.7% with our generators. Furthermore, we evaluate it on two vision-language-action benchmarks, where it lowers the collision rate of two checkpoints of a frozen policy without retraining. To the best of our knowledge this is the first training-free safety layer that reroutes the whole arm of a robot under a frozen generative policy around a moving obstacle, as is common in shared human-robot workspaces.",
+        "abstract_zh": "从扩散规划器到视觉-语言-动作模型，生成式运动策略从示教中学习复杂操作。然而，它们没有避免与先前未见或移动障碍物碰撞的机制。我们提出 PRESAGE，一种无需训练的安全层，它使用单一控制屏障函数规范，保护处于冻结生成策略下的机器人整条机械臂免于碰撞。该规范可在生成时作为软引导、在执行时作为模型预测控制滤波器，或两者兼用加以实施。该层利用障碍物的预测运动，使每个机械臂连杆及所携带物体绕开障碍物重新规划路径，而不是将约束仅局限于末端执行器或沿运动规划制动。该层在构造上不依赖生成器，也不依赖具体本体形态。我们在扩散策略与流匹配策略上对其进行了评估，涵盖两个操作任务、四条仿真机械臂和一台真实机器人，并以人体手臂模型作为移动障碍物。在有人体手臂移动的抓取-放置任务中，该滤波器将 Diffusion Policy 的安全成功率从 20.5% 提升至 61.5%，且无碰撞；而在我们的生成器下，没有任何基线超过 32.7%。此外，我们在两个视觉-语言-动作基准上进行了评估，该层无需重新训练就降低了冻结策略两个检查点的碰撞率。据我们所知，这是首个在冻结生成策略下使机器人整条机械臂绕开移动障碍物重新规划路径的免训练安全层，而这在人机共享工作空间中十分常见。",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Gabriel Peixoto de Carvalho",
+          "Fernanda Miyuki Yamada",
+          "Hiroki Takahashi",
+          "Tetsuya Sawanobori",
+          "Takato Horii"
+        ],
+        "url": "https://arxiv.org/abs/2612.14886v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.14886",
+        "html_url": "https://arxiv.org/abs/2612.14886",
+        "published_at": "2026-12-09T12:27:04.000Z",
+        "upvotes": 0,
+        "heat": 2137.526840277778,
+        "featured": false,
+        "categories": [
+          "control"
+        ],
+        "image": "",
+        "comment": "Submitted to Autonomous Robots. 56 pages, including the supplementary material. Project page: https://gabrielpeixoto-cvai.github.io/en/projects/presage/",
+        "relevance": 39,
+        "rule_matches": [],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "control",
+              "label_zh": "机器人控制",
+              "label_en": "Robot Control"
+            }
+          ],
+          "lane": "recent",
+          "score": 36,
+          "quality": "implementation",
+          "reason_zh": "机器人控制的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统",
+          "evidence_url": "https://arxiv.org/abs/2612.14886v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "用单一控制屏障函数为整条机械臂加一层训练无关的安全滤波、绕开运动障碍，理论上可为重装机械臂对接/装配过程加避碰层；但论文面向家用操作与生成式策略，且不在本题可选任务范围内，需大量改造才能用于RM，关联较弱。",
+          "task_id": "",
+          "task": "",
+          "value": "low",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
+        "id": "arxiv:2612.14348",
+        "arxiv_id": "2612.14348",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.MA"
+        ],
+        "title_en": "Balanced Population Evolution for Coordinated Teamplay in Multi-Agent Robot Soccer",
+        "title_zh": "用于多智能体机器人足球协同配合的平衡种群进化",
+        "abstract_en": "Multi-agent robot soccer is a challenging mixed cooperative-competitive game, combining long-horizon decision making, complex physical interactions, and complex coordination strategies. Such a setting exhibits substantial non-transitivity, making population-based training a promising approach for effective multi-agent reinforcement learning (MARL). Fictitious Cross-Play (FXP) combines continuous policy learning with counter-policy training to overcome suboptimal team strategies in methods based on self-play (SP) while alleviating the high cost of iteratively training best responses (BRs). However, in robot soccer, with its high-dimensional control and large joint action spaces, we observe that FXP can stagnate in overly conservative play, while growing populations incur increasing evaluation costs. We propose FXP*, a variant of FXP with balanced population evolution that combines empirical dominance pruning with an additive sampling floor to maintain exposure to moderately challenging opponents that can provide useful training signals while reducing payoff evaluation costs. We further introduce causal message aggregation (CMA) to leverage teammate information for better team performance. The framework is instantiated with a hierarchical policy that combines high-level teamplay with pretrained low-level skills. We evaluate the proposed method in wheeled robot soccer, where it outperforms all compared methods in direct competition, with ablation studies supporting the contribution of each component. We further demonstrate teamplay with mid-sized and small-sized humanoids up to 3v3 matches, where the learned policies exhibit emergent coordination behaviours including passing, division of labour, and tactical off-ball movement. More complex teamplay behaviours are showcased on our project page: https://aplumcat.github.io/balanced-population-evolution-website/",
+        "abstract_zh": "多智能体机器人足球是一项具有挑战性的混合合作-竞争博弈，融合了长时程决策、复杂物理交互和复杂协调策略。此类场景表现出显著的非传递性，使种群训练成为有效的多智能体强化学习（MARL）的一种有前景的方法。Fictitious Cross-Play（FXP）将连续策略学习与反策略训练相结合，以克服基于自博弈（SP）的方法中的次优团队策略，同时缓解迭代训练最佳响应（BR）的高昂成本。然而，在具有高维控制和大规模联合动作空间的机器人足球中，我们观察到 FXP 可能停滞于过度保守的打法，而种群增长会带来不断上升的评估成本。我们提出 FXP*，一种具有平衡种群进化的 FXP 变体，它将经验支配剪枝与加性采样下限相结合，以保持对中等难度对手的接触——这些对手可提供有用的训练信号——同时降低收益评估成本。我们进一步引入因果消息聚合（CMA），以利用队友信息提升团队表现。该框架以一个分层策略实例化，将高层团队配合与预训练的低层技能相结合。我们在轮式机器人足球中评估所提方法，其在直接对抗中优于所有对比方法，消融研究支持各组件的贡献。我们进一步在中型和中小型人形机器人上演示了最多 3v3 比赛的团队配合，学习到的策略展现出涌现的协调行为，包括传球、分工和战术性无球跑动。更复杂的团队配合行为展示在我们的项目页面：https://aplumcat.github.io/balanced-population-evolution-website/",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Jiayi Zhao",
+          "Haitong He",
+          "Kangyu Huang",
+          "Pucheng Shao",
+          "Jianfeng Liao",
+          "Zhongyu Li",
+          "Zike Yan"
+        ],
+        "url": "https://arxiv.org/abs/2612.14348v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.14348",
+        "html_url": "https://arxiv.org/abs/2612.14348",
+        "published_at": "2026-12-09T05:09:18.000Z",
+        "upvotes": 0,
+        "heat": 2130.230724722222,
+        "featured": false,
+        "categories": [
+          "rl"
+        ],
+        "image": "",
+        "comment": "",
+        "relevance": 39,
+        "rule_matches": [
+          {
+            "task_id": "strategy",
+            "task": "多机协同与战术决策",
+            "keywords": [
+              "reinforcement learning",
+              "强化学习"
+            ]
+          }
+        ],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "rl",
+              "label_zh": "机器人策略学习",
+              "label_en": "Robot Policy Learning"
+            }
+          ],
+          "lane": "recent",
+          "score": 32,
+          "quality": "method",
+          "reason_zh": "机器人策略学习的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；策略学习框架不自带RM战术环境、奖励函数或已验证策略；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2612.14348v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "种群进化式自博弈（反策略训练配合种群剪枝与采样下限）可用于多机协同战术策略的训练与鲁棒性评估，避免被单一打法克制；其队友消息聚合需按RM通信限制改造（哨兵仅收雷达数据、空中经机库转发），且不自带RM战术环境与奖励函数，不能直接产出可参赛策略。",
+          "task_id": "strategy",
+          "task": "多机协同与战术决策",
+          "value": "mid",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
         "id": "arxiv:2612.08837",
         "arxiv_id": "2612.08837",
         "source": "arXiv",
@@ -3502,6 +3850,71 @@
           "usage": "该VLA移动导航benchmark的评测维度（视觉、语义目标、指令顺序、传感器缺失的分布外偏移）可借来设计哨兵导航决策的鲁棒性测试用例；但VLA基础模型体量与推理延迟不适合RM实时闭环，仅作评测参考。",
           "task_id": "sentry",
           "task": "哨兵机器人自主导航与决策",
+          "value": "low",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
+        "id": "arxiv:2612.15111",
+        "arxiv_id": "2612.15111",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.LG"
+        ],
+        "title_en": "AGX Cave: A Physics-Based Learning Framework for Autonomous Heavy Machinery and Mobile Robots",
+        "title_zh": "AGX Cave：面向自主重型机械与移动机器人的基于物理的学习框架",
+        "abstract_en": "Robot learning for machines operating in complex physical environments requires simulation of coupled dynamics, contact, and material deformation. Integrating such models into learning environments, however, demands expertise in both computational physics and robotics. AGX Cave is a framework that connects physics-based simulation with configurable robot-learning environments. Built on AGX Dynamics and OpenPLX, it separates reusable physical models and robot assets from scene composition, task definitions, and learning workflows. The framework supports articulated machines interacting with objects and deformable terrain, as illustrated through RL and imitation learning in applications ranging from robotic manipulation and locomotion to forestry, space robotics, and excavation. In simulation, excavation experiments show how soil properties affect learned bucket-filling behaviour and rock-capturing success. For repeated truck loading, a high-level policy selects among independently trained RL policies to solve a long-horizon task in which each scoop reshapes the pile for the next. For humanoid locomotion, training on yielding ground produces a gait better adapted to changes in support as the foot deforms the ground. AGX Cave thus provides a common framework for investigating robot learning in settings where physical interactions are central to the task. AGX Cave is open source on GitHub: https://github.com/Algoryx/agxcave",
+        "abstract_zh": "面向在复杂物理环境中作业的机器的机器人学习，需要对耦合动力学、接触和材料变形进行仿真。然而，将此类模型集成到学习环境中，需要计算物理与机器人学两方面的专业知识。AGX Cave 是一个将基于物理的仿真与可配置的机器人学习环境相连接的框架。它构建于 AGX Dynamics 与 OpenPLX 之上，将可复用的物理模型与机器人资产同场景组合、任务定义和学习工作流分离。该框架支持铰接式机械与物体及可变形地形交互，并通过强化学习与模仿学习在从机器人操作与运动到林业、空间机器人和挖掘等应用中加以说明。在仿真中，挖掘实验展示了土壤特性如何影响学习到的铲斗装满行为与抓取岩石的成功率。对于重复装车任务，高层策略在独立训练的多个 RL 策略之间进行选择，以求解一个长时程任务，其中每次铲取都会重塑料堆以供下一次铲取。对于人形机器人运动，在可屈服地面上训练可产生一种步态，更好地适应脚部使地面变形时的支撑变化。因此，AGX Cave 为在物理交互是任务核心的场景中研究机器人学习提供了一个通用框架。AGX Cave 已在 GitHub 上开源：https://github.com/Algoryx/agxcave",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Karam Daaboul",
+          "Viktor Wiberg",
+          "Erik Wallin",
+          "Daniel Lindmark",
+          "Anna Johansson",
+          "Nikolaos Iakovidis",
+          "Gerhard Neumann",
+          "Martin Servin"
+        ],
+        "url": "https://arxiv.org/abs/2612.15111v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.15111",
+        "html_url": "https://arxiv.org/abs/2612.15111",
+        "published_at": "2026-12-09T15:06:39.000Z",
+        "upvotes": 0,
+        "heat": 2140.186563333333,
+        "featured": false,
+        "categories": [
+          "rl"
+        ],
+        "image": "",
+        "comment": "21 pages, 16 figures. Code: https://github.com/Algoryx/agxcave",
+        "relevance": 38,
+        "rule_matches": [],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "rl",
+              "label_zh": "机器人策略学习",
+              "label_en": "Robot Policy Learning"
+            }
+          ],
+          "lane": "recent",
+          "score": 32,
+          "quality": "method",
+          "reason_zh": "机器人策略学习的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；策略学习框架不自带RM战术环境、奖励函数或已验证策略；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2612.15111v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "基于AGX的物理仿真框架侧重重型机械与可变形地形，与RM刚性场地、弹丸弹道、热量与功率机制不符；至多参考其“物理模型/机器人资产与场景、任务定义分离”的工程组织方式用于仿真环境搭建，实用度低。",
+          "task_id": "",
+          "task": "",
           "value": "low",
           "rules_fingerprint": "f212a27f12a5f612",
           "season": "2027"
@@ -4206,6 +4619,71 @@
           "task_id": "optical",
           "task": "空中系统可见光通信链路",
           "value": "mid",
+          "rules_fingerprint": "f212a27f12a5f612",
+          "season": "2027"
+        }
+      },
+      {
+        "id": "arxiv:2612.14377",
+        "arxiv_id": "2612.14377",
+        "source": "arXiv",
+        "cats": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "title_en": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+        "title_zh": "MobileRUA：面向家庭移动操作的智能体框架",
+        "abstract_en": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
+        "abstract_zh": "家庭移动操作在跨房间搜索与双臂操作之间交替。用单个多模态大语言模型（M-LLM）驱动这一循环面临三个障碍：受限工作空间会遮蔽第一人称视角中的可达性，推理缓慢无法支持高频控制，局部视角会丢失房间上下文。我们提出 MobileRUA，一种通用机器人使用智能体（RUA）框架，耦合空间提示、离线语言先验和两级基元。MobileRUA 将单臂可达性掩码投影到头部视角，以选择站姿和手臂；通过同步定位与建图（SLAM）在线构建截断符号距离场（TSDF）地图；并将目标级与运动级基元配对，以减少查询同时保留底层控制。无需逐任务训练或路由，MobileRUA（GPT-6.2-sol）在 100 个 BEHAVIOR-1K 任务上取得 0.5485 的 Q-score 和 42.00% 成功率，超过 RoboHarness V2（0.4572，26.00%），并在 37 个 RobotAgentBench 任务上达到 70.5 的五维平均分，超过 Codex / Astra 6.2（62.3）。",
+        "highlight_zh": "",
+        "digest_zh": "",
+        "authors": [
+          "Zetian Song",
+          "Yijin Wang",
+          "Qize Yu",
+          "Yue Chen",
+          "Minghua He",
+          "Wenxuan Song",
+          "Hongming Chen",
+          "Yan Qin"
+        ],
+        "url": "https://arxiv.org/abs/2612.14377v1",
+        "pdf_url": "https://arxiv.org/pdf/2612.14377",
+        "html_url": "https://arxiv.org/abs/2612.14377",
+        "published_at": "2026-12-09T05:40:09.000Z",
+        "upvotes": 0,
+        "heat": 2130.744892222222,
+        "featured": false,
+        "categories": [
+          "slam"
+        ],
+        "image": "",
+        "comment": "19 pages, 3 figures, 9 tables, including appendices. Project page: https://kaname-madoka18.github.io/mobilerua-page/ Code: https://github.com/kaname-madoka18/MobileRUA Dataset: https://huggingface.co/datasets/MobileRUA/MobileRUA-Dataset",
+        "relevance": 37,
+        "rule_matches": [],
+        "rules_fingerprint": "f212a27f12a5f612",
+        "recommendation": {
+          "scope": "rm",
+          "topics": [
+            {
+              "key": "slam",
+              "label_zh": "定位与建图",
+              "label_en": "Localization & Mapping"
+            }
+          ],
+          "lane": "recent",
+          "score": 32,
+          "quality": "method",
+          "reason_zh": "定位与建图的可迁移方法或工具；近一年发表",
+          "limitations_zh": "通用方法需在RM场地、传感器与算力条件下验证，不能视为可直接参赛的完整系统；里程计、配准或建图不等于完整导航；须验证退化场景、重定位、传感器与标定条件；当前元数据只支持方法参考，未据此核验完整代码或实机复现",
+          "evidence_url": "https://arxiv.org/abs/2612.14377v1"
+        },
+        "first_seen": "2026-12-10T10:56:52.792Z",
+        "rm": {
+          "usage": "家用移动操作agent框架依赖多模态大模型与跨房间搜索—操作循环，与RM的重装装配、哨兵导航决策差距很大；仅其TSDF在线建图与goal/motion两级原语调度略有参考，基本用不上。",
+          "task_id": "",
+          "task": "",
+          "value": "low",
           "rules_fingerprint": "f212a27f12a5f612",
           "season": "2027"
         }
@@ -4932,7 +5410,7 @@
         "description_en": "XRobot Auto Code Generation Toolkit",
         "description_zh": "XRobot 自动代码生成工具包",
         "highlight_zh": "",
-        "stars": 275,
+        "stars": 276,
         "forks": 51,
         "language": "Python",
         "topics": [
@@ -4954,7 +5432,7 @@
         "pushed_at": "2026-12-09T01:40:30.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "control",
           "sim"
@@ -4990,10 +5468,10 @@
           "evidence_url": "https://github.com/xrobot-org/XRobot",
           "metric": {
             "label": "GitHub Stars",
-            "value": 275,
+            "value": 276,
             "source": "GitHub",
             "source_url": "https://github.com/xrobot-org/XRobot",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5023,7 +5501,7 @@
         "pushed_at": "2022-04-07T15:12:20.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "nav",
           "planning"
@@ -5062,7 +5540,7 @@
             "value": 902,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/RoboRTS",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5093,7 +5571,7 @@
         "pushed_at": "2026-11-30T22:22:48.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "nav"
         ],
@@ -5126,7 +5604,7 @@
             "value": 475,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5157,7 +5635,7 @@
         "pushed_at": "2024-11-08T07:08:13.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aim"
         ],
@@ -5190,7 +5668,7 @@
             "value": 252,
             "source": "GitHub",
             "source_url": "https://github.com/chenjunnn/rm_vision",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5219,7 +5697,7 @@
         "pushed_at": "2024-06-08T04:57:53.000Z",
         "license": "MIT",
         "archived": true,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "sim"
         ],
@@ -5228,7 +5706,9 @@
           {
             "task_id": "sim",
             "task": "算法仿真与验证",
-            "keywords": []
+            "keywords": [
+              "仿真"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -5252,7 +5732,7 @@
             "value": 350,
             "source": "GitHub",
             "source_url": "https://github.com/LihanChen2004/pb_rm_simulation",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5285,7 +5765,7 @@
         "pushed_at": "2023-04-19T10:41:35.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:50:57.761Z",
+        "metadata_fetched_at": "2026-12-10T10:55:44.943Z",
         "categories": [
           "aim",
           "control"
@@ -5324,7 +5804,7 @@
             "value": 45,
             "source": "GitHub",
             "source_url": "https://github.com/ittuann/RoboMaster-NEFU-Ares-UAVGimbal",
-            "checked_at": "2026-12-09T21:50:57.761Z"
+            "checked_at": "2026-12-10T10:55:44.943Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5350,7 +5830,7 @@
         "pushed_at": "2026-08-13T04:54:40.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aim"
         ],
@@ -5377,7 +5857,7 @@
             "value": 767,
             "source": "GitHub",
             "source_url": "https://github.com/TongjiSuperPower/sp_vision_25",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5401,7 +5881,7 @@
         "pushed_at": "2024-09-20T17:06:01.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:15.771Z",
+        "metadata_fetched_at": "2026-12-10T10:56:02.802Z",
         "categories": [
           "aim"
         ],
@@ -5436,7 +5916,7 @@
             "value": 210,
             "source": "GitHub",
             "source_url": "https://github.com/HHgzs/TJURM-2024",
-            "checked_at": "2026-12-09T21:51:15.771Z"
+            "checked_at": "2026-12-10T10:56:02.802Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5450,7 +5930,7 @@
         "description_en": "RoboMaster 装甲板自动瞄准算法模块",
         "description_zh": "RoboMaster 装甲板自动瞄准算法模块",
         "highlight_zh": "",
-        "stars": 88,
+        "stars": 87,
         "forks": 9,
         "language": "C++",
         "topics": [
@@ -5465,7 +5945,7 @@
         "pushed_at": "2023-05-27T01:24:43.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim"
         ],
@@ -5495,10 +5975,10 @@
           "evidence_url": "https://github.com/chenjunnn/rm_auto_aim",
           "metric": {
             "label": "GitHub Stars",
-            "value": 88,
+            "value": 87,
             "source": "GitHub",
             "source_url": "https://github.com/chenjunnn/rm_auto_aim",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5522,7 +6002,7 @@
         "pushed_at": "2021-03-29T06:45:54.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "control"
         ],
@@ -5549,7 +6029,7 @@
             "value": 411,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/RoboRTS-Firmware",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5577,7 +6057,7 @@
         "pushed_at": "2026-08-15T10:43:21.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:32.106Z",
+        "metadata_fetched_at": "2026-12-10T10:56:18.725Z",
         "categories": [
           "aim",
           "rune"
@@ -5587,7 +6067,9 @@
           {
             "task_id": "rune",
             "task": "能量机关识别与击打",
-            "keywords": []
+            "keywords": [
+              "能量机关"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -5616,7 +6098,7 @@
             "value": 29,
             "source": "GitHub",
             "source_url": "https://github.com/SZURPVision/RuneDetectionModel",
-            "checked_at": "2026-12-09T21:51:32.106Z"
+            "checked_at": "2026-12-10T10:56:18.725Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5647,7 +6129,7 @@
         "pushed_at": "2026-10-23T13:58:09.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "radar",
           "sim"
@@ -5695,7 +6177,7 @@
             "value": 15,
             "source": "GitHub",
             "source_url": "https://github.com/diaofenyuan/RMUC_2027map_unity",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5729,7 +6211,7 @@
         "pushed_at": "2025-05-19T10:06:49.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim"
         ],
@@ -5756,7 +6238,7 @@
             "value": 110,
             "source": "GitHub",
             "source_url": "https://github.com/WayneMao/RoboMatrix",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5784,7 +6266,7 @@
         "pushed_at": "2026-07-21T09:26:22.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim"
         ],
@@ -5817,7 +6299,7 @@
             "value": 120,
             "source": "GitHub",
             "source_url": "https://github.com/WUST-RM/awakening",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5850,7 +6332,7 @@
         "pushed_at": "2023-08-08T17:08:01.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "control"
         ],
@@ -5877,7 +6359,7 @@
             "value": 78,
             "source": "GitHub",
             "source_url": "https://github.com/rm-controls/rm_usb2can",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5905,7 +6387,7 @@
         "pushed_at": "2026-11-30T22:19:41.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "nav"
         ],
@@ -5941,7 +6423,7 @@
             "value": 47,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_behavior",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -5969,7 +6451,7 @@
         "pushed_at": "2021-12-04T08:48:47.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim"
         ],
@@ -5996,7 +6478,7 @@
             "value": 40,
             "source": "GitHub",
             "source_url": "https://github.com/wildwolf-team/WolfVision",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6027,7 +6509,7 @@
         "pushed_at": "2026-03-11T10:18:41.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "radar"
         ],
@@ -6062,7 +6544,7 @@
             "value": 29,
             "source": "GitHub",
             "source_url": "https://github.com/BreCaspian/LiDAR-Camera_Calibration_Validator",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6093,7 +6575,7 @@
         "pushed_at": "2026-08-11T09:52:37.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "aim",
           "radar"
@@ -6134,7 +6616,7 @@
             "value": 22,
             "source": "GitHub",
             "source_url": "https://github.com/coach114514/TCR-RM2026-Radar-OpenSource",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6161,7 +6643,7 @@
         "pushed_at": "2026-08-14T08:15:40.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "nav"
         ],
@@ -6194,7 +6676,7 @@
             "value": 158,
             "source": "GitHub",
             "source_url": "https://github.com/Polyacetone/HWSentryNav26",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6225,7 +6707,7 @@
         "pushed_at": "2021-11-13T13:13:17.000Z",
         "license": "LGPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "rl",
           "sim"
@@ -6242,7 +6724,9 @@
           {
             "task_id": "sim",
             "task": "算法仿真与验证",
-            "keywords": []
+            "keywords": [
+              "仿真"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -6271,7 +6755,7 @@
             "value": 148,
             "source": "GitHub",
             "source_url": "https://github.com/yizhengzhang1/RoboMaster-Simulator",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6300,7 +6784,7 @@
         "pushed_at": "2023-08-30T08:46:21.000Z",
         "license": "Apache-2.0",
         "archived": true,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim",
           "rune"
@@ -6346,7 +6830,7 @@
             "value": 133,
             "source": "GitHub",
             "source_url": "https://github.com/zRzRzRzRzRzRzR/YOLO-of-RoboMaster-Keypoints-Detection-2023",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6376,7 +6860,7 @@
         "pushed_at": "2026-08-18T04:51:00.000Z",
         "license": "AGPL-3.0",
         "archived": true,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim",
           "sim"
@@ -6386,7 +6870,10 @@
           {
             "task_id": "sim",
             "task": "算法仿真与验证",
-            "keywords": []
+            "keywords": [
+              "仿真",
+              "算法验证"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -6415,7 +6902,7 @@
             "value": 81,
             "source": "GitHub",
             "source_url": "https://github.com/Blackjack200/at_vision_simulator",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6446,7 +6933,7 @@
         "pushed_at": "2026-06-03T02:56:54.000Z",
         "license": "AGPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aerial",
           "aim"
@@ -6482,7 +6969,7 @@
             "value": 31,
             "source": "GitHub",
             "source_url": "https://github.com/BreCaspian/LaserTracking-2026",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6506,7 +6993,7 @@
         "pushed_at": "2026-04-21T07:34:25.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aerial",
           "sim"
@@ -6516,7 +7003,9 @@
           {
             "task_id": "aerial",
             "task": "空中系统自主飞行与机库交互",
-            "keywords": []
+            "keywords": [
+              "无人机"
+            ]
           },
           {
             "task_id": "sim",
@@ -6545,7 +7034,7 @@
             "value": 236,
             "source": "GitHub",
             "source_url": "https://github.com/RoboMaster/IntelligentUAVChampionshipSimulator",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6575,7 +7064,7 @@
         "pushed_at": "2026-11-30T22:25:29.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "sim"
         ],
@@ -6584,7 +7073,9 @@
           {
             "task_id": "sim",
             "task": "算法仿真与验证",
-            "keywords": []
+            "keywords": [
+              "仿真"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -6608,7 +7099,7 @@
             "value": 113,
             "source": "GitHub",
             "source_url": "https://github.com/SMBU-PolarBear-Robotics-Team/rmu_gazebo_simulator",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6632,7 +7123,7 @@
         "pushed_at": "2024-06-19T15:40:33.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aim"
         ],
@@ -6659,7 +7150,7 @@
             "value": 184,
             "source": "GitHub",
             "source_url": "https://github.com/FaterYU/rm_vision",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6691,7 +7182,7 @@
         "pushed_at": "2026-11-30T02:56:22.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "sim"
         ],
@@ -6724,7 +7215,7 @@
             "value": 72,
             "source": "GitHub",
             "source_url": "https://github.com/scutrobotlab/SimulatorX",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6748,7 +7239,7 @@
         "pushed_at": "2026-12-04T12:21:27.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:12.055Z",
+        "metadata_fetched_at": "2026-12-10T10:55:59.105Z",
         "categories": [
           "aim"
         ],
@@ -6781,7 +7272,7 @@
             "value": 59,
             "source": "GitHub",
             "source_url": "https://github.com/Alliance-Algorithm/rmcs_auto_aim_v2",
-            "checked_at": "2026-12-09T21:51:12.055Z"
+            "checked_at": "2026-12-10T10:55:59.105Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6812,7 +7303,7 @@
         "pushed_at": "2026-08-26T04:46:24.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "sim"
         ],
@@ -6845,7 +7336,7 @@
             "value": 42,
             "source": "GitHub",
             "source_url": "https://github.com/ClearWei/RM26_Client",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6877,7 +7368,7 @@
         "pushed_at": "2026-06-17T02:17:30.000Z",
         "license": "GPL-3.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "control"
         ],
@@ -6904,7 +7395,7 @@
             "value": 34,
             "source": "GitHub",
             "source_url": "https://github.com/buke18/robomaster-soldier-robot",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6932,7 +7423,7 @@
         "pushed_at": "2026-01-25T11:51:13.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "sim"
         ],
@@ -6967,7 +7458,7 @@
             "value": 33,
             "source": "GitHub",
             "source_url": "https://github.com/robomaster-oss/rmoss_gazebo",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -6995,7 +7486,7 @@
         "pushed_at": "2025-05-29T04:05:50.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim",
           "rune"
@@ -7006,7 +7497,8 @@
             "task_id": "rune",
             "task": "能量机关识别与击打",
             "keywords": [
-              "rune detection"
+              "rune detection",
+              "能量机关"
             ]
           }
         ],
@@ -7036,7 +7528,7 @@
             "value": 53,
             "source": "GitHub",
             "source_url": "https://github.com/zmsbruce/rm_power_rune",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7051,7 +7543,7 @@
         "description_zh": "🤖 基于 ros-controls 的硬件或仿真接口，用于开发 RoboMaster 机器人和高性能机器人。",
         "highlight_zh": "",
         "stars": 314,
-        "forks": 115,
+        "forks": 116,
         "language": "C++",
         "topics": [],
         "url": "https://github.com/rm-controls/rm_control",
@@ -7060,7 +7552,7 @@
         "pushed_at": "2026-11-22T04:10:21.000Z",
         "license": "BSD-3-Clause",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "sim"
         ],
@@ -7069,7 +7561,9 @@
           {
             "task_id": "sim",
             "task": "算法仿真与验证",
-            "keywords": []
+            "keywords": [
+              "仿真"
+            ]
           }
         ],
         "rules_fingerprint": "f212a27f12a5f612",
@@ -7093,7 +7587,7 @@
             "value": 314,
             "source": "GitHub",
             "source_url": "https://github.com/rm-controls/rm_control",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7117,7 +7611,7 @@
         "pushed_at": "2026-08-13T09:07:48.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "radar"
         ],
@@ -7127,7 +7621,8 @@
             "task_id": "radar",
             "task": "雷达目标探测与信息融合",
             "keywords": [
-              "robomaster radar"
+              "robomaster radar",
+              "雷达"
             ]
           }
         ],
@@ -7152,7 +7647,7 @@
             "value": 10,
             "source": "GitHub",
             "source_url": "https://github.com/JNU-SHARK/shark-radar-radio",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7182,7 +7677,7 @@
         "pushed_at": "2026-08-23T17:34:55.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aim"
         ],
@@ -7209,7 +7704,7 @@
             "value": 397,
             "source": "GitHub",
             "source_url": "https://github.com/NeoZng/vision_tutorial",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7223,7 +7718,7 @@
         "description_en": "RoboMaster 视觉自瞄，包含陀螺运动建模 lmtd、精密火控 watergun、弹道校正 aim-corrector 和各种视觉基础组件",
         "description_zh": "RoboMaster 视觉自瞄，包含陀螺运动建模 lmtd、精密火控 watergun、弹道校正 aim-corrector 和各种视觉基础组件",
         "highlight_zh": "",
-        "stars": 301,
+        "stars": 300,
         "forks": 58,
         "language": "C++",
         "topics": [
@@ -7243,7 +7738,7 @@
         "pushed_at": "2025-07-19T17:11:48.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:04.212Z",
+        "metadata_fetched_at": "2026-12-10T10:55:51.279Z",
         "categories": [
           "aim"
         ],
@@ -7275,10 +7770,10 @@
           "evidence_url": "https://github.com/julyfun/rm.cv.fans",
           "metric": {
             "label": "GitHub Stars",
-            "value": 301,
+            "value": 300,
             "source": "GitHub",
             "source_url": "https://github.com/julyfun/rm.cv.fans",
-            "checked_at": "2026-12-09T21:51:04.212Z"
+            "checked_at": "2026-12-10T10:55:51.279Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7305,7 +7800,7 @@
         "pushed_at": "2024-07-23T01:41:01.000Z",
         "license": "Apache-2.0",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim"
         ],
@@ -7338,7 +7833,7 @@
             "value": 144,
             "source": "GitHub",
             "source_url": "https://github.com/robomaster-oss/rmoss_core",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7362,7 +7857,7 @@
         "pushed_at": "2026-05-20T11:55:55.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:15.771Z",
+        "metadata_fetched_at": "2026-12-10T10:56:02.802Z",
         "categories": [
           "aim"
         ],
@@ -7397,7 +7892,7 @@
             "value": 116,
             "source": "GitHub",
             "source_url": "https://github.com/chiguayeshao/obs-snap-detector",
-            "checked_at": "2026-12-09T21:51:15.771Z"
+            "checked_at": "2026-12-10T10:56:02.802Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7421,7 +7916,7 @@
         "pushed_at": "2024-06-16T01:48:03.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:15.771Z",
+        "metadata_fetched_at": "2026-12-10T10:56:02.802Z",
         "categories": [
           "aim",
           "radar"
@@ -7467,7 +7962,7 @@
             "value": 92,
             "source": "GitHub",
             "source_url": "https://github.com/SCAU-RM-NAV/RM2023_Radar_Dataset",
-            "checked_at": "2026-12-09T21:51:15.771Z"
+            "checked_at": "2026-12-10T10:56:02.802Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7496,7 +7991,7 @@
         "pushed_at": "2026-03-20T17:31:42.000Z",
         "license": "NOASSERTION",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "control"
         ],
@@ -7523,7 +8018,7 @@
             "value": 52,
             "source": "GitHub",
             "source_url": "https://github.com/ZhuaX0/RoboMasterSuperCapCtrller_Adernal",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7547,7 +8042,7 @@
         "pushed_at": "2026-11-27T09:11:52.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "radar"
         ],
@@ -7582,7 +8077,7 @@
             "value": 40,
             "source": "GitHub",
             "source_url": "https://github.com/HUSTLYRM/Hust-Radar-2024",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7611,7 +8106,7 @@
         "pushed_at": "2023-08-30T08:19:48.000Z",
         "license": "Apache-2.0",
         "archived": true,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "radar"
         ],
@@ -7647,7 +8142,7 @@
             "value": 18,
             "source": "GitHub",
             "source_url": "https://github.com/zRzRzRzRzRzRzR/Mult-YOLO-alogorithm-of-RoboMaster-Radar-Detection-2023",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7671,7 +8166,7 @@
         "pushed_at": "2026-08-13T09:08:29.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:22.595Z",
+        "metadata_fetched_at": "2026-12-10T10:56:09.434Z",
         "categories": [
           "radar"
         ],
@@ -7681,7 +8176,8 @@
             "task_id": "radar",
             "task": "雷达目标探测与信息融合",
             "keywords": [
-              "robomaster radar"
+              "robomaster radar",
+              "雷达"
             ]
           }
         ],
@@ -7706,7 +8202,7 @@
             "value": 11,
             "source": "GitHub",
             "source_url": "https://github.com/JNU-SHARK/shark-radar-system",
-            "checked_at": "2026-12-09T21:51:22.595Z"
+            "checked_at": "2026-12-10T10:56:09.434Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7730,7 +8226,7 @@
         "pushed_at": "2026-11-04T09:04:29.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:35.501Z",
+        "metadata_fetched_at": "2026-12-10T10:56:21.928Z",
         "categories": [
           "aim"
         ],
@@ -7763,7 +8259,7 @@
             "value": 11,
             "source": "GitHub",
             "source_url": "https://github.com/Ruakker/dart_vision_26",
-            "checked_at": "2026-12-09T21:51:35.501Z"
+            "checked_at": "2026-12-10T10:56:21.928Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7794,7 +8290,7 @@
         "pushed_at": "2025-05-29T04:08:31.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "aim",
           "radar"
@@ -7805,7 +8301,8 @@
             "task_id": "radar",
             "task": "雷达目标探测与信息融合",
             "keywords": [
-              "robomaster radar"
+              "robomaster radar",
+              "雷达"
             ]
           }
         ],
@@ -7835,7 +8332,7 @@
             "value": 52,
             "source": "GitHub",
             "source_url": "https://github.com/zmsbruce/rm_radar",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7859,7 +8356,7 @@
         "pushed_at": "2022-09-23T09:09:07.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:50:57.761Z",
+        "metadata_fetched_at": "2026-12-10T10:55:44.943Z",
         "categories": [
           "aerial",
           "planning",
@@ -7906,7 +8403,7 @@
             "value": 14,
             "source": "GitHub",
             "source_url": "https://github.com/BSSNBSSN/Ego-plannerforIntelligentUAVChampionshipSimulator",
-            "checked_at": "2026-12-09T21:50:57.761Z"
+            "checked_at": "2026-12-10T10:55:44.943Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7938,7 +8435,7 @@
         "pushed_at": "2023-06-09T17:04:49.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:07.955Z",
+        "metadata_fetched_at": "2026-12-10T10:55:54.944Z",
         "categories": [
           "sim"
         ],
@@ -7971,7 +8468,7 @@
             "value": 93,
             "source": "GitHub",
             "source_url": "https://github.com/Spphire/RM-labeling-tool",
-            "checked_at": "2026-12-09T21:51:07.955Z"
+            "checked_at": "2026-12-10T10:55:54.944Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -7995,7 +8492,7 @@
         "pushed_at": "2019-10-09T09:14:22.000Z",
         "license": null,
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:12.055Z",
+        "metadata_fetched_at": "2026-12-10T10:55:59.105Z",
         "categories": [
           "aim"
         ],
@@ -8030,7 +8527,7 @@
             "value": 79,
             "source": "GitHub",
             "source_url": "https://github.com/EinstainBohr/RM-computer-vision",
-            "checked_at": "2026-12-09T21:51:12.055Z"
+            "checked_at": "2026-12-10T10:55:59.105Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
@@ -8054,7 +8551,7 @@
         "pushed_at": "2024-06-16T19:50:16.000Z",
         "license": "MIT",
         "archived": false,
-        "metadata_fetched_at": "2026-12-09T21:51:12.055Z",
+        "metadata_fetched_at": "2026-12-10T10:55:59.105Z",
         "categories": [
           "aim"
         ],
@@ -8087,7 +8584,7 @@
             "value": 78,
             "source": "GitHub",
             "source_url": "https://github.com/FaterYU/rm_auto_aim",
-            "checked_at": "2026-12-09T21:51:12.055Z"
+            "checked_at": "2026-12-10T10:55:59.105Z"
           }
         },
         "first_seen": "2026-12-09T21:51:46.843Z"
