@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-11T06:14:01.649Z",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T06:12:10.976Z",
   "topics": [
     {
       "key": "learning",
@@ -81,7 +81,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 50.55,
+        "score": 50.29,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2612.15018"
@@ -136,7 +136,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.23,
+        "score": 51.96,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
         "evidence_url": "https://arxiv.org/abs/2612.12749"
@@ -190,7 +190,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.16,
+        "score": 51.89,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2612.12341"
@@ -199,61 +199,33 @@
       "abstract_zh": "长时程自回归（AR）视频生成需要紧凑的记忆，在适应不断变化的内容的同时保留持续信息。现有方法通常通过事后选择或压缩先前生成的视觉表示来保留历史，并将其作为静态上下文重用。尽管这些静态记忆在保留过去信息方面有效，但无法适应不断变化的视频动态，并可能在长时程生成过程中导致质量下降。本文提出 ARMem，一种将 AR 建模从视频生成扩展到记忆演化的自回归记忆范式。具体而言，记忆被表示为紧凑的潜在 token，在共享扩散 Transformer 中与视频 token 联合去噪。每一步中，前一记忆状态引导视频合成，而新生成的内容被并入下一记忆状态以支持后续生成。为缓解视频生成与记忆演化之间的优化冲突，我们引入 Dual-LoRA Self-Attention，将二者的参数适配解耦。我们进一步引入 Historical Readout Task，显式监督演化中的记忆以保留未来有用的信息，例如主体身份。在 LTX 和 Wan 上的大量实验表明，在有界记忆约束下，短视频质量和长时程性能均有所提升。代码见 https://github.com/wangruoyu02/ARMem。"
     },
     {
-      "id": "arxiv:2611.15844",
-      "arxiv_id": "2611.15844",
+      "id": "arxiv:2612.16541",
+      "arxiv_id": "2612.16541",
       "source": "arXiv",
-      "cats": [
-        "cs.CV"
-      ],
-      "title_en": "Open Vision Banana: A Fully Open Recipe for Generative Visual Perception",
-      "title_zh": "Open Vision Banana：面向生成式视觉感知的完全开放方案",
-      "abstract_en": "Recent work suggests that pretrained image generators encode real-world understanding beyond image synthesis. Vision Banana exploits this by framing vision tasks as conditional image editing. However, its data, weights, code, and implementation details are not public. We present Open Vision Banana (OVB), a fully open and reproducible recipe for converting pretrained generators into unified multi-task perception systems. Our analyses identify the design choices that matter most for generalization, including color encoding, prompt design, parameter adaptation, and task balancing. These choices interact, so individually helpful choices can hurt when combined with others. Starting from 4B and 9B parameter open-weight base models and using 2.1M-3.8M training pairs from public datasets, OVB surpasses Vision Banana's reported Cityscapes zero-shot performance (73.9 vs. 69.9 mIoU) and rivals state-of-the-art affine-invariant depth estimators. Its non-zero-shot variants come within five points of Vision Banana on referring and reasoning segmentation but remain further behind on instance segmentation. All models largely retain the base model's image-editing abilities. With legend ensembling, we introduce a test-time scaling method for generator-based perception. It segments an image under several class-color legends and fuses the results by majority vote, correcting unstable color-class bindings and improving mIoU by up to 8.7 points on Cityscapes and 15.0 points on COCO-Object without retraining. We release the dataset construction and processing pipeline, the training and evaluation code, as well as the final, intermediate, and ablation checkpoints. Project website: https://openvisionbanana.github.io",
-      "abstract_zh": "近期工作表明，预训练图像生成器编码了超越图像合成的真实世界理解。Vision Banana 通过将视觉任务表述为条件图像编辑来利用这一点。然而，其数据、权重、代码和实现细节未公开。我们提出 Open Vision Banana（OVB），一个完全开放且可复现的方案，用于将预训练生成器转换为统一的多任务感知系统。我们的分析识别了对泛化最重要的设计选择，包括颜色编码、提示设计、参数自适应和任务平衡。这些选择相互作用，因此单独有益的选择在与其他选择结合时可能有害。从 4B 和 9B 参数的开源权重基础模型出发，并使用来自公开数据集的 210 万–380 万训练对，OVB 超越了 Vision Banana 报告的 Cityscapes 零样本性能（73.9 对 69.9 mIoU），并与最先进的仿射不变深度估计器相当。其非零样本变体在指代分割和推理分割上距 Vision Banana 五个点以内，但在实例分割上仍落后更多。所有模型在很大程度上保留了基础模型的图像编辑能力。通过图例集成，我们引入了一种用于基于生成器的感知的测试时扩展方法。它在若干类别-颜色图例下分割图像，并通过多数投票融合结果，纠正不稳定的颜色-类别绑定，并在无需重新训练的情况下将 Cityscapes 上的 mIoU 提高最多 8.7 个点、COCO-Object 上提高 15.0 个点。我们发布数据集构建与处理流程、训练和评估代码，以及最终、中间和消融检查点。项目网站：https://openvisionbanana.github.io",
-      "highlight_zh": "",
-      "digest_zh": "",
-      "authors": [
-        "Arpit Jadon",
-        "Valentinos Pariza",
-        "Jona Ruthardt",
-        "Ryousuke Yamada",
-        "A. Sophia Koepke",
-        "Andrei Bursuc",
-        "Yuki M. Asano"
-      ],
-      "url": "https://arxiv.org/abs/2611.15844",
-      "pdf_url": "https://arxiv.org/pdf/2611.15844",
-      "html_url": "https://arxiv.org/abs/2611.15844",
-      "published_at": "2026-11-11T18:57:34.000Z",
-      "upvotes": 37,
-      "heat": 10.5,
-      "featured": false,
-      "subtags": [
-        "目标检测"
-      ],
-      "image": "",
-      "frontier": false,
-      "crossTag": "",
-      "field": "vision",
-      "interest_checked_at": "2026-11-16T06:56:04.849Z",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 63.14,
-        "reason_zh": "把预训练图像生成器改造成分割、深度等任务共用的视觉感知模型，可用作者流程比较统一模型和专用模型。",
-        "limitations_zh": "各视觉任务使用不同的数据与指标，部署时还需要核对算力、模型权重和基础模型许可。",
-        "evidence_url": "https://arxiv.org/abs/2611.15844"
-      },
+      "title_en": "LEO-Gaussian: Structure-First Lagrangian-Eulerian Radiative Gaussian Splatting for Continuous-Time Tomographic Reconstruction",
+      "abstract_en": "Dynamic tomographic reconstruction from sparse projections is highly ill-posed: expressive deformation fields can match measurements while drifting anatomically over time. We propose LEO-Gaussian, a structure-first Lagrangian-Eulerian radiative Gaussian model that allocates center correction and localized covariance residuals through channel-wise splitting. Rather than introducing anchors or factorized fields as new components, our contribution is a channel-semantic allocation for sparse projection inversion: center corrections are weighted toward a low-rank anchor scaffold, while a dense Eulerian field retains complementary log-scale strain and conservative rotation updates. Controlled experiments attribute accuracy primarily to this weighting and anchors primarily to coherent optimization and efficiency. A local Jacobian analysis motivates suppressing redundant transport and stiff rotation. Across public 4D CT benchmarks, LEO-Gaussian improves fidelity, temporal coherence, and runtime over strong neural-field and radiative-Gaussian baselines. Held-out-view, multi-case HFEN/TRE/ROI, noise/jitter, initialization, and real biplane studies further demonstrate local anatomical fidelity, robustness, and reliable unseen-view prediction under clinically practical acquisition constraints. Code is available at https://github.com/loveberryc/LEO-Gaussian.",
+      "source_comment": "22 pages, 6 figures. Accepted at AAAI 2027. Code: https://github.com/loveberryc/LEO-Gaussian",
+      "published_at": "2026-12-10T11:05:21.000Z",
       "published_precision": "day",
+      "authors": [
+        "Kaiyu Guo",
+        "Liang Zhao",
+        "Biao Wang",
+        "Kang Li"
+      ],
+      "cats": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "url": "https://arxiv.org/abs/2612.16541",
+      "html_url": "https://arxiv.org/abs/2612.16541",
+      "pdf_url": "https://arxiv.org/pdf/2612.16541",
+      "field": "vision",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/OpenVisionBanana/OpenVisionBanana",
-          "checked_at": "2026-12-08T23:51:15.442Z"
-        },
-        {
-          "kind": "weights",
-          "url": "https://huggingface.co/FunAILab/Open-Vision-Banana",
-          "checked_at": "2026-12-08T23:51:15.442Z"
+          "url": "https://github.com/loveberryc/LEO-Gaussian",
+          "checked_at": "2026-12-11T06:14:01.649Z"
         }
       ],
       "ai_frontier": {
@@ -264,35 +236,22 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/OpenVisionBanana/OpenVisionBanana",
-            "checked_at": "2026-12-08T23:51:15.442Z"
-          },
-          {
-            "kind": "weights",
-            "url": "https://huggingface.co/FunAILab/Open-Vision-Banana",
-            "checked_at": "2026-12-08T23:51:15.442Z"
+            "url": "https://github.com/loveberryc/LEO-Gaussian",
+            "checked_at": "2026-12-11T06:14:01.649Z"
           }
         ],
         "stage": "preprint"
       },
-      "frontier_review": {
-        "id": "2611.15844",
-        "topic": "vision",
-        "reason_zh": "把预训练图像生成器改造成分割、深度等任务共用的视觉感知模型，可用作者流程比较统一模型和专用模型。",
-        "limitations_zh": "各视觉任务使用不同的数据与指标，部署时还需要核对算力、模型权重和基础模型许可。",
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/OpenVisionBanana/OpenVisionBanana",
-            "checked_at": "2026-11-17"
-          },
-          {
-            "kind": "weights",
-            "url": "https://huggingface.co/FunAILab/Open-Vision-Banana",
-            "checked_at": "2026-11-17"
-          }
-        ]
-      }
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 52.52,
+        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
+        "evidence_url": "https://arxiv.org/abs/2612.16541"
+      },
+      "title_zh": "LEO-Gaussian：用于连续时间断层重建的结构优先拉格朗日-欧拉辐射高斯泼溅",
+      "abstract_zh": "从稀疏投影进行动态断层重建是高度病态的：表达能力强的形变场可以匹配测量结果，却会随时间在解剖结构上发生漂移。我们提出 LEO-Gaussian，一种结构优先的拉格朗日-欧拉辐射高斯模型，通过通道级拆分来分配中心校正和局部化协方差残差。我们不引入锚点或因子化场作为新组件，而是提出用于稀疏投影反演的通道语义分配：中心校正被加权至低秩锚点支架，同时稠密欧拉场保留互补的对数尺度应变和保守旋转更新。对照实验将准确性主要归因于这种加权，而将锚点主要归因于连贯优化和效率。局部雅可比分析为抑制冗余传输和刚性旋转提供了依据。在公开 4D CT 基准上，LEO-Gaussian 在保真度、时间连贯性和运行时间方面优于强神经场和辐射高斯基线。留出视角、多病例 HFEN/TRE/ROI、噪声/抖动、初始化以及真实双平面研究进一步证明了局部解剖保真度、鲁棒性，以及在临床实际采集约束下可靠的未见过视角预测。代码见 https://github.com/loveberryc/LEO-Gaussian。"
     },
     {
       "id": "arxiv:2611.18482",
@@ -342,7 +301,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 61.66,
+        "score": 61.4,
         "reason_zh": "为视觉语言模型改进推测解码，作者仓库提供实现和基准脚本，可对照生成吞吐量。",
         "limitations_zh": "加速幅度取决于主模型、草稿模型、硬件与解码配置。比较时应使用同样的负载。",
         "evidence_url": "https://arxiv.org/abs/2611.18482"
@@ -406,7 +365,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 52.34,
+        "score": 52.07,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2612.13645"
@@ -487,7 +446,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 48.77,
+        "score": 48.51,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2611.34068"
@@ -538,7 +497,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 54.41,
+        "score": 54.14,
         "reason_zh": "分开分析多模态模型的视觉编码与后续处理，适合判断视觉表示本身与训练设计分别贡献了什么。",
         "limitations_zh": "先看论文和项目页的对照实验。本站未核验到作者公开的实现。",
         "evidence_url": "https://arxiv.org/abs/2611.17334"
@@ -610,7 +569,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.98,
+        "score": 51.72,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2612.10820"
@@ -619,33 +578,55 @@
       "abstract_zh": "开放权重的文本到图像模型可被提示生成有害图像，例如露骨的暴力或裸体，而在不降低其绘制内容的前提下使其更安全仍然困难。现有防御会擦除不安全概念、引导采样或在安全数据上微调，但它们通常只去除部分危害，或对场景的改动远远超出危害本身。即使是将编辑局部化的方法，也没有说明哪些对象使图像有害，因此其修复无法被检查，训练也无法聚焦于造成危害的内容。我们提出 SafeSG，一种用于下一尺度自回归模型的两部分方法。两部分都使用从模型自身中间预览读取的场景图，并为每个对象的有害性评分。Scene-Rewind 在生成运行过程中进行修复。我们发现，在这些模型中，危害很早就被决定，但很晚才显现：视觉语言评判器只有在生成中途才能可靠检测到它，而此时稍微回退已无法将其去除。因此，Scene-Rewind 在该中途点检查危害，根据场景图重写场景描述，并从较早的尺度重新生成。Scene-Graph Repair Tuning（SGRT）随后在场景图标记的区域内对这些修复进行模型微调，使其绘制更少危害，并使修复更早成功。在留出的暴力提示上，SafeSG 将 Infinity-8B 的有害输出从 98% 降至 8–14%，远低于已发表的最佳方法，同时不损害良性提示或图像质量；在成人艺术研究提示上，它将检测到的裸体从 62% 降至 1%。因此，场景图使得在造成危害的对象层面进行检测、修复和训练成为可能，且每项更改都可被检查。代码与资源：https://samarthraina.github.io/SafeSG/"
     },
     {
-      "id": "arxiv:2612.16541",
-      "arxiv_id": "2612.16541",
+      "id": "arxiv:2612.06784",
+      "arxiv_id": "2612.06784",
       "source": "arXiv",
-      "title_en": "LEO-Gaussian: Structure-First Lagrangian-Eulerian Radiative Gaussian Splatting for Continuous-Time Tomographic Reconstruction",
-      "abstract_en": "Dynamic tomographic reconstruction from sparse projections is highly ill-posed: expressive deformation fields can match measurements while drifting anatomically over time. We propose LEO-Gaussian, a structure-first Lagrangian-Eulerian radiative Gaussian model that allocates center correction and localized covariance residuals through channel-wise splitting. Rather than introducing anchors or factorized fields as new components, our contribution is a channel-semantic allocation for sparse projection inversion: center corrections are weighted toward a low-rank anchor scaffold, while a dense Eulerian field retains complementary log-scale strain and conservative rotation updates. Controlled experiments attribute accuracy primarily to this weighting and anchors primarily to coherent optimization and efficiency. A local Jacobian analysis motivates suppressing redundant transport and stiff rotation. Across public 4D CT benchmarks, LEO-Gaussian improves fidelity, temporal coherence, and runtime over strong neural-field and radiative-Gaussian baselines. Held-out-view, multi-case HFEN/TRE/ROI, noise/jitter, initialization, and real biplane studies further demonstrate local anatomical fidelity, robustness, and reliable unseen-view prediction under clinically practical acquisition constraints. Code is available at https://github.com/loveberryc/LEO-Gaussian.",
-      "source_comment": "22 pages, 6 figures. Accepted at AAAI 2027. Code: https://github.com/loveberryc/LEO-Gaussian",
-      "published_at": "2026-12-10T11:05:21.000Z",
-      "published_precision": "day",
-      "authors": [
-        "Kaiyu Guo",
-        "Liang Zhao",
-        "Biao Wang",
-        "Kang Li"
-      ],
       "cats": [
-        "cs.CV",
-        "cs.AI"
+        "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2612.16541",
-      "html_url": "https://arxiv.org/abs/2612.16541",
-      "pdf_url": "https://arxiv.org/pdf/2612.16541",
+      "title_en": "F$^{2}$DFNet: Frequency Feature Decomposition and Fusion Network With Differential Feature Enhancement for Optical-SAR Oriented Object Detection",
+      "title_zh": "F$^{2}$DFNet：用于光学-SAR 旋转目标检测的带差分特征增强的频率特征分解与融合网络",
+      "abstract_en": "Optical-SAR oriented object detection aims to leverage complementary optical appearance and SAR scattering cues to improve object classification and localization accuracy. Despite advances in cross-modal feature interaction, existing methods still face challenges in exploiting cross-modal feature differences and modeling the different spatial-variation characteristics of multimodal features. To address these challenges, we propose a frequency feature decomposition and fusion network with differential feature enhancement (F$^{2}$DFNet) for optical-SAR oriented object detection, which consists of a differential feature enhancement module (DFEM), a multi-scale frequency feature decomposition module (MF$^{2}$DM), and a hierarchical frequency feature fusion module (HF$^{3}$M). Specifically, DFEM constructs an adaptive cross-modal fusion feature from average and absolute-difference cues and then extracts differential features to better exploit complementary information between optical and SAR features. MF$^{2}$DM decomposes these differential features into low-frequency contextual and high-frequency detail representations to capture structural context, boundary information, and local-detail information. HF$^{3}$M adaptively balances the contributions of optical and SAR features within each frequency branch and selectively fuses high-frequency details with low-frequency context to obtain more discriminative fused features. Extensive experiments on multiple public datasets demonstrate that F$^{2}$DFNet achieves state-of-the-art detection performance among the compared methods. The code is available at https://github.com/CNINAOBN/F2DFNet.",
+      "abstract_zh": "光学-SAR 旋转目标检测旨在利用互补的光学外观和 SAR 散射线索，提高目标分类和定位精度。尽管跨模态特征交互取得进展，现有方法在利用跨模态特征差异以及建模多模态特征不同的空间变化特性方面仍面临挑战。为解决这些挑战，我们提出一种用于光学-SAR 旋转目标检测的带差分特征增强的频率特征分解与融合网络（F$^{2}$DFNet），它由差分特征增强模块（DFEM）、多尺度频率特征分解模块（MF$^{2}$DM）和分层频率特征融合模块（HF$^{3}$M）组成。具体而言，DFEM 从平均线索和绝对差线索构建自适应跨模态融合特征，然后提取差分特征，以更好地利用光学和 SAR 特征之间的互补信息。MF$^{2}$DM 将这些差分特征分解为低频上下文表示和高频细节表示，以捕获结构上下文、边界信息和局部细节信息。HF$^{3}$M 在每个频率分支内自适应平衡光学和 SAR 特征的贡献，并有选择地将高频细节与低频上下文融合，以获得更具判别性的融合特征。在多个公开数据集上的大量实验表明，F$^{2}$DFNet 在比较方法中取得了最先进的检测性能。代码见 https://github.com/CNINAOBN/F2DFNet。",
+      "highlight_zh": "",
+      "digest_zh": "",
+      "authors": [
+        "Guohui Zhang",
+        "Wencong Wu",
+        "Hengyi Sun",
+        "Qingsen Yan",
+        "Xiuwei Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.06784",
+      "pdf_url": "https://arxiv.org/pdf/2612.06784",
+      "html_url": "https://arxiv.org/abs/2612.06784",
+      "published_at": "2026-12-04T03:23:09.000Z",
+      "upvotes": 0,
+      "heat": 0,
+      "featured": false,
+      "subtags": [
+        "多模态",
+        "目标检测"
+      ],
+      "image": "",
+      "frontier": true,
+      "crossTag": "光学+AI",
       "field": "vision",
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 50.84,
+        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
+        "evidence_url": "https://arxiv.org/abs/2612.06784"
+      },
+      "frontierScore": "mid",
+      "published_precision": "day",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/loveberryc/LEO-Gaussian",
-          "checked_at": "2026-12-11T06:14:01.649Z"
+          "url": "https://github.com/CNINAOBN/F2DFNet",
+          "checked_at": "2026-12-07T08:48:25.689Z"
         }
       ],
       "ai_frontier": {
@@ -656,22 +637,12 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/loveberryc/LEO-Gaussian",
-            "checked_at": "2026-12-11T06:14:01.649Z"
+            "url": "https://github.com/CNINAOBN/F2DFNet",
+            "checked_at": "2026-12-07T08:48:25.689Z"
           }
         ],
         "stage": "preprint"
-      },
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 52.79,
-        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2612.16541"
-      },
-      "title_zh": "LEO-Gaussian：用于连续时间断层重建的结构优先拉格朗日-欧拉辐射高斯泼溅",
-      "abstract_zh": "从稀疏投影进行动态断层重建是高度病态的：表达能力强的形变场可以匹配测量结果，却会随时间在解剖结构上发生漂移。我们提出 LEO-Gaussian，一种结构优先的拉格朗日-欧拉辐射高斯模型，通过通道级拆分来分配中心校正和局部化协方差残差。我们不引入锚点或因子化场作为新组件，而是提出用于稀疏投影反演的通道语义分配：中心校正被加权至低秩锚点支架，同时稠密欧拉场保留互补的对数尺度应变和保守旋转更新。对照实验将准确性主要归因于这种加权，而将锚点主要归因于连贯优化和效率。局部雅可比分析为抑制冗余传输和刚性旋转提供了依据。在公开 4D CT 基准上，LEO-Gaussian 在保真度、时间连贯性和运行时间方面优于强神经场和辐射高斯基线。留出视角、多病例 HFEN/TRE/ROI、噪声/抖动、初始化以及真实双平面研究进一步证明了局部解剖保真度、鲁棒性，以及在临床实际采集约束下可靠的未见过视角预测。代码见 https://github.com/loveberryc/LEO-Gaussian。"
+      }
     },
     {
       "id": "arxiv:2612.10406",
@@ -724,7 +695,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.93,
+        "score": 51.67,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2612.10406"
@@ -778,7 +749,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 50.74,
+        "score": 50.47,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2612.04330"
@@ -924,7 +895,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.87,
+        "score": 51.6,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
         "evidence_url": "https://arxiv.org/abs/2612.10137"
@@ -979,7 +950,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.95,
+        "score": 46.68,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2611.24433"
@@ -1134,7 +1105,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.84,
+        "score": 46.58,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2611.23807"
@@ -1194,7 +1165,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 48.99,
+        "score": 48.73,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。可查阅原文的方法描述。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2612.06147"
@@ -1247,7 +1218,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.35,
+        "score": 47.09,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。可查阅原文的方法描述。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2611.37497"
@@ -1300,7 +1271,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 51.31,
+        "score": 51.04,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
         "evidence_url": "https://arxiv.org/abs/2612.08358"
@@ -1344,7 +1315,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.88,
+        "score": 45.61,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2612.17344"
@@ -1353,55 +1324,34 @@
       "abstract_zh": "视频扩散模型可以合成视觉上逼真的场景，但往往难以生成物理上合理的运动和交互。近期方法通过从单独预训练的视频理解模型迁移知识来解决这一限制。我们研究是否可以从生成模型本身获得有用的物理引导。我们的方法基于一个简单观察：以稀疏关键帧为条件可以提升通过插值生成的视频的物理合理性。受此性质启发，我们提出 SoPhy，一种通过自蒸馏提升物理合理性的方法。我们首先将预训练视频扩散模型适配到关键帧插值，并将其作为不带额外关键帧信息的学生的教师。通过对其中间特征之间的成对关系进行对齐，我们将插值的物理合理性收益迁移到视频生成。我们通过学生的指数移动平均更新教师，以受益于提升的物理合理性。实验表明，相比使用大型预训练模型的表示对齐基线，我们的方法提升了物理合理性。"
     },
     {
-      "id": "arxiv:2612.06784",
-      "arxiv_id": "2612.06784",
+      "id": "arxiv:2611.19773",
+      "arxiv_id": "2611.19773",
       "source": "arXiv",
+      "title_en": "SemLite-GS: Semantic-Selective Parallel Gaussian Splatting for Lightweight Building Reconstruction from UAV Oblique Imagery",
+      "abstract_en": "Lightweight 3D building models support urban spatial analysis, but their production often requires dense scene reconstruction, building extraction, and mesh simplification. Although 3D Gaussian Splatting (3DGS) is more efficient than conventional multi-view stereo, existing large-scale methods lack semantic selection and parallel instance-level training. We present SemLite-GS, a building-centric framework that reconstructs lightweight building meshes from large-scale UAV oblique imagery. First, an orthographic reference map establishes globally consistent building identities, which are propagated to oblique views to form camera-instance pairs and regions of interest. Second, semantic-selective parallel PGSR training jointly processes multiple pairs within relevant image regions while updating only target Gaussians; contextual Gaussians remain fixed to preserve visibility. Third, architectural planes extracted from rendered depth, opacity, and normal maps guide signed distance field optimization, producing meshes with adaptive polygon allocation and well-defined structural boundaries. Experiments on multiple large-scale UAV datasets demonstrate that our SemLite-GS substantially reduces building reconstruction time compared with representative full-scene 3DGS methods. With comparable polygon budgets, SemLite-GS achieves superior preservation of dominant planar structures and sharp architectural transitions compared with conventional dense reconstruction followed by mesh decimation. The source code is available at https://github.com/IRIS-LAB-whu/SemLite-GS.",
+      "published_at": "2026-11-15T03:59:03.000Z",
+      "published_precision": "day",
+      "authors": [
+        "Tengfei Wang",
+        "Xin Wang",
+        "Zihan Li",
+        "Quanjian Ji",
+        "Yifei Yu",
+        "Dong Lin",
+        "Zongqian Zhan"
+      ],
       "cats": [
         "cs.CV"
       ],
-      "title_en": "F$^{2}$DFNet: Frequency Feature Decomposition and Fusion Network With Differential Feature Enhancement for Optical-SAR Oriented Object Detection",
-      "title_zh": "F$^{2}$DFNet：用于光学-SAR 旋转目标检测的带差分特征增强的频率特征分解与融合网络",
-      "abstract_en": "Optical-SAR oriented object detection aims to leverage complementary optical appearance and SAR scattering cues to improve object classification and localization accuracy. Despite advances in cross-modal feature interaction, existing methods still face challenges in exploiting cross-modal feature differences and modeling the different spatial-variation characteristics of multimodal features. To address these challenges, we propose a frequency feature decomposition and fusion network with differential feature enhancement (F$^{2}$DFNet) for optical-SAR oriented object detection, which consists of a differential feature enhancement module (DFEM), a multi-scale frequency feature decomposition module (MF$^{2}$DM), and a hierarchical frequency feature fusion module (HF$^{3}$M). Specifically, DFEM constructs an adaptive cross-modal fusion feature from average and absolute-difference cues and then extracts differential features to better exploit complementary information between optical and SAR features. MF$^{2}$DM decomposes these differential features into low-frequency contextual and high-frequency detail representations to capture structural context, boundary information, and local-detail information. HF$^{3}$M adaptively balances the contributions of optical and SAR features within each frequency branch and selectively fuses high-frequency details with low-frequency context to obtain more discriminative fused features. Extensive experiments on multiple public datasets demonstrate that F$^{2}$DFNet achieves state-of-the-art detection performance among the compared methods. The code is available at https://github.com/CNINAOBN/F2DFNet.",
-      "abstract_zh": "光学-SAR 旋转目标检测旨在利用互补的光学外观和 SAR 散射线索，提高目标分类和定位精度。尽管跨模态特征交互取得进展，现有方法在利用跨模态特征差异以及建模多模态特征不同的空间变化特性方面仍面临挑战。为解决这些挑战，我们提出一种用于光学-SAR 旋转目标检测的带差分特征增强的频率特征分解与融合网络（F$^{2}$DFNet），它由差分特征增强模块（DFEM）、多尺度频率特征分解模块（MF$^{2}$DM）和分层频率特征融合模块（HF$^{3}$M）组成。具体而言，DFEM 从平均线索和绝对差线索构建自适应跨模态融合特征，然后提取差分特征，以更好地利用光学和 SAR 特征之间的互补信息。MF$^{2}$DM 将这些差分特征分解为低频上下文表示和高频细节表示，以捕获结构上下文、边界信息和局部细节信息。HF$^{3}$M 在每个频率分支内自适应平衡光学和 SAR 特征的贡献，并有选择地将高频细节与低频上下文融合，以获得更具判别性的融合特征。在多个公开数据集上的大量实验表明，F$^{2}$DFNet 在比较方法中取得了最先进的检测性能。代码见 https://github.com/CNINAOBN/F2DFNet。",
-      "highlight_zh": "",
-      "digest_zh": "",
-      "authors": [
-        "Guohui Zhang",
-        "Wencong Wu",
-        "Hengyi Sun",
-        "Qingsen Yan",
-        "Xiuwei Zhang"
-      ],
-      "url": "https://arxiv.org/abs/2612.06784",
-      "pdf_url": "https://arxiv.org/pdf/2612.06784",
-      "html_url": "https://arxiv.org/abs/2612.06784",
-      "published_at": "2026-12-04T03:23:09.000Z",
-      "upvotes": 0,
-      "heat": 0,
-      "featured": false,
-      "subtags": [
-        "多模态",
-        "目标检测"
-      ],
-      "image": "",
-      "frontier": true,
-      "crossTag": "光学+AI",
+      "url": "https://arxiv.org/abs/2611.19773",
+      "html_url": "https://arxiv.org/abs/2611.19773",
+      "pdf_url": "https://arxiv.org/pdf/2611.19773",
       "field": "vision",
-      "recommendation": {
-        "scope": "ai-frontier",
-        "lane": "recent",
-        "score": 51.1,
-        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
-        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2612.06784"
-      },
-      "frontierScore": "mid",
-      "published_precision": "day",
       "frontier_resources": [
         {
           "kind": "code",
-          "url": "https://github.com/CNINAOBN/F2DFNet",
-          "checked_at": "2026-12-07T08:48:25.689Z"
+          "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
+          "checked_at": "2026-12-09T11:54:02.592Z"
         }
       ],
       "ai_frontier": {
@@ -1412,12 +1362,22 @@
         "resources": [
           {
             "kind": "code",
-            "url": "https://github.com/CNINAOBN/F2DFNet",
-            "checked_at": "2026-12-07T08:48:25.689Z"
+            "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
+            "checked_at": "2026-12-09T11:54:02.592Z"
           }
         ],
         "stage": "preprint"
-      }
+      },
+      "recommendation": {
+        "scope": "ai-frontier",
+        "lane": "recent",
+        "score": 45.78,
+        "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
+        "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
+        "evidence_url": "https://arxiv.org/abs/2611.19773"
+      },
+      "title_zh": "SemLite-GS：面向无人机倾斜影像轻量级建筑重建的语义选择性并行高斯泼溅",
+      "abstract_zh": "轻量级三维建筑模型可支持城市空间分析，但其生产通常需要稠密场景重建、建筑提取和网格简化。尽管三维高斯泼溅（3DGS）比传统多视图立体更高效，但现有大规模方法缺乏语义选择与并行实例级训练。我们提出 SemLite-GS，一个以建筑为中心的框架，可从大规模无人机倾斜影像重建轻量级建筑网格。首先，正交参考图建立全局一致的建筑身份，并将其传播到倾斜视图，以形成相机-实例对和感兴趣区域。其次，语义选择性并行 PGSR 训练在相关图像区域内联合处理多个对，同时仅更新目标高斯；上下文高斯保持固定以保持可见性。第三，从渲染深度图、不透明度图和法线图中提取的建筑平面引导有符号距离场优化，生成具有自适应多边形分配和明确定义结构边界的网格。在多个大规模无人机数据集上的实验表明，与代表性的全场景 3DGS 方法相比，我们的 SemLite-GS 显著减少了建筑重建时间。在相当的多边形预算下，与传统的稠密重建后接网格简化相比，SemLite-GS 在保留主要平面结构和锐利建筑过渡方面表现更优。源代码见 https://github.com/IRIS-LAB-whu/SemLite-GS。"
     },
     {
       "id": "arxiv:2611.33625",
@@ -1444,7 +1404,7 @@
         {
           "kind": "code",
           "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-          "checked_at": "2026-12-04T13:55:06.883Z"
+          "checked_at": "2026-12-12T06:12:10.976Z"
         }
       ],
       "ai_frontier": {
@@ -1456,7 +1416,7 @@
           {
             "kind": "code",
             "url": "https://github.com/Ege-Cakar/State-Space-Attention",
-            "checked_at": "2026-12-04T13:55:06.883Z"
+            "checked_at": "2026-12-12T06:12:10.976Z"
           }
         ],
         "stage": "preprint"
@@ -1464,7 +1424,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.69,
+        "score": 46.42,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2611.33625"
@@ -1516,7 +1476,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 48.59,
+        "score": 48.33,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2611.33010"
@@ -1586,7 +1546,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 47.26,
+        "score": 47,
         "reason_zh": "研究的题目或主要贡献对应「学习方法与推理」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照论文中的训练数据、模型规模和评测任务，检查结果是否能迁移到其他模型。",
         "evidence_url": "https://arxiv.org/abs/2611.26510"
@@ -1597,7 +1557,7 @@
         {
           "kind": "code",
           "url": "https://github.com/RUCAIBox/AutoMaster",
-          "checked_at": "2026-12-04T13:55:06.883Z"
+          "checked_at": "2026-12-12T06:12:10.976Z"
         }
       ],
       "ai_frontier": {
@@ -1609,7 +1569,7 @@
           {
             "kind": "code",
             "url": "https://github.com/RUCAIBox/AutoMaster",
-            "checked_at": "2026-12-04T13:55:06.883Z"
+            "checked_at": "2026-12-12T06:12:10.976Z"
           }
         ],
         "stage": "preprint"
@@ -1648,7 +1608,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.82,
+        "score": 45.56,
         "reason_zh": "研究的题目或主要贡献对应「多模态理解」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照图像分辨率、视频采样频率和任务数据，论文中的基准分数只适用于相应评测设置。",
         "evidence_url": "https://arxiv.org/abs/2612.16825"
@@ -1693,7 +1653,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.85,
+        "score": 45.59,
         "reason_zh": "研究的题目或主要贡献对应「视觉生成与编辑」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照输出分辨率、采样设置和硬件条件，生成质量、时延与显存通常需要分别比较。",
         "evidence_url": "https://arxiv.org/abs/2612.17123"
@@ -1702,60 +1662,43 @@
       "abstract_zh": "在多轮图像编辑中，反复修改生成的输出可能会降低图像外观质量并抹除先前的编辑。配对训练从参考图像开始每次编辑，使编辑器很少接触其自身输出中遇到的偏差。我们引入 Drift Rehearsal，在扰动参考输入和自身编辑历史二者上训练编辑器。误差回收补偿编辑（ERCE）用回收的预测残差扰动参考输入，并保留原始编辑目标，以监督所请求的修改和对扰动的补偿。同一扰动图像对编辑进行条件化，并对某些样本提供加噪潜在状态，从而在去噪过程中暴露输入偏差。在第二阶段，我们继续 ERCE 并加入 Student-Rollout DMD，在以上述源图像和累积指令为条件的教师指导下，蒸馏每一轮完全采样学生输出的分布。我们提出 MTER-Bench，它在 100 条十二轮编辑链中的 1,200 条指令上跟踪持续有效的要求。Drift Rehearsal 在 MTER-Bench 上实现 55% 的十二轮累计成功率，相比 Qwen-Image-Edit 提升 43 个百分点，并在 MSE-Benchmark 和 LME-Bench 上取得额外增益。"
     },
     {
-      "id": "arxiv:2611.19773",
-      "arxiv_id": "2611.19773",
+      "id": "arxiv:2612.17050",
+      "arxiv_id": "2612.17050",
       "source": "arXiv",
-      "title_en": "SemLite-GS: Semantic-Selective Parallel Gaussian Splatting for Lightweight Building Reconstruction from UAV Oblique Imagery",
-      "abstract_en": "Lightweight 3D building models support urban spatial analysis, but their production often requires dense scene reconstruction, building extraction, and mesh simplification. Although 3D Gaussian Splatting (3DGS) is more efficient than conventional multi-view stereo, existing large-scale methods lack semantic selection and parallel instance-level training. We present SemLite-GS, a building-centric framework that reconstructs lightweight building meshes from large-scale UAV oblique imagery. First, an orthographic reference map establishes globally consistent building identities, which are propagated to oblique views to form camera-instance pairs and regions of interest. Second, semantic-selective parallel PGSR training jointly processes multiple pairs within relevant image regions while updating only target Gaussians; contextual Gaussians remain fixed to preserve visibility. Third, architectural planes extracted from rendered depth, opacity, and normal maps guide signed distance field optimization, producing meshes with adaptive polygon allocation and well-defined structural boundaries. Experiments on multiple large-scale UAV datasets demonstrate that our SemLite-GS substantially reduces building reconstruction time compared with representative full-scene 3DGS methods. With comparable polygon budgets, SemLite-GS achieves superior preservation of dominant planar structures and sharp architectural transitions compared with conventional dense reconstruction followed by mesh decimation. The source code is available at https://github.com/IRIS-LAB-whu/SemLite-GS.",
-      "published_at": "2026-11-15T03:59:03.000Z",
+      "title_en": "Quality-Aware Multiscale Solar Filament Instance Segmentation: Candidate Selection, Selective Refinement, and Panoptic-Quality Analysis",
+      "abstract_en": "Reliable solar filament delineation in 2048$\\times$2048 Global Oscillation Network Group (GONG) H$α$ observations requires both accurate boundaries and one-to-one filament identity. A quality-aware pipeline is examined that combines complementary whole-disk and native-window YOLO11m-seg detectors, non-overlapping candidate arbitration, an engineered 69-feature quality ensemble, and selective prompt-guided mask refinement. A preserved 1,093-instance competition submission received an author-confirmed rounded public Panoptic Quality (PQ) of 0.39. Separately, fixed-checkpoint comparisons on 51 historically reused labeled observations spanning 46 acquisition days yield local PQ 0.45888 (SQ 0.67991, RQ 0.67492). Removing learned selection decreases local PQ by 0.00990, and removing mask refinement decreases it by 0.01199; these changes are system-policy contrasts, not independent-test generalization estimates. A formal identity for PQ gives an exact marginal criterion for accepting an additional instance, explaining the cost of spurious and duplicate predictions without assuming calibrated detector scores. Three-seed quality-estimator refits identify cross-detector support and H$α$ appearance as useful representations, whereas tiny filaments remain difficult (recall 0.568 below 1,000 pixels). A transparent accounting of unsuccessful candidate-recovery alternatives and evaluation limits delineates the strengths and boundaries of the method.",
+      "source_comment": "12 pages, 5 figures, 3 tables. Technical report based on the Solar Filament Segmentation Challenge 2026 (IEEE BigData Cup)",
+      "published_at": "2026-12-10T16:31:45.000Z",
       "published_precision": "day",
       "authors": [
-        "Tengfei Wang",
-        "Xin Wang",
-        "Zihan Li",
-        "Quanjian Ji",
-        "Yifei Yu",
-        "Dong Lin",
-        "Zongqian Zhan"
+        "Prithivraj Selvakumar",
+        "Lighittha PR"
       ],
       "cats": [
         "cs.CV"
       ],
-      "url": "https://arxiv.org/abs/2611.19773",
-      "html_url": "https://arxiv.org/abs/2611.19773",
-      "pdf_url": "https://arxiv.org/pdf/2611.19773",
+      "url": "https://arxiv.org/abs/2612.17050",
+      "html_url": "https://arxiv.org/abs/2612.17050",
+      "pdf_url": "https://arxiv.org/pdf/2612.17050",
       "field": "vision",
-      "frontier_resources": [
-        {
-          "kind": "code",
-          "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
-          "checked_at": "2026-12-09T11:54:02.592Z"
-        }
-      ],
       "ai_frontier": {
         "primary_topic": "vision",
         "topics": [
           "vision"
         ],
-        "resources": [
-          {
-            "kind": "code",
-            "url": "https://github.com/IRIS-LAB-whu/SemLite-GS",
-            "checked_at": "2026-12-09T11:54:02.592Z"
-          }
-        ],
+        "resources": [],
         "stage": "preprint"
       },
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.04,
+        "score": 45.58,
         "reason_zh": "研究的题目或主要贡献对应「视觉感知与三维」。原文摘要包含实验或评测说明。",
         "limitations_zh": "对照数据集、传感器、标定和计算条件，遮挡、动态场景与端侧实时性需要另行评估。",
-        "evidence_url": "https://arxiv.org/abs/2611.19773"
+        "evidence_url": "https://arxiv.org/abs/2612.17050"
       },
-      "title_zh": "SemLite-GS：面向无人机倾斜影像轻量级建筑重建的语义选择性并行高斯泼溅",
-      "abstract_zh": "轻量级三维建筑模型可支持城市空间分析，但其生产通常需要稠密场景重建、建筑提取和网格简化。尽管三维高斯泼溅（3DGS）比传统多视图立体更高效，但现有大规模方法缺乏语义选择与并行实例级训练。我们提出 SemLite-GS，一个以建筑为中心的框架，可从大规模无人机倾斜影像重建轻量级建筑网格。首先，正交参考图建立全局一致的建筑身份，并将其传播到倾斜视图，以形成相机-实例对和感兴趣区域。其次，语义选择性并行 PGSR 训练在相关图像区域内联合处理多个对，同时仅更新目标高斯；上下文高斯保持固定以保持可见性。第三，从渲染深度图、不透明度图和法线图中提取的建筑平面引导有符号距离场优化，生成具有自适应多边形分配和明确定义结构边界的网格。在多个大规模无人机数据集上的实验表明，与代表性的全场景 3DGS 方法相比，我们的 SemLite-GS 显著减少了建筑重建时间。在相当的多边形预算下，与传统的稠密重建后接网格简化相比，SemLite-GS 在保留主要平面结构和锐利建筑过渡方面表现更优。源代码见 https://github.com/IRIS-LAB-whu/SemLite-GS。"
+      "title_zh": "质量感知的多尺度太阳暗条实例分割：候选选择、选择性细化与全景质量分析",
+      "abstract_zh": "在 2048×2048 全球振荡网络组（GONG）Hα 观测中，可靠的太阳暗条勾绘既需要准确边界，也需要一对一的暗条身份。本文考察了一个质量感知流程，该流程结合互补的全日面与原生窗口 YOLO11m-seg 检测器、非重叠候选仲裁、一个工程化的 69 特征质量集成模型，以及选择性的提示引导掩膜细化。一个保留的 1,093 实例竞赛提交获得了作者确认的、四舍五入后的公开全景质量（PQ）0.39。另外，在覆盖 46 个采集日的 51 个历史复用带标注观测上进行固定检查点比较，得到局部 PQ 0.45888（SQ 0.67991，RQ 0.67492）。移除学习式选择使局部 PQ 降低 0.00990，移除掩膜细化使其降低 0.01199；这些变化是系统策略对比，而非独立测试泛化估计。PQ 的一个形式恒等式给出了接受额外实例的精确边际准则，在不假设检测器分数已校准的情况下解释了虚假预测和重复预测的代价。三次种子质量估计器重拟合识别出跨检测器支持和 Hα 外观是有用表征，而微小暗条仍然困难（低于 1,000 像素时召回率为 0.568）。对未成功候选恢复替代方案和评估局限的透明说明，界定了该方法的优势与边界。"
     },
     {
       "id": "arxiv:2611.30027",
@@ -1802,7 +1745,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 46.18,
+        "score": 45.91,
         "reason_zh": "研究的题目或主要贡献对应「高效训练与推理」。可查阅原文的方法描述。",
         "limitations_zh": "比较速度前应对齐硬件、批量、上下文长度与精度设置，作者环境的加速比不能直接外推。",
         "evidence_url": "https://arxiv.org/abs/2611.30027"
@@ -1818,9 +1761,9 @@
         "cs.RO"
       ],
       "title_en": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
-      "title_zh": "扭曲你的视角，重新思考你的行动：面向细粒度无人机导航的几何预测 VLA",
+      "title_zh": "扭曲你的视角，重新思考你的动作：用于细粒度无人机导航的几何预测 VLA",
       "abstract_en": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while geometric foundation models (GFMs) encode spatial knowledge but lack vision-instruction priors for task-conditioned control. We present WarpGeo-VLA, which combines VLA instruction understanding with geometric prediction and action refinement. To support future prediction under large UAV viewpoint changes, we use current depth and a VLA motion proposal to warp the observed RGB image into a candidate future view. A shared geometric backbone estimates current depth and processes the warped view together with instruction-conditioned action tokens transferred from the VLA. The future stream jointly predicts depth and updates these tokens to generate a refined action chunk. Joint action and depth supervision connects instruction-conditioned control with future geometric reasoning. On UAV-Flow-Sim, WarpGeo-VLA achieves 83.88% overall SR and 82.34% mean SR, outperforming the previous state-of-the-art method WorldVLN by 5.86 and 8.96 percentage points, respectively. On IndoorUAV-VLA, it achieves 61.13% SR and 21.28% NDTW, improving over WorldVLN by 19.37 and 7.80 points, respectively. Ablations and qualitative analyses support the benefits of geometric prediction and action refinement, while training curves show faster convergence.",
-      "abstract_zh": "语言引导的无人机导航需要将指令与三维运动及其视觉后果联系起来。视觉-语言-动作模型（VLA）和世界动作模型（WAM）往往将空间结构留作隐式，而几何基础模型（GFM）编码空间知识，但缺乏用于任务条件控制的视觉-指令先验。我们提出 WarpGeo-VLA，它将 VLA 指令理解与几何预测和动作细化相结合。为了支持无人机大视角变化下的未来预测，我们使用当前深度和 VLA 运动提议，将观测到的 RGB 图像扭曲为候选未来视图。一个共享几何骨干估计当前深度，并处理扭曲视图以及从 VLA 迁移来的指令条件动作 token。未来流联合预测深度并更新这些 token，以生成细化后的动作块。联合动作和深度监督将指令条件控制与未来几何推理连接起来。在 UAV-Flow-Sim 上，WarpGeo-VLA 达到 83.88% 的总体 SR 和 82.34% 的平均 SR，分别比先前最先进方法 WorldVLN 高出 5.86 和 8.96 个百分点。在 IndoorUAV-VLA 上，它达到 61.13% 的 SR 和 21.28% 的 NDTW，分别比 WorldVLN 提升 19.37 和 7.80 个百分点。消融和定性分析支持几何预测和动作细化的优势，而训练曲线显示更快收敛。",
+      "abstract_zh": "语言引导的无人机导航需要将指令与三维运动及其视觉后果联系起来。视觉-语言-动作模型（VLA）和世界动作模型（WAM）往往使空间结构保持隐含，而几何基础模型（GFM）编码空间知识，却缺乏用于任务条件控制的视觉-指令先验。我们提出 WarpGeo-VLA，它将 VLA 的指令理解与几何预测和动作细化相结合。为支持无人机大视角变化下的未来预测，我们利用当前深度和 VLA 运动提议将观测到的 RGB 图像扭曲为候选未来视图。共享几何骨干估计当前深度，并处理扭曲视图以及从 VLA 迁移的指令条件动作 token。未来流联合预测深度并更新这些 token，以生成细化的动作块。联合动作与深度监督将指令条件控制与未来几何推理联系起来。在 UAV-Flow-Sim 上，WarpGeo-VLA 达到 83.88% 的总 SR 和 82.34% 的平均 SR，分别比先前最先进方法 WorldVLN 高出 5.86 和 8.96 个百分点。在 IndoorUAV-VLA 上，它达到 61.13% 的 SR 和 21.28% 的 NDTW，分别比 WorldVLN 提升 19.37 和 7.80 点。消融和定性分析支持几何预测与动作细化的益处，训练曲线显示收敛更快。",
       "highlight_zh": "",
       "digest_zh": "",
       "authors": [
@@ -1852,7 +1795,7 @@
       "recommendation": {
         "scope": "ai-frontier",
         "lane": "recent",
-        "score": 45.86,
+        "score": 45.6,
         "reason_zh": "研究的题目或主要贡献对应「具身智能与机器人学习」。原文摘要包含实验或评测说明。",
         "limitations_zh": "区分仿真和实机实验，并检查机械臂、相机和控制接口能否匹配自身环境。",
         "evidence_url": "https://arxiv.org/abs/2612.17206"
@@ -1870,11 +1813,11 @@
   ],
   "sources": {
     "archive": {
-      "date": "2026-12-11",
-      "generatedAt": "2026-12-11T06:06:30.975Z"
+      "date": "2026-12-12",
+      "generatedAt": "2026-12-12T06:05:32.253Z"
     },
     "arxiv": {
-      "checkedAt": "2026-12-11T06:14:01.649Z",
+      "checkedAt": "2026-12-12T06:12:10.976Z",
       "queriesSucceeded": 7,
       "queriesAttempted": 7
     }
